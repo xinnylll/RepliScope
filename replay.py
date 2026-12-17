@@ -193,7 +193,7 @@ def main():
     if args.data is None:
         if args.out is not None:
             parser.error("--out requires --data for a numerical replay")
-        from evaluation.offline import quick_check
+        from replay_checks import quick_check
         quick_check(BASE, RUNS, args.run)
     else:
         from verify_package import verify

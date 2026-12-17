@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from evaluation.offline import cases, check_program, decision
+from replay_checks import cases, check_program, decision
 from replay import BASE, RUNS, ReplayRecord, recorded_agent, run_again
 from scope.discovery import DECIDE
 from scope.materials import CATALOG, task
