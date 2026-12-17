@@ -2,46 +2,47 @@
 
 ## Start here
 
-**The agent traced a median–mean conflict before scoring, and all three methods produced the same 20 primary estimates.**<br>
-[Main PDF from the CLI · 9fbc17d5](runs/release/report/RepliScope-Fig2a.pdf) · [Agent evaluation and correction timeline](deliverables/RepliScope-Experiments.pdf) · [Combined PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.1.0/RepliScope-Review.pdf)<br>
-[Offline evidence viewer](deliverables/RepliScope-Evidence.html) · [Download the project ZIP](https://github.com/xinnylll/RepliScope/archive/refs/heads/main.zip) and open the HTML after extraction.<br>
-[Watch the narrated demo · 3 min 25 s](https://github.com/xinnylll/RepliScope/releases/download/v1.1.0/RepliScope-Demo.mp4) · [English captions](deliverables/RepliScope-Demo.en.srt)<br>
-[Four agent decisions](#four-agent-decisions) · [Verify or rerun](REPRODUCE.md) · [中文说明](使用说明.md)
+**The agent found a median–mean conflict before scoring. In 20 hidden synthetic cases, notebook rules passed 18 and the reviewed agent passed 16.**<br>
+[Main CLI report · 9fbc17d5](runs/release/report/RepliScope-Fig2a.pdf) · [Agent evaluation](deliverables/RepliScope-Experiments.pdf) · [Combined PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Review.pdf)<br>
+[Read the evidence on GitHub](REVIEW.md) · [Download the interactive reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) and open it offline.<br>
+[Watch the narrated demo · 3 min 25 s](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Demo.mp4) · [English captions](deliverables/RepliScope-Demo.en.srt)<br>
+[Four agent decisions](#four-agent-decisions) · [Verify or rerun](REPRODUCE.md) · [Project ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.2.0.zip) · [中文说明](使用说明.md)
 
-## Why use an agent?
+## What did the agent add?
 
-In [Wu, Wang & Evans (2019)](https://doi.org/10.1038/s41586-019-0941-9), the caption says **median citations** (p. 380, P05). The notebook calculates the **mean** (cell 12, line 3) and plots it (cell 13, line 9). From the source material, the agent identified the disagreement, cited both sides and tested both readings. The [audit prompt](scope/discovery.py) names neither statistic. Mean absolute error was **0.038** for the mean and **14.705** for the median.
+In [Wu, Wang & Evans (2019)](https://doi.org/10.1038/s41586-019-0941-9), the caption specifies **median citations** (p. 380, P05). The notebook computes the **mean** (cell 12, line 3) and plots it (cell 13, line 9). The agent cited both sources and wrote both calculations. Mean absolute error across ten published points was **0.038** for the mean and **14.705** for the median.
 
-The [rule program](evaluation/baseline.py) also caught this conflict. Its developers knew the original result and tailored the parser to this notebook. New code patterns can require new rules. Both systems were developed on this paper. Transfer to new papers remains untested.
+The [audit instruction](scope/discovery.py#L11) names neither statistic. The [programming instruction](scope/spec.py#L22) specifies how to prioritize code and test alternatives. Rules, a single model call and the reviewed agent produced the same 20 primary estimates. Developers knew the original result when writing the [rules](evaluation/baseline.py) for this notebook. New syntax can require new rules. Both systems were developed on this paper. Transfer remains untested.
 
-| [20 hidden synthetic cases](experiments/results/judgments.csv) | Exact cases | Clean cases flagged | Conflicts located |
+| [20 synthetic cases](experiments/results/judgments.csv) | Exact | Clean cases flagged | Target IDs located |
 |---|---:|---:|---:|
 | Notebook rules | **18/20** | **0/10** | 8/10 |
 | First model pass | 2/20 | 10/10 | 8/10 |
 | Reviewed agent | 16/20 | 1/10 | 8/10 |
 
-Review cut false alarms from ten clean cases to one. The agent caught two paraphrases the rules missed, [a median described in words](experiments/responses/d03892e5a014fbd0/assessment.json) and [a five-versus-six citation cutoff](experiments/responses/b3faa200c09eb858/assessment.json). It missed both interval errors. Use the rules for repeated checks of this notebook. The agent helps examine unfamiliar wording and propose alternatives that a reviewer can trace.
+The first pass already caught two paraphrases the rules missed. Review turned 14 other misses into passes by clearing nine false alarms and correcting five conflict cases. It still missed both interval errors. [Inspect the six cases where rules and agent scored differently](REVIEW.md#inspect-the-six-disagreements).
 
 ## Four agent decisions
 
 | Decision in the [formal run](runs/release/) | Evidence |
 |---|---|
-| Select the caption, output-free notebook and data profile | [Call 01](runs/release/evidence/responses/01.json) |
-| Resolve the citation conflict and mark disruption wording as ambiguous | [Conflicting labels in call 04](runs/release/evidence/responses/04.json) · [Call 07](runs/release/evidence/assessment.json) |
+| Choose the caption, output-free notebook and data profile | [Call 01](runs/release/evidence/responses/01.json) |
+| Resolve the citation conflict and mark disruption wording as ambiguous | [Contradictory labels in call 04](runs/release/evidence/responses/04.json) · [Call 07](runs/release/evidence/assessment.json) |
 | Write five expressions before seeing errors | [Call 08](runs/release/evidence/proposal.json) · [Locked program](runs/release/evidence/lock.json) |
 | Request a reference-sampling check after scoring | [Call 09](runs/release/evidence/tool_choice.json) · [200 draws](deliverables/reference_draws.csv) |
 
-The [log](runs/release/evidence/events.jsonl) records three invalid evidence lists, corrected before locking. The executor saved estimates before opening the worksheet. Developers had seen it during the pilot. This is a reproduction with delayed scoring.
+The [12-call log](REVIEW.md#trace-the-formal-run) includes three invalid evidence lists and a separate editorial retry. The executor saved estimates before opening the worksheet. Developers had seen it during the pilot. This is a reproduction with delayed scoring.
 
-## What the numbers support
+At four authors, disruption was **58.68** versus **57.70** published. Only two of 200 reference draws fell at or below 57.70. The cause remains open. [Point errors](runs/release/evidence/point_errors.csv) · [Diagnostic](STUDY.md#four-author-diagnostic)
 
-Across one to ten authors, disruption fell from 86.41 to 36.41 percentile points. Mean citations rose from 22.03 to 30.23 overall. The largest disruption gap was **+0.98** at four authors. Only 2 of 200 draws fell at or below 57.70. A rare draw remains possible. [Point errors](runs/release/evidence/point_errors.csv) · [Limits and diagnostic](STUDY.md#four-author-diagnostic)
+## Verify offline
+
+Run `python replay.py` in the extracted repository. Standard Python checks the file inventory, recalculates point errors and regrades both batches. With [pinned inputs and dependencies](REPRODUCE.md), `python replay.py --data cache` rebuilds all 12 requests, reruns the calculations and regenerates the PDF using recorded answers. Neither command calls a provider.
 
 ## History
 
-**`runs/release` is the formal CLI output.** The viewer and controls use [integrated](runs/integrated/) (`74b73bbd`). Their judgments and logs differ. The two runs produced byte-identical estimates, comparisons and reference checks. [One additional Max run](experiments/model_check/comparison.json) matched all 20 primary points.
+- [release](runs/release/) is the formal CLI run and reader default. The demo follows the earlier [integrated](runs/integrated/) comparison (`74b73bbd`). Their logs differ. Their numerical tables match byte for byte. [One Max run](experiments/model_check/comparison.json) matched all 20 primary points.
+- [original](runs/original/), [confirmation](runs/confirmation/) and [unattended](runs/unattended/) document development and early stops.
+- [cli](runs/cli/), [recovered](runs/recovered/) and [final_cli](runs/final_cli/) document installation, recovery and export.
 
-- [original](runs/original/), [confirmation](runs/confirmation/), [unattended](runs/unattended/) cover development and early stops.
-- [cli](runs/cli/), [recovered](runs/recovered/), [final_cli](runs/final_cli/) document installation, recovery and export.
-
-[System diagram](deliverables/RepliScope-Architecture.pdf) · [Study protocol and history](STUDY.md) · [Validation](VALIDATION.md)
+[System diagram](deliverables/RepliScope-Architecture.pdf) · [Study and history](STUDY.md) · [Validation](VALIDATION.md)

@@ -9,7 +9,7 @@
 | `runs/original` | First staged live development run. The model found the citation discrepancy and initially misread an inactive helper for disruption. The referee and resolution outputs survive. A program revision occurred before locking. |
 | `runs/confirmation` | First unattended attempt. Stopped before scoring on invalid evidence identifiers. |
 | `runs/unattended` | Retried with an explicit set of allowed source IDs. Stopped before locking because the generated filter compared a numeric column with None. |
-| `runs/integrated` | First unattended completion, used for the natural comparison, earlier study edition and viewer. The control protocol was written after this result was known. |
+| `runs/integrated` | First unattended completion, used for the natural comparison, earlier study edition and narrated demo. The control protocol was written after this result was known. |
 | `experiments/natural` | The static and one-call controls use the same material digests, task and executor. They were run after the integrated system. The two controls were planned prospectively. The system run was already known. |
 | `experiments/challenge`, `responses`, `results` | Twenty counterfactual inputs, evaluation receipts and scores. The checker can reconstruct omitted input packets from the public material. |
 | `experiments/wording*` | A post-hoc sensitivity analysis. One sentence was clarified without changing the agent, implementation, labels or scoring function. |
@@ -26,7 +26,7 @@ The frozen scientific modules remain unchanged across the controls and hidden ta
 | | [Formal CLI run](runs/release/report/publication.json) | [Study edition](deliverables/fig2a/publication.json) |
 |---|---|---|
 | Program ID | `9fbc17d5` | `74b73bbd` |
-| Purpose | End-to-end release demonstration | Original comparison and evidence viewer |
+| Purpose | End-to-end release demonstration | Original comparison and narrated demo |
 | Model responses | 12 | 9 |
 | Uncertainty about disruption wording | Recorded as unclear | Flagged by the agent, treated as ambiguous in evaluation |
 | Report generator | [publish_live.py](publish_live.py) | [scope/publication.py](scope/publication.py) |
@@ -64,6 +64,14 @@ We saved a [one-attempt protocol](experiments/model_check/protocol.json) in comm
 | Disruption MAE | 0.371000 | 0.371000 |
 
 Both marked P05/C12L03 as a conflict, left the order of disruption operations unclear and selected the reference diagnostic. The [Max specification](experiments/model_check/attempt_01/evidence/proposal.json) included one additional calculation of individual ranks against a sampled reference. Both runs returned identical primary values at full precision. The [supplemental PDF](experiments/model_check/attempt_01/report/RepliScope-Fig2a.pdf) preserves the actual output. This single comparison cannot rank the models. Max was never run on the hidden cases.
+
+## Post-study case comparison
+
+The [paired review](REVIEW.md#what-did-review-add) compares the same 20 case IDs across arms after grading. The main batch produced 14 shared exact passes, four passes unique to the rules and two unique to the reviewed agent. These categories describe errors. A reader cannot infer which method to trust on a new case from the answer key.
+
+The first pass already handled both paraphrases that escaped the rules. Relative to that pass, review recovered nine clean cases and five changed cases. Both passes cited the required lines in eight of ten changed packets, gaining one match on pair 04 and losing one on pair 08. The first pair-08 match also illustrates how a valid location can accompany an inadequate explanation.
+
+The wording repeat changed the overlap to 15 shared, three rules-only and two agent-only passes. The repeat uses the same packets. We report these paired counts separately from the original outcomes. Recompute them with `python replay.py`. The live model never reads this analysis.
 
 ## Scientific decisions
 
@@ -113,5 +121,5 @@ python -m design.packet local/RepliScope-Review.pdf
 python design/workflow.py local/workflow.html
 ```
 
-The collector refreshes the local evidence guide. The diagram is an editable, self-contained SVG in HTML and can be printed to PDF at native page size. The demo uses actual recorded events and UI states, with English narration synthesized locally using Microsoft Zira. It is a guided replay with condensed timing. It does not connect to a provider during playback.
+The reader opens on the formal CLI ledger. Its selector also exposes the original comparison and Max ledgers. Controls and hidden cases stay attached to their historical experiment. The demo shows the earlier comparison interface. The collector refreshes the local evidence guide. The diagram is an editable, self-contained SVG in HTML and can be printed to PDF at native page size. The demo uses actual recorded events and UI states, with English narration synthesized locally using Microsoft Zira. It is a guided replay with condensed timing. It does not connect to a provider during playback.
 

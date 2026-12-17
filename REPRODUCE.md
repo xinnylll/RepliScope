@@ -2,12 +2,24 @@
 
 [Home](README.md) · [Study and chronology](STUDY.md) · [Validation record](VALIDATION.md) · [Model comparison](experiments/model_check/comparison.json)
 
-For a small checkout, use a shallow clone. The full history retains the demo in the initial import. The current checkout links to the [video and combined report](https://github.com/xinnylll/RepliScope/releases/tag/v1.1.0). Downloading either asset is optional for the checks below.
+For a quick read, open the [evidence index](REVIEW.md) on GitHub or save the [standalone reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) and open it in a browser with JavaScript enabled. Recorded data are embedded. External files open locally when the reader is inside the checkout and on GitHub when it is moved. The [release](https://github.com/xinnylll/RepliScope/releases/tag/v1.2.0) also carries the demo and combined report.
+
+For a small, versioned checkout, use a shallow clone. The full history retains the demo in the initial import.
 
 ```sh
-git clone --depth 1 https://github.com/xinnylll/RepliScope.git
+git clone --depth 1 --branch v1.2.0 https://github.com/xinnylll/RepliScope.git
 cd RepliScope
 ```
+
+## Check stored results with standard Python
+
+From the extracted repository run the following with 64-bit CPython 3.12 or later. No package installation, data cache, network or API key is needed.
+
+```text
+python replay.py
+```
+
+The [independent checker](replay_checks.py) verifies the supplied file inventory, event and lock links, the selected PDF receipt, point errors, the common 20 primary estimates across five stored records and all 120 published case grades. The two batches share 20 case designs, each scored for three methods. This path uses stored estimates. It cannot rederive them without the authors’ data. The default report is `release`. Choose `--run integrated` or `--run max` to check either other report.
 
 ## Run locally
 
@@ -32,6 +44,26 @@ python verify_all.py --data cache
 ```
 
 Fetching requires internet access to public sources. Verification itself runs without a model or network access. The full check reconstructs the initial evidence and pre-target prompts from primary material, matches their digests, reruns the locked calculations, checks both controls, reconstructs the synthetic cases and every audit payload, recomputes the scores and checks the release reports. Content hashes establish consistency relative to the supplied record. They are neither a public timestamp nor an independent attestation from the provider.
+
+### Replay every request from a recorded run
+
+After installing dependencies and fetching the inputs, choose one or more of these commands. The [replay adapter](replay.py) operates offline and writes to a fresh temporary workspace. No credentials are required.
+
+```text
+python replay.py --data cache --out local/replay-01
+python replay.py --run integrated --data cache --out local/replay-02
+python replay.py --run max --data cache --out local/replay-03
+```
+
+| Run | Program | Recorded requests | Published report |
+|---|---|---:|---|
+| `release` | `9fbc17d5` | 12 | [Formal CLI output](runs/release/report/RepliScope-Fig2a.pdf) |
+| `integrated` | `74b73bbd` | 9 | [Original comparison](deliverables/fig2a/RepliScope-Fig2a.pdf) |
+| `max` | `c0d01df2` | 9 | [Single supplementary trial](experiments/model_check/attempt_01/report/RepliScope-Fig2a.pdf) |
+
+At each step the adapter rebuilds the outgoing request from the sources, tools and previously matched replies. It checks the full request digest and stage metadata before decoding the next recorded answer. This includes the retries, diagnosis, writing and editing calls. It runs the original validators and numerical tools, compares every emitted event to the archive and checks the regenerated publication. It reuses the historical timestamps. Replay demonstrates consistency with recorded answers. A fresh model call may give a different answer.
+
+Omit `--out` to keep no artifacts. If supplied, the destination must be new. It receives the PDF, estimates, point and series errors, reference check and `replay.json`. The JSON lists each matched request and response digest, whether it received format feedback and the PDF comparison. On a platform where the PDF encoding differs, a page-by-page text match is reported separately from a byte match. The recorded PDF is always checked against its receipt.
 
 ### Start a new agent run with DashScope
 
@@ -88,7 +120,7 @@ python run.py --verify runs/release/evidence
 python run.py --report-only runs/release/evidence --out local/cli-reprint
 ```
 
-The original [CLI receipt](runs/release/report/publication.json) binds the report to program `9fbc17d5`. The [study edition](deliverables/fig2a/publication.json) comes from the earlier comparison. The two PDFs have different provenance. Verify the locked source data, plan and numerical output for each separately. The [optional combined review PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.1.0/RepliScope-Review.pdf) binds the four original pages and seven evaluation pages in that order. Its page numbers restart with the evaluation.
+The original [CLI receipt](runs/release/report/publication.json) binds the report to program `9fbc17d5`. The [study edition](deliverables/fig2a/publication.json) comes from the earlier comparison. The two PDFs have different provenance. Verify the locked source data, plan and numerical output for each separately. The [optional combined review PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Review.pdf) binds the four original pages and seven evaluation pages in that order. Its page numbers restart with the evaluation.
 
 ## How to inspect the autonomy claim
 
@@ -101,6 +133,14 @@ The original [CLI receipt](runs/release/report/publication.json) binds the repor
 | Can the supported CLI finish? | [Fresh CLI log](history/release_cli.txt), [final assessment](runs/release/evidence/assessment.json), [fresh report](runs/release/report/RepliScope-Fig2a.pdf) |
 
 Read `events.jsonl` in order. Each send includes the system and task instructions, a canonical payload digest, field names, model and token budget. Each receive has a provider ID, usage and text. Each live run writes a local request copy under `private/`. Those copies contain full public-source excerpts and are excluded from the portable package. The data-backed verifier reconstructs the planning requests without them. The scripts in `evaluation/` and `design/` run separately and contain post-run annotations or external test labels. The live agent never imports them.
+
+## Rebuild and test the evidence reader
+
+`python -m design.collect cache` recreates the single HTML file from the closed logs, original sources and synthetic cases. The collector checks each regenerated input against its registered digest before including the short target excerpts. `python verify_all.py --data cache` rebuilds it in memory for comparison.
+
+Regenerate the [case chart](deliverables/RepliScope-Cases.svg) with `python -m design.paired`. It uses the main batch only. The Python tests compare the SVG with a fresh rendering.
+
+Browser tests are optional. With Node.js, Playwright and its Chromium browser available in the test environment, run `node tests/reader.cjs`. Set `REPLISCOPE_CHROME` to an installed Chrome executable if needed. Set `REPLISCOPE_QA_OUT` to a scratch folder for screenshots. The tests open local files with networking disabled. The reader itself needs no Node installation.
 
 ## Input provenance
 

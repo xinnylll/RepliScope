@@ -1,6 +1,16 @@
 # Validation record
 
-## Reviewer edition
+## Offline reader and replay
+
+The formal CLI PDF, study PDF, evaluation appendix and all scientific ledgers retain their earlier bytes. The [interactive reader](deliverables/RepliScope-Evidence.html) opens on `9fbc17d5`. The [review index](REVIEW.md) links to the corresponding events and raw responses.
+
+- Replayed the formal run (12 requests), the earlier comparison (9) and the single Max supplement (9) with the original data and no provider. All 30 reconstructed requests matched, including post-score requests. The three regenerated PDFs matched the original publication files byte for byte on the test machine.
+- Checked `python -S replay.py` without third-party packages. It regraded both closed batches against their committed keys. These are two views of the same 20 case designs.
+- The Python suite now includes 32 tests, including a byte check of the [case chart](deliverables/RepliScope-Cases.svg). Added failures for altered request text, mismatched stage, changed receipt bytes, out-of-order events, modified comparisons and an existing output path. A network-blocked test exercises the original selection request.
+- [Browser checks](tests/reader.cjs) ran with networking disabled in headless Chrome at widths of 320, 390, 768, 820, 1024, 1170, 1366 and 1600 pixels. They exercised all eight sections, keyboard and pointer input, model switches, point details, case filters and partner selection. Cross-checks covered all 30 response texts, 16 expressions across runs, 40 packet views and 120 method views. A detached HTML copy also opened offline.
+- Replaying stored answers consumes no tokens and adds no observations. A successful replay cannot independently attest to who produced the archive.
+
+## Previous reviewer edition
 
 The [formal run](runs/release/report/publication.json) remains the four-page CLI output. Its original runtime used the [archived wrapper](history/live_v1.py.txt). The supported CLI also accepts a [custom provider](providers.py) for new attempts. All modules in `scope/`, the prompts, the primary scoring code, the original ledgers and both original PDF receipts retain the bytes from the initial import.
 
