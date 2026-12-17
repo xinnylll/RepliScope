@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 286" role="img" aria-labelledby="title desc">
+<title id="title">Exact grades by method and pair</title>
+<desc id="desc">Each pair has a clean packet on the left and a planted discrepancy on the right. A check mark means pass. A cross means miss.</desc>
+<rect width="1060" height="286" fill="white"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#142f42">
+<text x="24" y="34" text-anchor="start" fill="#142f42" font-weight="650" font-size="24">Twenty cases in ten matched pairs</text>
+<text x="24" y="61" text-anchor="start" fill="#4a6170" font-weight="400" font-size="17">Each pair shows the clean case on the left and the changed case on the right.</text>
+<g transform="translate(828 23)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="861" y="41" text-anchor="start" fill="#142f42" font-weight="400" font-size="17">Pass</text>
+<g transform="translate(932 23)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="965" y="41" text-anchor="start" fill="#142f42" font-weight="400" font-size="17">Miss</text>
+<text x="213" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">01</text>
+<text x="286" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">02</text>
+<text x="359" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">03</text>
+<text x="432" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">04</text>
+<text x="505" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">05</text>
+<text x="578" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">06</text>
+<text x="651" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">07</text>
+<text x="724" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">08</text>
+<rect x="762" y="78" width="71" height="158" fill="#f1f3f6"/>
+<text x="797" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">09</text>
+<rect x="835" y="78" width="71" height="158" fill="#f1f3f6"/>
+<text x="870" y="100" text-anchor="middle" fill="#4a6170" font-weight="650" font-size="16">10</text>
+<text x="24" y="100" text-anchor="start" fill="#4a6170" font-weight="600" font-size="15">Method</text>
+<text x="983" y="100" text-anchor="middle" fill="#4a6170" font-weight="600" font-size="15">Exact</text>
+<path d="M24 108H1036" stroke="#d7e1e4"/>
+<text x="24" y="134" text-anchor="start" fill="#142f42" font-weight="600" font-size="19">Rules</text>
+<g transform="translate(184 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(215 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(257 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(288 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(361 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(403 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(434 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(476 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(507 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(549 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(580 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(622 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(653 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(695 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(726 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(768 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(799 114)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(841 114)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(872 114)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="983" y="134" text-anchor="middle" fill="#142f42" font-weight="650" font-size="20">18 / 20</text>
+<path d="M24 152H1036" stroke="#d7e1e4"/>
+<text x="24" y="178" text-anchor="start" fill="#142f42" font-weight="600" font-size="19">First pass</text>
+<g transform="translate(184 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(215 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(257 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(288 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(361 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(403 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(434 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(476 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(507 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(549 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(580 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(622 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(653 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(695 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(726 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(768 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(799 158)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(841 158)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(872 158)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="983" y="178" text-anchor="middle" fill="#142f42" font-weight="650" font-size="20">2 / 20</text>
+<path d="M24 196H1036" stroke="#d7e1e4"/>
+<text x="24" y="222" text-anchor="start" fill="#142f42" font-weight="600" font-size="19">Reviewed</text>
+<g transform="translate(184 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(215 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(257 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(288 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(330 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(361 202)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(403 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(434 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(476 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(507 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(549 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(580 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(622 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(653 202)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(695 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(726 202)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(768 202)"><rect width="26" height="26" rx="4" fill="#fce9df"/><path d="M8 8l10 10M8 18L18 8" fill="none" stroke="#a44319" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(799 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(841 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g transform="translate(872 202)"><rect width="26" height="26" rx="4" fill="#daf0e9"/><path d="M6 13l5 5L21 8" fill="none" stroke="#006c60" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="983" y="222" text-anchor="middle" fill="#142f42" font-weight="650" font-size="20">16 / 20</text>
+<path d="M24 241H1036" stroke="#c7d5d9"/>
+<text x="24" y="268" text-anchor="start" fill="#142f42" font-weight="600" font-size="17">After review, 14 cases moved from miss to pass and 0 from pass to miss.</text>
+<text x="1036" y="268" text-anchor="end" fill="#4a6170" font-weight="400" font-size="16">Pairs 09 and 10 use paraphrases.</text>
+</g>
+</svg>

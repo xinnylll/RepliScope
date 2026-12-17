@@ -96,3 +96,14 @@ class TestReplay(unittest.TestCase):
         self.assertEqual(repeat["overlap"], {"both": 15, "rules_only": 3, "agent_only": 2, "neither": 0})
         self.assertEqual([sum(r["count_disagreement"] for r in b["cases"])
                           for b in (original, repeat)], [6, 5])
+        self.assertEqual(len(original["changes"]["gained"]), 14)
+        self.assertEqual(original["changes"]["lost"], [])
+        self.assertEqual(original["changes"]["new_location"], ["2c021d1f43cb7bf7"])
+        self.assertEqual(original["changes"]["lost_location"], ["186defdbf4fb5426"])
+
+    def test_published_case_chart_is_derived_from_the_main_batch(self):
+        from design.paired import FILE, render
+        from xml.etree import ElementTree
+        svg = render()
+        self.assertEqual((BASE/FILE).read_bytes(), svg.encode("utf-8"))
+        self.assertEqual(len(ElementTree.fromstring(svg).findall(".//{*}rect[@rx]")), 62)

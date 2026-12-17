@@ -126,7 +126,14 @@ def cases(base, batch=0):
         key = ("both" if b else "rules_only") if a else ("agent_only" if b else "neither")
         item["overlap"] = key
         overlap[key] += 1
-    return {"scores":summary, "overlap":overlap, "cases":records}
+    # Describe paired changes without treating the two passes as independent trials.
+    def changes(field, before):
+        return [c["id"] for c in records if (field == "exact" or c["different"])
+                and c["outcomes"]["first"][field] == before
+                and c["outcomes"]["reviewed"][field] != before]
+    transition = {"gained": changes("exact", False), "lost": changes("exact", True),
+                  "new_location": changes("located", False), "lost_location": changes("located", True)}
+    return {"scores":summary, "overlap":overlap, "cases":records, "changes":transition}
 
 
 def check_program(path):
@@ -188,4 +195,8 @@ def quick_check(base, runs, selected):
               " / ".join(str(batch["scores"][name]["exact"]) for name in ARMS))
         print(f"  Both passed {x['both']}, rules only {x['rules_only']}, "
               f"reviewed agent only {x['agent_only']}, neither {x['neither']}.")
+        change = batch["changes"]
+        print(f"  First pass to reviewed: {len(change['gained'])} gained exact, "
+              f"{len(change['lost'])} lost exact. Target ID hits gained/lost "
+              f"{len(change['new_location'])}/{len(change['lost_location'])}.")
     print("Checked stored outputs only. Use --data cache to rerun calculations with recorded responses.")

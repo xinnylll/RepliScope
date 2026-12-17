@@ -171,9 +171,14 @@ def run_again(name, cache, output=None):
         expect(receipt["parent_event"] == rec.head and receipt["plan"] == plan and
                receipt["pdf_sha256"] == filehash(reference), "Wrong publication receipt")
         match = check_pdf(pdf, reference)
+        calls = [dict(number=e["call"], stage=e["label"], request_sha256=e["request"],
+                      response_sha256=rec.events[i+1]["sha256"],
+                      feedback="format_feedback" in e["fields"])
+                 for i, e in enumerate(rec.events) if e["action"] == "send"]
         manifest = {"mode": "replay of archived responses", "run": name, "model": model,
                     "head": rec.head, "program": plan, "requests_matched": agent.index,
-                    "provider_calls": 0, "report_comparison": match, "pdf_sha256": filehash(pdf)}
+                    "provider_calls": 0, "report_comparison": match, "pdf_sha256": filehash(pdf),
+                    "calls": calls}
         if output is not None:
             output.mkdir(parents=True, exist_ok=False)
             for f in (pdf, rec.root/"point_errors.csv", rec.root/"estimates.csv",
