@@ -190,11 +190,9 @@ def review_files(data):
                          for a in p.get("/Annots", [])]) for p in PdfReader(path).pages]
             require(content(rebuilt) == content(published), "Evaluation text or links changed")
     if data:
-        from design.collect import gather
-        template = Path("design/reader.html").read_text(encoding="utf-8")
-        payload = json.dumps(gather(data),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+        from design.collect import render
         recorded = (root / "RepliScope-Evidence.html").read_text(encoding="utf-8")
-        require(template.replace('@@DATA@@', payload) == recorded, "Offline evidence guide changed")
+        require(render(data) == recorded, "Offline evidence guide changed")
     print("PASS  evaluation PDF" + (" and reconstructed evidence guide" if data else ""))
 
 

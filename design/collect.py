@@ -1,101 +1,170 @@
-"""Build the offline evidence guide after the original-science and challenge logs are closed."""
+"""Package public receipts and verified excerpts as a single offline reader.
+
+Only this presentation layer knows which lines and judgments to spotlight.
+No live model entry point imports it.
+"""
+import base64
+import hashlib
 import json
-import csv
 from pathlib import Path
-from scope.record import Record,load,digest
-from scope.materials import sources
-from .study import stats
-from .diagnostic import check as check_draws
-from evaluation.supplement import comparison
+import re
 import sys
+from tempfile import TemporaryDirectory
+
+from evaluation.cases import build
+from evaluation.grade import responses
+from evaluation.wording import create
+from replay import RUNS
+from replay_checks import ARMS, BATCHES, cases, check_program
+from scope.materials import sources
+from scope.record import Record, digest, filehash, load
+from scope.verify import check_calls, require
+from scope.writing import validate_text
+from .diagnostic import check as check_draws
+from .study import stats
 
 
-def release_trace():
-    rec=Record("runs/release/evidence")
-    rec.check()
-    calls=[]
-    milestones={}
-    for e in rec.events:
-        action=e['action']
-        if action=='send':
-            calls.append(dict(number=e['call'],label=e['label'],time=e['at'][11:19],
-                              feedback='format_feedback' in e['fields'],error=''))
-        elif action=='receive':
-            calls[-1]['time']=e['at'][11:19]
-        elif action=='structure_error':
-            calls[-1]['error']=e['error']
-        elif action in ('locked','computed','benchmark_access'):
-            milestones[action]=e['at'][11:23]
-    return dict(calls=calls,times=milestones,models=comparison())
+SOURCE = Path(__file__).parent
+OUTPUT = Path("deliverables/RepliScope-Evidence.html")
+EVENTS = ("locked", "computed", "benchmark_access", "compared", "diagnosed")
+
+
+def editorial_check(answer):
+    """Explain the separate, post-scoring retry using the frozen editor's constraints."""
+    try:
+        text = answer["revised"]
+        validate_text(text)
+    except (KeyError, ValueError) as error:
+        return str(error)
+    match = re.search(r"bootstrap|confidence interval|significant", text["uncertainty"], re.I)
+    if match:
+        return (f'The uncertainty field includes “{match.group()}”. The editor reserved this '
+                'paragraph for the reference diagnostic and its limits.')
+    return ""
+
+
+def inspect_run(key, path):
+    root = Path(path)
+    rec, program, primary, _ = check_program(root)
+    check_calls(rec)
+    publication = Path("deliverables/fig2a") if key == "integrated" else root.parent / "report"
+    pdf = publication / "RepliScope-Fig2a.pdf"
+    receipt = load(publication / "publication.json")
+    require(receipt["parent_event"] == rec.head and receipt["plan"] == program and
+            receipt["pdf_sha256"] == filehash(pdf), "Mismatched viewer publication")
+    calls, milestones, sequence = [], {}, []
+    for i, event in enumerate(rec.events):
+        action = event["action"]
+        if action == "send":
+            item = {k: event[k] for k in ("call", "label", "request", "task", "fields", "max_tokens")}
+            item.update(event=i+1, start=event["at"][11:23], correction="", error="")
+            calls.append(item)
+            sequence.append(event["call"])
+        elif action == "receive":
+            reply = load(root / event["path"])
+            item = calls[-1]
+            require(reply["request"] == item["request"], "Mislinked viewer response")
+            item.update(end=event["at"][11:23], path=event["path"], sha256=event["sha256"],
+                        text=reply["text"], tokens=reply["usage"]["total_tokens"],
+                        seconds=reply["seconds"])
+            if item["label"] == "editor":
+                item["correction"] = editorial_check(json.loads(item["text"]))
+        elif action == "structure_error":
+            calls[-1]["error"] = event["error"]
+        elif action in EVENTS:
+            milestones[action] = dict(time=event["at"][11:23], hash=event["hash"], event=i+1,
+                                      path=event.get("path", ""), detail=event)
+            sequence.append(action)
+    for i, item in enumerate(calls):
+        rejected = bool(item["error"] or item["correction"])
+        following = calls[i+1] if i+1 < len(calls) else None
+        retry = following is not None and "format_feedback" in following["fields"]
+        require(rejected == retry and (not retry or following["label"] == item["label"]),
+                "Retry position differs from the record")
+    first = next(e for e in rec.events if e["action"] == "send")
+    sample = load(root/"estimates.json")
+    figures = stats(root)
+    del figures["all"]
+    lock = load(root/"lock.json")
+    return dict(root=path, program=program, report=pdf.as_posix(), model=first["model"],
+                day=first["at"][:10], system=first["system"], head=rec.head, calls=calls,
+                marks=milestones, order=sequence, seed=lock["seed"], plan=lock["plan"],
+                task=lock["task"], stats=figures, points=load(root/"comparison.json"),
+                samples={k:v for k,v in sample.items() if k != "points"},
+                diagnostics=load(root/"diagnostics.json")), primary
+
+
+def control_runs(reference):
+    rows = []
+    for title, name in (("Notebook rules", "experiments/natural/static"),
+                        ("Single call", "experiments/natural/single"),
+                        ("Reviewed agent", RUNS["integrated"])):
+        path = Path(name)
+        _, program, primary, _ = check_program(path)
+        require(primary == reference, "Real-source controls no longer agree numerically")
+        info = stats(path)
+        del info["all"]
+        audit = load(path / "assessment.json")
+        evidence = next(f for f in audit["findings"] if {"P05","C12L03"} <= set(f["evidence"]))
+        rows.append(dict(**info, title=title, program=program, flag=evidence, root=name))
+    return rows
+
+
+def closed_tests(data):
+    """Recreate each scheduled input, then keep just the keyed synthetic excerpts."""
+    batches = []
+    with TemporaryDirectory() as folder:
+        main = Path(folder) / "main"
+        repeat = Path(folder) / "repeat"
+        keys = load("experiments/challenge/answer_key.json")
+        build(main, data, keys["seed"])
+        wording = load("experiments/wording/registration.json")
+        create(main, repeat, wording["shuffle_seed"])
+        for index, root in enumerate((main, repeat)):
+            challenge, replies, _ = BATCHES[index]
+            original = load(Path("experiments")/challenge/"registration.json")
+            batch = cases(Path("."), index)
+            batch["folder"] = f"experiments/{replies}"
+            for case in batch["cases"]:
+                name = case["id"]
+                docs = load(root/"inbox"/(name+".json"))
+                require(digest(docs) == original["schedule"][name], "Wrong case content")
+                lines = {**docs["article"], **docs["implementation"]}
+                case["excerpts"] = {k:lines[k] for k in case["anchor"]}
+                observed = responses(Record(Path(batch["folder"])/name))
+                case["findings"] = {arm:observed[arm]["findings"] for arm in ARMS}
+            batches.append(batch)
+    return batches, wording["intervention"]
 
 
 def gather(data):
-    r=Record("runs/integrated")
-    r.check()
-    doc,impl=sources(data)
-    read=lambda name:load(r.root/(name+".json"))
-    audits=[read(n) for n in ('discovery','review','assessment')]
-    lock=read('lock')
-    comp=read("comparison")
-    rows=[]
-    labels={"start":"Create a fresh run","intake":"Register inputs","discovered":"Record initial audit",
-            "reviewed":"Check plot dependencies","resolved":"Resolve source claims",
-            "proposed":"Write the candidate program","locked":"Seal program and seed","computed":"Seal all estimates",
-            "benchmark_access":"Read the reference worksheet","compared":"Score every point",
-            "diagnosed":"Repeat the reference draw","edited":"Check draft prose","report":"Save the draft report"}
-    descriptions={"start":"No previous dialogue or saved results enter the provider request.",
-            "intake":"The input catalog contains the article caption, notebook code and a profile of table W.",
-            "discovered":"Initial observations include status labels and individual source IDs. They can disagree with each other.",
-            "reviewed":"A second model call checks the claims against the code paths feeding the plotted arrays.",
-            "resolved":"The source editor adjudicates the earlier notes. The workbook remains unavailable.",
-            "proposed":"The model writes actual expressions in a constrained subset of Python and NumPy.",
-            "locked":"The group rule, candidate formulas, seed and numerical code hashes are now fixed.",
-            "computed":"All candidate estimates have been written and hashed. The benchmark is still closed.",
-            "benchmark_access":"The comparison adapter opens the publisher’s a_main worksheet for the first time in this run.",
-            "compared":"Signed and absolute errors are computed from the recorded estimates and source points.",
-            "diagnosed":"The agent requests fresh reference draws. Earlier scores and estimates stay unchanged.",
-            "edited":"The editor still misstated one trend. The published edition computes directions from the numerical rows.",
-            "report":"The original draft stays in the run folder. The separate, table-checked edition is the report for readers."}
-    for e in r.events:
-        if e["action"] in labels:
-            rows.append({"key":e["action"],"title":labels[e["action"]],"text":descriptions[e["action"]],
-                        "time":e['at'][11:23],"hash":e["hash"],"file":e.get("path","")})
-    audit=next(e for e in r.events if e.get('label')=="audit" and e["action"]=="send")
-    request={"system":audit['system'],"instruction":audit["task"],"fields":audit["fields"],
-             "hash":audit['request'],"model":audit['model'],"question":read('job')["task"]}
-    controls=[]
-    for label,name in [("Rule program","experiments/natural/static"),("One model call","experiments/natural/single"),
-                       ("Full agent","runs/integrated")]:
-        sc=stats(name)
-        del sc['all']
-        q=load(Path(name)/"assessment.json")
-        flag=next(f for f in q['findings'] if 'P05' in f['evidence'] and 'C12L03' in f['evidence'])
-        controls.append({**sc,"title":label,"flag":flag})
-    sets=[]
-    for base,replies in [('results','responses'),('wording_results','wording_responses')]:
-        home=Path('experiments')/base
-        cases=[]
-        with (home/'judgments.csv').open(encoding="utf-8") as s:
-            for line in csv.DictReader(s):
-                if line['arm']=='reviewed':
-                    a=load(Path('experiments')/replies/line['case']/"assessment.json")
-                    line["findings"]=[{k:f[k] for k in ("subject","evidence","paper","code","status")}
-                       for f in a['findings'] if f['status']=='conflict' or
-                                      any(e in f['evidence'] for e in line['anchor'].split())]
-                cases.append(line)
-        sets.append({"rows":cases,"summary":load(home/'summary.json')['arms']})
-    return {"events":rows,"model":audit['model'],"head":r.head,"controls":controls,
-            "release":release_trace(), "fourLow":len(check_draws()[4]['offsets']),
-            "samples":read("estimates")['display_rows'],"diagnostic":read("diagnostics"),
-            "article":doc["P05"],"source":{k:impl[k] for k in ('C12L03','C12L06','C13L09')},
-            "stages":[next(f for f in v["findings"] if 'P05' in f['evidence'] and 'C12L03' in f['evidence']) for v in audits],
-            "question":read("job")['task']['question'],"request":request,"seed":lock['seed'],
-            "plan":lock['plan'],"digest":digest(lock),"points":comp,'tests':sets}
+    article, code = sources(data)
+    runs = {}
+    for key, path in RUNS.items():
+        run, primary = inspect_run(key, path)
+        if not runs:
+            reference = primary
+        else:
+            require(primary == reference, "Model runs produced different primary points")
+            require(run["diagnostics"] == runs["release"]["diagnostics"], "Diagnostic changed")
+        runs[key] = run
+    tests, wording = closed_tests(data)
+    draws = check_draws()
+    return dict(runs=runs, tests=tests, wording=wording, controls=control_runs(reference),
+                article=article["P05"], code={k:code[k] for k in ("C12L03","C12L06","C13L09")},
+                draws={str(k):v["values"] for k,v in draws.items()})
 
 
-if __name__=="__main__":
-    items=gather(sys.argv[1])
-    template=Path(__file__).with_name('reader.html').read_text(encoding='utf8')
-    payload=json.dumps(items,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
-    Path("deliverables/RepliScope-Evidence.html").write_text(template.replace('@@DATA@@',payload),encoding='utf8')
+def render(data):
+    template = (SOURCE/"reader.html").read_text(encoding="utf-8")
+    style = (SOURCE/"reader.css").read_text(encoding="utf-8")
+    script = (SOURCE/"reader.js").read_text(encoding="utf-8")
+    key = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    payload = json.dumps(gather(data), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    return (template.replace("@@STYLE@@", style).replace("@@HASH@@", key)
+            .replace("@@SCRIPT@@", script).replace("@@DATA@@", payload.replace("<", r"\u003c")))
 
+
+if __name__ == "__main__":
+    OUTPUT.write_text(render(sys.argv[1]), encoding="utf-8", newline="\n")
+    print("Built", OUTPUT, filehash(OUTPUT))
