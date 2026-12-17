@@ -1,0 +1,13 @@
+{
+  "issues": [
+    "The draft's 'finding' section incorrectly states that citation means rise slightly with team size. The primary data (S4) shows a non-monotonic trend: citations drop from 2 authors to 3, then rise steadily from 3 to 10.",
+    "The draft's 'uncertainty' section misinterprets the diagnostic. It claims the diagnostic suggests sampling variability or estimation errors. However, the provided evidence defines the diagnostic as resampling only a reference distribution to assess finite draw uncertainty, not an inferential test for bias or error in the method itself.",
+    "The draft's 'methods' section is acceptable but could be more precise about the conflict between text and code regarding the citation metric."
+  ],
+  "revised": {
+    "finding": "Disruption percentiles decline monotonically from one to ten authors, with a sharp drop at four members. Citation means dip from two to three authors before rising steadily through ten, showing no monotonic increase across all sizes.",
+    "methods": "Code implements mean citations despite text claiming median. Mean values align closely with reported figures, supporting the code's implementation over the textual description for reproduction purposes.",
+    "uncertainty": "Diagnostic resamples the reference distribution to quantify finite draw uncertainty. It does not test for systematic bias or estimation error. Most source values fall within intervals, except for four-author teams, indicating local deviation.",
+    "scope": "Results apply only to articles with one to ten authors. The analysis cannot determine causal mechanisms behind observed trends or generalize to larger teams or other publication types."
+  }
+}

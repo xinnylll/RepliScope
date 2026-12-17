@@ -1,0 +1,106 @@
+{
+  "findings": [
+    {
+      "subject": "Citation inclusion threshold",
+      "paper": "An article enters the plotted groups if and only if it received more than 4 citations.",
+      "code": "if 1<=ts<=10 and imp >= 4:",
+      "evidence": [
+        "P43",
+        "C50L07"
+      ],
+      "consequence": "The implementation includes articles with exactly 4 citations, whereas the text specifies strictly greater than 4. This results in a larger sample size for the plotted means and confidence intervals compared to the textual definition.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption reference sample source and size",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P46",
+        "C49L01",
+        "C51L01"
+      ],
+      "consequence": "The code samples 10,000 values from the full `disruption` array (derived from all rows in W) before filtering by team size or impact, matching the paper's description.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Team size range",
+      "paper": "Each point summarizes one team size from one to ten authors.",
+      "code": "if 1<=ts<=10 ... host.set_xlim(1, 10)",
+      "evidence": [
+        "P42",
+        "C50L07",
+        "C54L13"
+      ],
+      "consequence": "The filter restricts analysis to team sizes 1 through 10, and the plot x-axis limits match this range.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Impact metric definition",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "ximpPaper,yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T",
+      "evidence": [
+        "P44",
+        "C53L03",
+        "C50L08"
+      ],
+      "consequence": "The y-values for the impact series are calculated as the arithmetic mean of the `impact` field (citation count) for each team size group.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Disruption metric definition",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "xdisPaper,ydisPaper=np.array(sorted([(k,np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])) for k,v in disPaper.items()])).T",
+      "evidence": [
+        "P45",
+        "C53L02"
+      ],
+      "consequence": "The y-values for the disruption series are calculated as the mean of the percentile ranks of individual disruption scores relative to the reference sample.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap draw size",
+      "paper": "Each draw size is one tenth of the available group, rounded down.",
+      "code": "m=int(len(data)/10)",
+      "evidence": [
+        "P48",
+        "C52L12"
+      ],
+      "consequence": "The integer division truncates towards zero, effectively rounding down positive numbers, which matches the specification.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Number of bootstrap draws",
+      "paper": "Each interval uses fifty draws with replacement.",
+      "code": "calculateCI(...,'mean',50)",
+      "evidence": [
+        "P48",
+        "C53L05",
+        "C53L06",
+        "C52L14"
+      ],
+      "consequence": "The loop runs 50 times (`n=50`) to generate the bootstrap distribution for the confidence intervals.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Confidence interval calculation",
+      "paper": "Shading denotes central bootstrapped 90% intervals for the plotted statistics.",
+      "code": "a,b=[np.percentile(ms,5),np.percentile(ms,95)]",
+      "evidence": [
+        "P47",
+        "C52L20"
+      ],
+      "consequence": "The 5th and 95th percentiles of the bootstrap means define the bounds, creating a central 90% interval.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [
+    "The review note suggested changing the code to `imp > 4` to adhere to P43. However, the task requires reconstructing displayed quantities from primary materials. The actual code implements `imp >= 4`. Therefore, the reconstruction must reflect the code's behavior (`>= 4`) while noting the conflict with the text (`> 4`). The earlier note's 'correction' was an instruction to modify the code, not a description of the existing evidence."
+  ],
+  "limits": [
+    "The random sampling of the reference distribution (`random.sample`) lacks a fixed seed, meaning the specific percentile ranks and thus the exact position of the green line may vary between runs, although the statistical properties remain consistent.",
+    "The conflict regarding the citation threshold (`>= 4` vs `> 4`) means the reproduced figure will include articles with exactly 4 citations, which the text explicitly excludes. This affects the sample size and potentially the mean values for small teams where low-citation papers are more prevalent.",
+    "Variables `referenceAge` and `referencePopularity` are loaded but unused in Figure 2a plotting logic."
+  ],
+  "recipe": "1. Load dataset W.\n2. Extract the full `disruption` column from W.\n3. Create `DisruptionPaper` by randomly sampling 10,000 values from the full `disruption` column.\n4. Initialize dictionaries for impact and disruption data keyed by team size.\n5. Iterate through W. Filter rows where `1 <= teamsize <= 10` AND `impact >= 4` (Note: Code uses >=, Text says >).\n6. Append `impact` to `impPaper[teamsize]` and `disruption` to `disPaper[teamsize]`.\n7. For each team size 1-10:\n   a. Calculate Mean Impact: `mean(impPaper[k])`.\n   b. Calculate Mean Disruption Percentile: `mean(percentile_of_score(d, DisruptionPaper) for d in disPaper[k])`.\n8. Compute 90% CIs via Bootstrap:\n   a. For each group, set draw size `m = floor(N/10)`.\n   b. Perform 50 iterations: Sample `m` values with replacement, compute mean.\n   c. CI bounds are 5th and 95th percentiles of these 50 means.\n9. Plot Mean Impact (red/right axis) and Mean Disruption Percentile (green/left axis) against Team Size, with shaded CIs."
+}

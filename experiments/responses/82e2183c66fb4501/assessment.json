@@ -1,0 +1,97 @@
+{
+  "findings": [
+    {
+      "subject": "Analytic population selection criteria",
+      "paper": "Articles enter plotted groups if and only if they received at least 5 citations (P07). Points summarize team sizes from one to ten authors (P06).",
+      "code": "Filters `W` for `1<=ts<=10` and `imp >= 5` before aggregating into `impPaper` and `disPaper` dictionaries.",
+      "evidence": [
+        "P06",
+        "P07",
+        "C14L07",
+        "C14L08",
+        "C14L09"
+      ],
+      "consequence": "The plotted data points correspond exactly to the subset of articles defined by the paper's inclusion criteria.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, selected before the plotted groups are formed (P10).",
+      "code": "Samples 10,000 items from `list(disruption)` using `random.sample`. The variable `disruption` is extracted from the full array `W` in C13L01, prior to the filtering loop in C14. Thus, the sample is drawn from the unfiltered global distribution.",
+      "evidence": [
+        "P10",
+        "C13L01",
+        "C15L01"
+      ],
+      "consequence": "Percentile ranks are calculated against the global distribution of disruption scores in dataset W, not just the filtered high-impact subset, matching the paper's specification.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down (P11, P12).",
+      "code": "Function `calculateCI` computes `m=int(len(data)/10)` (floor division via int cast), loops `n=50` times, uses `np.random.choice` (default `replace=True`), and calculates 5th/95th percentiles.",
+      "evidence": [
+        "P11",
+        "P12",
+        "C16L12",
+        "C16L14",
+        "C16L17",
+        "C16L19",
+        "C16L20",
+        "C17L05",
+        "C17L06"
+      ],
+      "consequence": "The implementation correctly follows the specified bootstrap parameters (50 draws, 10% size, replacement, 90% CI).",
+      "status": "agrees"
+    },
+    {
+      "subject": "Definition of plotted Disruption statistic",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group (P09).",
+      "code": "Computes `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` for the main line. For CI, it passes a dictionary of pre-calculated percentile lists to `calculateCI` with method `'mean'`.",
+      "evidence": [
+        "P09",
+        "C17L02",
+        "C17L05"
+      ],
+      "consequence": "Both the point estimate and the bootstrap resampling operate on the pre-calculated percentile ranks, matching the paper's description.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Definition of plotted Impact statistic",
+      "paper": "The red line gives the median citation count for each team size (P08).",
+      "code": "Computes `np.median(v)` for the main line. Calls `calculateCI` with method `'median'` on `impPaper` for the confidence interval.",
+      "evidence": [
+        "P08",
+        "C17L03",
+        "C17L06"
+      ],
+      "consequence": "The implementation correctly uses the median for both the central tendency and the bootstrap intervals for impact.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Visual mapping of lines to colors",
+      "paper": "Red line for median citation count; Green line for mean disruption percentile (P08, P09).",
+      "code": "Plots Disruption with color `#117733` (Green) and Impact with color `#882255` (Purple/Magenta).",
+      "evidence": [
+        "P08",
+        "P09",
+        "C18L08",
+        "C18L09"
+      ],
+      "consequence": "The code uses a purple/magenta hex code (`#882255`) for the impact line, whereas the paper describes it as 'red'. This may be a stylistic choice or a discrepancy in color naming conventions between the text and the specific matplotlib palette used.",
+      "status": "unclear"
+    }
+  ],
+  "corrections": [
+    "Corrected status of 'Reference sample for disruption percentile ranking' from conflict to agrees: The code samples from `disruption` which is derived from the full `W` array before filtering, consistent with P10.",
+    "Corrected status of 'Bootstrap interval calculation method' from conflict to agrees: The code implements floor division for sample size, replacement sampling, and correct percentile bounds as described in P11/P12.",
+    "Corrected status of 'Definition of plotted Disruption statistic' from conflict to agrees: The code correctly averages percentile ranks for the line and bootstraps those ranks for the CI.",
+    "Corrected status of 'Definition of plotted Impact statistic' from conflict to agrees: The code correctly uses medians for both the line and the CI."
+  ],
+  "limits": [
+    "The code relies on `random.sample` and `np.random.choice` without setting a seed, meaning exact reproduction of the specific 10,000 reference scores and bootstrap intervals is impossible without the original random state.",
+    "Color discrepancy: Paper says 'red', code uses '#882255' (purple).",
+    "The `referenceAge` and `referencePopularity` fields are loaded and aggregated in the code (C14L10, C14L11) but are not used in the final plotting commands for Fig 2a shown in the snippet."
+  ],
+  "recipe": "1. Load dataset W containing teamsize, impact, and disruption columns.\n2. Extract the full column of disruption scores from W.\n3. Randomly sample 10,000 disruption scores from the full column to create a reference distribution (`DisruptionPaper`).\n4. Filter W to include only rows where teamsize is between 1 and 10 (inclusive) AND impact >= 5.\n5. Group the filtered data by teamsize into dictionaries `impPaper` (impact values) and `disPaper` (disruption values).\n6. For each teamsize group:\n   a. Calculate the median of the impact values for the y-axis.\n   b. Convert each article's disruption score to a percentile rank based on `DisruptionPaper` using `scipy.stats.percentileofscore`.\n   c. Calculate the mean of these percentile ranks for the y-axis.\n7. For each teamsize group, perform 50 bootstrap iterations to calculate 90% Confidence Intervals:\n   a. Determine sample size m = floor(group_size / 10).\n   b. Draw m items with replacement from the group's impact values; calculate the median.\n   c. Draw m items with replacement from the group's disruption percentile ranks; calculate the mean.\n8. Compute the 5th and 95th percentiles of the 50 bootstrap medians/means to form the lower and upper bounds of the CI.\n9. Plot teamsize on x-axis, disruption mean percentile on left y-axis (green line), and impact median on right y-axis (purple/red line), with shaded confidence intervals."
+}

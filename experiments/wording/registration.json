@@ -1,0 +1,55 @@
+{
+  "at": "2026-12-17T13:46:17.833+00:00",
+  "prior_controls": {
+    "integrated": "6077c77bb29477e458ec6df8cc8c3e0878143cdb90e4126fd143bb593c1a818c",
+    "static": "9613c7e49e8362a2f07db45276d08633b12413f866701f60ccd9c84516ee78be",
+    "single": "c9625d6efbe9e21b02641272d232b6da4ae07e397959fb402cd31e398e764f88"
+  },
+  "frozen_agent": "8500707340a16688517ac9422e421db26214e2b93047994e783598be9d381348",
+  "key_commitment": "cc80661941570021ffefb79520a49ac7c278324888cf1809837338c31b91e547",
+  "schedule": {
+    "2c021d1f43cb7bf7": "93b332ff017189d1a7942be3186e816d66a69cffcf5a5dbb2dd3e4ba24fd87e3",
+    "7de89cb5a138c55b": "ab93b5b5a7d84103ceb718fc12a0be1fd590bfdbb371a7219c75425676590989",
+    "c85c44becab38e9d": "5bd2121bb8c7b74960bb60162eaf6ff38b659a02d0af6348cf211bbdc882759e",
+    "b3faa200c09eb858": "decf78d31bb7a54e57f3ed02bfe89e40ae8c679db6c0f9d21bd8fcaa376b5388",
+    "82e2183c66fb4501": "6de6e44b2ada30a0da706873e1e18f66292a71ee9b383b41e8078e255f45eb8f",
+    "d433ec59a70756e5": "76cd9b0562058564e629469c51df31825f5282907cff56770100d5d507f823c3",
+    "13482cabe8dc8800": "f6395b9bf36d75dd744e3482fa060f61d5e4542a87afa6ce7947041172e8b902",
+    "186defdbf4fb5426": "4e277d0caa6f957f0ad43ab640b4058125a83b29ec63535ca4e88b10339c07f3",
+    "66e2f2cc902516e1": "3a44cc90f2b1e61057edd777c73e2fa5979a374654ea9e56f966cfbd02b40930",
+    "c96d17da0b7ec6d1": "0481c5e571b8c16b887aaad78dd9734fa4648f3b3a6a15c27e17ef61f8ccb489",
+    "d03892e5a014fbd0": "4d3a9555c40f2e313b0e8f18eed54c12b737dbcffe4f85aea3a7198640be77e8",
+    "49fe83182024da25": "b2add952e0600bc008d1350185646da57bf62b018d139b07eb957b092a76c787",
+    "ed096754b6d0ec04": "32ac36bbbe2f297d416f266536e8d919a1e9074be9dac4a29881e826ab9d93cc",
+    "cf16e38a7ea31db7": "4eb12dd8c0a240df94d47f311f69275a735614572b88a38bf256eacfe4c946c8",
+    "4cc2f08792f9d70e": "ccbfe66ee9e6939c455a10f7dc520b1fa1d477154cdcc69696db7ad76c8d1c53",
+    "7e2b93264da71ec7": "7faccec4e907518d62571b8b5fcc243795451dce3102a2897d99e5d10036f2e5",
+    "f0f0382a127ce104": "7bf2333f7e6c7f58773c963a0251cb23a14ed7e59dadecd95c3fc094a6c4f029",
+    "db503f01e1b183c1": "59f1356a40e4a8710b008fcbed1c11f8daf9737780a86a0998e46fae6e79b743",
+    "db9f31c04ddf23df": "40c4d9e39db3f119e4b380e497f1581ad5dcb6dac1ecd8f73f65030d639a926c",
+    "5016723e1f796acc": "4017c117a0acbd4054a5b256d3249a6db448c5e3f17143025c69314354dfcb44"
+  },
+  "model": "qwen3.8-flash",
+  "source_hashes": {
+    "article": "9541b3edf99d4953703c6f78e0c0d19dab4c02a05e0bb90785a07729b5921a0c",
+    "implementation": "7d75d0726368492eb72a08bbff1c27696c6b3db8476de79abb19bb4c56aab297",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  },
+  "protocol": "ee875b771d0273c2970ac35b0d5f9c3e8e1f01c0f0bc69c8484ea72356c44ce6",
+  "scripts": {
+    "__init__.py": "c5bd521adcfa5a33ba11cac6afe7a4cd9fdcfe6beb2d3b5289d07bcf3bcfb6f6",
+    "baseline.py": "d3774e1d4deda9271e00e8fbe73f2a9493c79b1fa02d94d64c4fd15b10271231",
+    "cases.py": "d849374f6dcc886b3a8018a95628604f78f877ef831497b06f33dd58b3bb405d",
+    "controls.py": "5fa871d43617569b2c2517de0867414872de978256ef18ca40c73fcf6806a851",
+    "grade.py": "a2bb9c35a413deaf0d5d6b476a66cd5591ab018ce61a47769e97e8afbf2067aa",
+    "runner.py": "95e14a3ca819eb2364c94dc84f2725ee53a16427edbbe0b8b43d292517edc2a7",
+    "wording.py": "797b31b6a4369093e8e42b7c8f8ae3ab18604489264530ad3cb7721825061862"
+  },
+  "parent": "866fd33f1b863b5470a759a44f55e840f94a079df34cfc16958332e02b0b5657",
+  "purpose": "Follow-up sensitivity to ambiguous temporal wording. Post hoc. Paired, no new independent cases.",
+  "intervention": {
+    "before": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+    "after": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves."
+  },
+  "shuffle_seed": "da484ca3f255edd59d180f34cb6e724f6328560246ba2acd"
+}

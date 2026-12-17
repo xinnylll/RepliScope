@@ -1,0 +1,100 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data Source and Population",
+      "paper": "Uses research articles in W (P07).",
+      "code": "Loads pickle file 'teamsize_impact_disrup_refAge_refPop.pkl' into variable W (C09L03).",
+      "evidence": [
+        "P07",
+        "C09L03"
+      ],
+      "consequence": "The analysis operates on the same dataset defined as W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team Size Range",
+      "paper": "Points summarize team sizes from one to ten authors (P07).",
+      "code": "Filters for `1<=ts<=10` (C15L07) and iterates `range(1,11)` for CI calculation (C17L10).",
+      "evidence": [
+        "P07",
+        "C15L07",
+        "C17L10"
+      ],
+      "consequence": "Only articles with 1-10 authors are included in the plotted groups."
+    },
+    {
+      "status": "agrees",
+      "subject": "Citation Threshold Filter",
+      "paper": "Articles with fewer than six citations are left out (P08).",
+      "code": "Filters for `imp >= 6` where imp is impact/citations (C15L07).",
+      "evidence": [
+        "P08",
+        "C15L07"
+      ],
+      "consequence": "Low-citation papers (<6) are excluded from both curves."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact Metric Definition",
+      "paper": "Red line gives mean citation count (P09).",
+      "code": "Calculates `np.mean(v)` for `impPaper` (C18L03), which stores impact values. Plots `yimpPaper` on secondary axis labeled 'Citations' (C19L09, C19L20).",
+      "evidence": [
+        "P09",
+        "C18L03",
+        "C19L09",
+        "C19L20"
+      ],
+      "consequence": "The red curve represents the arithmetic mean of citations per team size."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption Reference Distribution Scope",
+      "paper": "Reference is a shared sample of 10,000 raw scores from all of W, before the plotted groups are selected (P11).",
+      "code": "Samples `DisruptionPaper` from `list(disruption)` (C16L01). The variable `disruption` is derived from `np.array(W).T` (C14L01), representing the full unfiltered dataset.",
+      "evidence": [
+        "P11",
+        "C14L01",
+        "C16L01"
+      ],
+      "consequence": "The draft incorrectly flagged this as a conflict based on a misreading of the code flow. The code correctly samples from the global `disruption` array (all of W) rather than the filtered `disPaper` dictionary. Therefore, the implementation agrees with the paper's specification that the reference distribution comes from 'all of W' before filtering."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption Metric Transformation",
+      "paper": "Green line is the percentile rank of the group mean raw disruption score (P10).",
+      "code": "Calculates mean raw disruption (`np.mean(v)` for `disPaper`) at C18L02. Then converts these means to percentiles using `stats.percentileofscore(DisruptionPaper, i)` at C18L08.",
+      "evidence": [
+        "P10",
+        "C18L02",
+        "C18L08"
+      ],
+      "consequence": "The green curve shows the percentile position of the average disruption score for each team size relative to the baseline distribution."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap Interval Methodology",
+      "paper": "Shading denotes central bootstrapped 90% intervals (P12). Each interval uses fifty draws (P13). Draw size is one tenth of available group, rounded down (P13).",
+      "code": "Function `calculateCI` takes `n=50` (called at C18L05/L06). Inside loop, `m=int(len(data)/10)` (C17L12). Computes percentiles 5 and 95 of the bootstrap means (C17L20).",
+      "evidence": [
+        "P12",
+        "P13",
+        "C17L08",
+        "C17L12",
+        "C17L20",
+        "C18L05",
+        "C18L06"
+      ],
+      "consequence": "Confidence intervals are generated via 50 bootstrap resamples of size N/10, reporting the 5th and 95th percentiles of the resulting means."
+    }
+  ],
+  "recipe": "1. Load article data W containing team size, impact (citations), and disruption scores.\n2. Extract the `disruption` column from the entire unfiltered dataset W to form the global reference pool.\n3. Randomly sample 10,000 values from this global `disruption` pool to create `DisruptionPaper`.\n4. Filter W to include only articles with team size 1-10 and impact >= 6.\n5. Group filtered articles by team size.\n6. For Impact: Calculate the mean citation count for each team size.\n7. For Disruption: Calculate the mean raw disruption score for each team size.\n8. Convert each team-size mean disruption score to its percentile rank within the `DisruptionPaper` reference distribution.\n9. For Confidence Intervals: For each team size, perform 50 bootstrap iterations. In each iteration, draw a sample of size floor(N_group / 10) with replacement from the group's data. Compute the mean of the sample. Determine the 5th and 95th percentiles of these 50 bootstrap means. Apply this process to both Impact and Disruption metrics.\n10. Plot Mean Impact (red) and Percentile Disruption (green) against Team Size, with shaded regions representing the calculated 90% confidence intervals.",
+  "limits": [
+    "The implementation relies on `random.sample` without an explicit seed set in the provided snippet, meaning exact reproduction of the specific 10,000 reference values requires matching the random state or accepting statistical equivalence.",
+    "The bootstrap draw size is strictly `int(len(data)/10)` (C17L12), truncating fractional results, consistent with 'rounded down' (P13).",
+    "The code calculates CIs for the *mean* disruption score first, then converts those means to percentiles (C18L05 -> C18L09). This matches the paper's description of shading for 'plotted statistics' (P12), where the plotted statistic is the percentile of the mean."
+  ],
+  "corrections": [
+    "Change status of 'Disruption Metric Transformation' finding from 'conflict' to 'agrees'. The draft's reasoning contained a self-correction ('Wait, looking closer...') but failed to update the final status field. The code correctly samples from the unfiltered `disruption` array (derived from all of W) as specified in P11."
+  ]
+}

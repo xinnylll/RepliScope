@@ -1,0 +1,86 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data source and population definition",
+      "paper": "Uses research articles in W. Points summarize team sizes from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Iterates through `W`, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P57",
+        "C59L03",
+        "C65L06",
+        "C65L07"
+      ],
+      "consequence": "The plotted x-axis corresponds to integer team sizes 1-10 derived from the full dataset W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Article eligibility criterion",
+      "paper": "Articles enter plotted groups if and only if they received at least 3 citations.",
+      "code": "Filter condition `imp >= 3` is applied inside the loop before appending data to group dictionaries.",
+      "evidence": [
+        "P58",
+        "C65L07",
+        "C65L08"
+      ],
+      "consequence": "Only articles with impact (citations) >= 3 contribute to the means and confidence intervals."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact statistic calculation",
+      "paper": "Red line gives the mean citation count for each team size.",
+      "code": "`yimpPaper` is calculated as `np.mean(v)` where `v` contains the `impact` values for each team size group.",
+      "evidence": [
+        "P59",
+        "C68L03"
+      ],
+      "consequence": "The red curve represents the arithmetic mean of raw citation counts per eligible article in each team-size bin."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption statistic calculation",
+      "paper": "Green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "`ydisPaper` calculates `stats.percentileofscore(DisruptionPaper, d)` for each article's disruption score `d`, then takes the `np.mean` of these percentiles per team size.",
+      "evidence": [
+        "P60",
+        "C68L02"
+      ],
+      "consequence": "The green curve represents the average percentile rank of disruption scores, not the mean raw disruption score."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample for ranking",
+      "paper": "Reference is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible regardless of curve eligibility.",
+      "code": "`DisruptionPaper=random.sample(list(disruption),10000)` draws from the entire `disruption` array (all rows of W) before any filtering by team size or impact occurs.",
+      "evidence": [
+        "P61",
+        "C66L01"
+      ],
+      "consequence": "Percentile ranks are computed against a global reference distribution, ensuring comparability across team sizes."
+    },
+    {
+      "status": "agrees",
+      "subject": "Confidence interval method",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function performs bootstrap: `n=50` iterations (`range(n)`), sample size `m=int(len(data)/10)`, using `np.random.choice`. Percentiles 5 and 95 are taken from the bootstrap means.",
+      "evidence": [
+        "P62",
+        "P63",
+        "C67L08",
+        "C67L12",
+        "C67L14",
+        "C67L17",
+        "C67L20"
+      ],
+      "consequence": "Error bars represent the 5th and 95th percentiles of the sampling distribution of the mean, based on subsamples of size N/10."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference list `DisruptionPaper` by randomly sampling 10,000 values from the 'disruption' column of all rows in W.\n3. Initialize empty lists/dicts for grouping by team size.\n4. Iterate through all rows in W:\n   a. If teamsize is between 1 and 10 (inclusive) AND impact >= 3:\n      i. Append 'impact' to the impact list for that team size.\n      ii. Calculate the percentile rank of the row's 'disruption' value against `DisruptionPaper` using `scipy.stats.percentileofscore`. Append this rank to the disruption list for that team size.\n5. For each team size 1-10:\n   a. Compute the mean of the impact list -> Red Line Y-value.\n   b. Compute the mean of the disruption percentile list -> Green Line Y-value.\n6. Compute Confidence Intervals via Bootstrap:\n   a. For each team size, let N be the number of eligible articles.\n   b. Set subsample size m = floor(N / 10).\n   c. Perform 50 iterations: draw m items with replacement from the group's data, compute the mean.\n   d. The CI bounds are the 5th and 95th percentiles of these 50 means.\n7. Plot Mean Impact vs Team Size (right axis) and Mean Disruption Percentile vs Team Size (left axis) with shaded CIs.",
+  "limits": [
+    "The code uses `random.sample` for the reference set, which implies non-deterministic results unless a seed is set (not shown in snippet).",
+    "The bootstrap implementation uses `np.random.choice` without a fixed seed, leading to variation in CI bounds across runs.",
+    "The paper states 'central bootstrapped 90% intervals'; the code implements this by taking the 5th and 95th percentiles of the bootstrap distribution of means.",
+    "The code filters `1<=ts<=10` but does not explicitly exclude other team sizes from the reference sample generation, consistent with the paper's statement that every row is eligible for the reference.",
+    "The variable `depPaper` and `popPaper` are populated in the loop but never used in the plotting or CI calculation for Fig 2a."
+  ]
+}

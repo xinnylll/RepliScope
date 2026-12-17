@@ -1,0 +1,83 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data source and population definition",
+      "paper": "Uses research articles in W. Articles enter plotted groups if they received at least 9 citations.",
+      "code": "Loads W from 'teamsize_impact_disrup_refAge_refPop.pkl'. Filters rows where `1<=ts<=10` and `imp >= 9`.",
+      "evidence": [
+        "P55",
+        "P56",
+        "C57L03",
+        "C63L07"
+      ],
+      "consequence": "The analytic population for the curves consists of articles with team sizes 1-10 and citation counts >= 9."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of curve eligibility.",
+      "code": "Draws `DisruptionPaper` using `random.sample(list(disruption), 10000)`. The variable `disruption` is derived from `np.array(W).T`, which includes all rows in W (including those filtered out by impact/team size).",
+      "evidence": [
+        "P59",
+        "C62L01",
+        "C64L01"
+      ],
+      "consequence": "The implementation correctly uses the full dataset W for the reference distribution, matching the paper's description that every row is eligible for the reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Plotted statistics: Mean Impact and Disruption Percentile",
+      "paper": "Red line gives mean citation count. Green line is percentile rank of group mean raw disruption score.",
+      "code": "Calculates `yimpPaper` as mean of `impPaper` (citations). Calculates `ydisPaper` as mean of `disPaper` (raw disruption), then converts to percentile using `stats.percentileofscore(DisruptionPaper, i)`.",
+      "evidence": [
+        "P57",
+        "P58",
+        "C66L02",
+        "C66L03",
+        "C66L08"
+      ],
+      "consequence": "The code computes the mean raw disruption first, then ranks it against the reference sample, consistent with the paper."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "Function `calculateCI` takes `n=50`. Inside loop, `m=int(len(data)/10)`. It appends `np.mean(np.random.choice(data,m))` to list `ms`. Finally calculates percentiles `[5, 95]` of `ms`.",
+      "evidence": [
+        "P60",
+        "P61",
+        "C65L08",
+        "C65L12",
+        "C65L17",
+        "C65L20"
+      ],
+      "consequence": "The code implements a bootstrap of means (resampling data, computing mean, repeating 50 times) rather than resampling the statistic directly or using standard error formulas. This matches the 'bootstrapped' description. However, note that `np.random.choice` defaults to sampling *with* replacement, which aligns with the text."
+    },
+    {
+      "status": "unclear",
+      "subject": "Axis assignment and labels",
+      "paper": "Fig 2a shows points summarizing team size. Red line is mean citation count. Green line is disruption percentile.",
+      "code": "Plots `xdisPaper` vs `ydisPaper` on `host` axis (left/y-axis) labeled 'Disruption percentile'. Plots `ximpPaper` vs `yimpPaper` on `par1` axis (right/twin y-axis) labeled 'Citations'. Colors are hardcoded hex codes (`#117733` green, `#882255` red/purple).",
+      "evidence": [
+        "P55",
+        "P57",
+        "P58",
+        "C67L08",
+        "C67L09",
+        "C67L19",
+        "C67L20"
+      ],
+      "consequence": "The code assigns Disruption to the left axis and Citations to the right axis. The paper text does not explicitly specify which axis corresponds to which metric, only the colors. The color mapping in code (Green=Disruption, Red/Purple=Citations) matches the text description (Green=Disruption, Red=Citation)."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference distribution: Randomly sample 10,000 values from the 'disruption' column of the entire W table (no filtering).\n3. Filter W to create analysis groups: Keep rows where 1 <= teamsize <= 10 AND impact >= 9.\n4. Group the filtered data by teamsize (1 to 10).\n5. For each teamsize group:\n   a. Calculate Mean Impact: Average of 'impact' values.\n   b. Calculate Mean Raw Disruption: Average of 'disruption' values.\n   c. Calculate Disruption Percentile: Rank the Mean Raw Disruption against the reference distribution (using `percentileofscore`).\n   d. Calculate Bootstrap CIs (90%):\n      - Determine sample size m = floor(group_size / 10).\n      - Perform 50 iterations: Sample m values with replacement from the group's 'impact' (or 'disruption') array, compute the mean.\n      - Take the 5th and 95th percentiles of these 50 means as the CI bounds.\n      - For Disruption CI, convert the bound means to percentiles using the reference distribution.\n6. Plot Mean Impact vs Team Size (Right Axis) and Disruption Percentile vs Team Size (Left Axis) with shaded regions for the CIs.",
+  "limits": [
+    "The bootstrap procedure uses only 50 samples, which may result in noisy confidence interval estimates compared to standard high-repetition bootstraps.",
+    "The reference sample for disruption percentiles is fixed at 10,000 draws from the full dataset; this introduces Monte Carlo error in the percentile estimation itself.",
+    "The code filters for `impact >= 9` but does not explicitly handle missing values (NaNs) in the input arrays before aggregation, assuming clean data in W.",
+    "The plotting code uses specific hex colors (#117733, #882255) which correspond to Green and Red/Maroon, matching the text description, but visual reproduction depends on matplotlib default styling for line widths and markers.",
+    "The `referenceAge` and `referencePopularity` columns are loaded and unpacked but not used in the Figure 2a computation."
+  ],
+  "corrections": []
+}

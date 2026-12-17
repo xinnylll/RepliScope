@@ -1,0 +1,5 @@
+{
+  "tool": "repeat_reference",
+  "id": "S3",
+  "purpose": "Does the variation in S3 (primary disruption percentile) fall within the expected stochastic range of the 10,000-sample reference draw?"
+}

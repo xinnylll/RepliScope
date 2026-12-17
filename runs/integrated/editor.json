@@ -1,0 +1,14 @@
+{
+  "issues": [
+    "The draft claims citation counts rise monotonically, but the primary data shows a local reversal: mean citations drop from team size 2 to 3.",
+    "The draft states disruption scores fall monotonically, but the primary data shows a local reversal: disruption percentile rises from team size 7 to 8.",
+    "The draft incorrectly attributes the single out-of-bounds diagnostic point to 'stochastic selection affecting precision'; the diagnostic resamples only the reference distribution and does not test curve stability or seed effects.",
+    "The draft's methods section conflates the code's calculation (percentile of group mean) with the text's description (average of individual percentiles), failing to note that these are mathematically distinct operations which yield divergent results."
+  ],
+  "revised": {
+    "finding": "Mean citations generally increase with team size but dip between two and three authors. Disruption percentiles decline overall yet show a slight rise between seven and eight authors before falling again.",
+    "methods": "The code ranks group means against a random subsample, while the text describes averaging individual percentiles. These distinct calculations produce divergent values, with the code's approach matching reported figures more closely than the textual description implies.",
+    "uncertainty": "The diagnostic resamples the reference distribution to estimate variability in ranking positions. It confirms that one value falls outside the empirical range, indicating sensitivity to the specific reference draw rather than testing curve stability.",
+    "scope": "This analysis covers articles with at least one citation and valid disruption scores for teams of one to ten authors. It cannot establish causal links between collaboration size and innovation type or address larger teams."
+  }
+}

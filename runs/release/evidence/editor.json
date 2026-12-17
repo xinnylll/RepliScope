@@ -1,0 +1,14 @@
+{
+  "issues": [
+    "The draft incorrectly states that mean citation counts rise from twenty two to thirty. The data shows a non-monotonic trend: it rises from team size 1 to 2, drops at team size 3, and then rises again.",
+    "The draft claims the disruption percentile falls from eighty six to thirty six. The actual range is approximately eighty six to thirty seven (specifically 86.41 to 36.41).",
+    "The draft attributes the discrepancy for four-author teams to 'data filtering or calculation methods'. The diagnostic only tests sampling variability of the reference distribution; it cannot identify specific causes like filtering errors.",
+    "The draft conflates the bootstrap confidence intervals with the diagnostic's empirical range. The diagnostic resamples a reference distribution to assess stability, not to perform an inferential test on the difference."
+  ],
+  "revised": {
+    "finding": "Mean citations generally increase with team size but dip slightly at three authors before rising again. Disruption percentiles decrease steadily as team size grows, indicating larger teams produce less disruptive work.",
+    "methods": "Calculating the percentile of the mean disruption score aligns closely with published values, whereas averaging individual percentiles yields a poor fit. This supports transforming aggregate scores rather than individual ones.",
+    "uncertainty": "The diagnostic shows that sampling variability in the reference distribution alone does not explain the deviation for four-author teams. The cause of this mismatch remains unresolved without further testing.",
+    "scope": "This analysis covers cited articles with valid disruption scores for teams of one to ten authors. It cannot establish trends for uncited works or teams larger than ten authors."
+  }
+}

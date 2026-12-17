@@ -1,0 +1,20 @@
+{
+  "request": "cd1333c8f326acf0d564fda4561879920d3efb4901bdce70842aceebb71a57b9",
+  "id": "chatcmpl-bd6f9b7d-8bbf-90a9-a426-792626ee5e60",
+  "model": "qwen3.8-flash",
+  "usage": {
+    "prompt_tokens": 3848,
+    "completion_tokens": 927,
+    "total_tokens": 4775,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3848
+    },
+    "completion_tokens_details": {
+      "text_tokens": 927
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 8.438,
+  "text": "{\n  \"group\": \"teamsize\",\n  \"start\": 1,\n  \"stop\": 10,\n  \"filter\": \"(teamsize >= 1) & (teamsize <= 10)\",\n  \"bootstrap\": {\n    \"fraction\": 0.1,\n    \"repeats\": 50,\n    \"level\": 0.95\n  },\n  \"series\": [\n    {\n      \"metric\": \"disruption\",\n      \"role\": \"primary\",\n      \"label\": \"Mean Disruption Percentile (Code)\",\n      \"expr\": \"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))\",\n      \"basis\": [\n        \"C12L02\",\n        \"C12L08\",\n        \"C10L01\"\n      ],\n      \"rationale\": \"The code calculates the mean disruption score per team size (C12L02) and converts it to a percentile rank against a random sample of 10,000 full-dataset disruption values (C10L01, C12L08). This matches the 'average disruption percentile' description in P06.\"\n    },\n    {\n      \"metric\": \"disruption\",\n      \"role\": \"sensitivity\",\n      \"label\": \"Median Disruption Percentile (Alt)\",\n      \"expr\": \"percentileofscore(sample(all_disruption, 10000), np.median(disruption))\",\n      \"basis\": [\n        \"P06\",\n        \"C12L02\"\n      ],\n      \"rationale\": \"While the code uses mean, 'average' can sometimes imply median in robust statistics contexts, or this serves as a sensitivity check for skewness in disruption scores which are bounded [-1, 1].\"\n    },\n    {\n      \"metric\": \"citations\",\n      \"role\": \"primary\",\n      \"label\": \"Mean Citations (Code)\",\n      \"expr\": \"np.mean(impact)\",\n      \"basis\": [\n        \"C12L03\"\n      ],\n      \"rationale\": \"The released code explicitly calculates `np.mean(v)` for impact/citations (C12L03). Although the paper text (P05) claims 'median citations', the instruction is to implement what is drawn in the released code as the primary specification.\"\n    },\n    {\n      \"metric\": \"citations\",\n      \"role\": \"alternative\",\n      \"label\": \"Median Citations (Paper Text)\",\n      \"expr\": \"np.median(impact)\",\n      \"basis\": [\n        \"P05\"\n      ],\n      \"rationale\": \"The paper text states that 'median citations' are plotted (P05). This contradicts the code implementation (mean) but represents the textual claim. Implemented as an alternative due to the conflict noted in findings.\"\n    }\n  ],\n  \"decisions\": [\n    \"Primary metric for 'disruption' follows the code's use of `np.mean` followed by `stats.percentileofscore` against a reference distribution.\",\n    \"Reference distribution for disruption percentiles uses `sample(all_disruption, 10000)` to mimic the `random.sample(list(disruption), 10000)` in C10L01. Note: The engine's `sample` function draws without replacement from the full array, whereas Python's `random.sample` also draws without replacement. If the full array is large enough, these are equivalent.\",\n    \"Primary metric for 'citations' follows the code's `np.mean` (C12L03), despite the paper text claiming 'median' (P05). The median version is provided as an alternative.\",\n    \"Bootstrap parameters (10% fraction, 50 repeats, 95% level) are derived from `calculateCI` usage in C12L05/C12L06 and definition in C11L08-C11L21.\",\n    \"Filter restricts analysis to team sizes 1-10 inclusive, consistent with C09L07 and P08.\"\n  ]\n}"
+}

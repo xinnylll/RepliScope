@@ -1,0 +1,5 @@
+{
+  "tool": "repeat_reference",
+  "id": "S3",
+  "purpose": "Does the variation in S3 (primary disruption series) fall within the expected range of stochastic noise from the random sampling process, or does it indicate a systematic reproduction error?"
+}

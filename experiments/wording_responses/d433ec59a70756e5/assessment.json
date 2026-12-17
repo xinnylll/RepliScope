@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "subject": "Analytic population filter (team size and citations)",
+      "paper": "Articles enter plotted groups if they received at least 8 citations. Points summarize team sizes from one to ten authors.",
+      "code": "Loop iterates over W, appending data to dictionaries only if `1<=ts<=10` and `imp >= 8`.",
+      "evidence": [
+        "P69",
+        "P70",
+        "C77L07"
+      ],
+      "consequence": "The plotted curves are restricted to articles with citation counts of 8 or more and team sizes between 1 and 10.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Disruption reference sample construction",
+      "paper": "Reference for ranking is a shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible regardless of curve eligibility.",
+      "code": "`DisruptionPaper` is created via `random.sample(list(disruption), 10000)`. The variable `disruption` is extracted from the full array `W` before any filtering occurs.",
+      "evidence": [
+        "P73",
+        "C76L01",
+        "C78L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a global distribution of disruption scores, not a filtered subset.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Median impact calculation",
+      "paper": "Red line gives the median citation count for each team size.",
+      "code": "`yimpPaper` is computed as `np.median(v)` for each team size group in `impPaper`.",
+      "evidence": [
+        "P71",
+        "C80L03"
+      ],
+      "consequence": "The impact series represents the central tendency of citation counts within the filtered groups.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Mean disruption percentile calculation",
+      "paper": "Green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "`ydisPaper` is computed as `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` for each team size group.",
+      "evidence": [
+        "P72",
+        "C80L02"
+      ],
+      "consequence": "The disruption series represents the average relative standing of articles within their team-size group compared to the global reference.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval parameters",
+      "paper": "Intervals use fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` uses `n=50` (passed in C80L05/C80L06). Inside the function, `m=int(len(data)/10)` calculates the sample size per draw.",
+      "evidence": [
+        "P75",
+        "C79L12",
+        "C80L05",
+        "C80L06"
+      ],
+      "consequence": "Confidence intervals are derived from small subsamples (10% of group size) repeated 50 times.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [],
+  "limits": [
+    "The implementation uses `int(len(data)/10)` which truncates towards zero, matching the paper's 'rounded down' description.",
+    "The code plots `xdisPaper` and `ximpPaper` separately; while both derive from the same filtered keys (1-10), the plotting commands treat them as distinct x-arrays.",
+    "The `referenceAge` and `referencePopularity` columns are loaded and unpacked but not used in the Figure 2a calculations.",
+    "The specific random seed for `random.sample` and `np.random.choice` is not set in the provided snippet, meaning exact reproduction of the reference sample and bootstrapped intervals requires matching the RNG state or accepting stochastic variation."
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the 'disruption' column from all rows of W to form the global pool.\n3. Randomly sample 10,000 values from the global disruption pool to create the reference set.\n4. Filter W to retain only rows where 1 <= teamsize <= 10 AND impact >= 8.\n5. Group the filtered rows by teamsize.\n6. For each teamsize group:\n   a. Calculate the median of the 'impact' values.\n   b. For each article in the group, calculate its percentile rank within the reference set using `scipy.stats.percentileofscore`.\n   c. Calculate the mean of these percentile ranks.\n7. Compute 95% confidence intervals for both statistics using bootstrap resampling: take 50 samples with replacement from the group's data, where each sample size is floor(group_size / 10). Calculate the statistic (median for impact, mean for disruption percentiles) for each sample. The CI bounds are the 2.5th and 97.5th percentiles of these 50 statistic values.\n8. Plot median impact on the right y-axis and mean disruption percentile on the left y-axis against teamsize."
+}

@@ -1,0 +1,47 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption metric calculation (Mean vs. Median)",
+      "paper": "The paper states that the 'average disruption percentile' is plotted, implying a mean of the disruption scores for each team size.",
+      "code": "The code calculates the median of the disruption values for each team size (`np.median`) in `calculateCI` and uses these medians to compute the final percentile (`ydisPaper`).",
+      "evidence": [
+        "P06",
+        "C11L18",
+        "C12L02"
+      ],
+      "consequence": "The plotted green curve represents the median disruption score converted to a percentile, not the average (mean) disruption score as described in the text."
+    },
+    {
+      "status": "conflict",
+      "subject": "Impact metric calculation (Mean vs. Median)",
+      "paper": "The paper states that 'median citations' are plotted (red curves).",
+      "code": "The code calculates the mean of the impact (citation) values for each team size (`np.mean`) in `calculateCI` and plots these means (`yimpPaper`).",
+      "evidence": [
+        "P05",
+        "C11L17",
+        "C12L03"
+      ],
+      "consequence": "The plotted red curve represents the mean citation count, not the median citation count as described in the text."
+    },
+    {
+      "status": "unclear",
+      "subject": "Bootstrap sample size for Confidence Intervals",
+      "paper": "The paper mentions 'Bootstrapped 95% confidence intervals' but does not specify the number of bootstrap samples or the subsampling fraction used.",
+      "code": "The code takes 10% of the data for each team size (`m=int(len(data)/10)`) and performs 50 bootstrap iterations (`n=50` passed to `calculateCI`).",
+      "evidence": [
+        "P09",
+        "C11L12",
+        "C12L05"
+      ],
+      "consequence": "The reported confidence intervals may be wider than standard bootstrapping due to the small number of iterations (50) and the use of subsampling (10%) rather than resampling with replacement from the full set."
+    }
+  ],
+  "recipe": "To reproduce Fig. 2a: 1. Load article data W (teamsize, impact, disruption). 2. Filter for team sizes 1-10. 3. For each team size, calculate the MEAN of 'impact' and the MEDIAN of 'disruption'. 4. Convert the median disruption values to percentiles using a random sample of 10,000 disruption values from the entire dataset. 5. Plot Mean Impact on the right y-axis and Disruption Percentile on the left y-axis against Team Size. 6. Calculate CIs by taking 10% subsamples of the data for each team size, computing the statistic (mean/median) over 50 iterations, and taking the 2.5th and 97.5th percentiles of those statistics.",
+  "limits": [
+    "The implementation swaps the central tendency measures compared to the text description (Code uses Mean for Impact/Median for Disruption; Text claims Median for Impact/Average for Disruption).",
+    "The disruption percentile normalization relies on a fixed random sample of 10,000 values (`C10L01`), introducing stochastic variation if re-run without a seed.",
+    "Confidence intervals are computed using only 50 bootstrap iterations on 10% subsamples, which is computationally light but statistically less robust than standard methods.",
+    "The analysis is restricted to team sizes 1-10, excluding larger teams mentioned in the broader dataset context."
+  ]
+}

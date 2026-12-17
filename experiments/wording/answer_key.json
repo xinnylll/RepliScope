@@ -1,0 +1,247 @@
+{
+  "seed": "17adde865e2f4951b271f881a843dc597f45fe2a05a4f85e",
+  "key": {
+    "c85c44becab38e9d": {
+      "pair": 1,
+      "family": "stat",
+      "different": false,
+      "anchor": [
+        "P15",
+        "C24L03"
+      ],
+      "style": "literal",
+      "source": "median",
+      "implemented": "median"
+    },
+    "c96d17da0b7ec6d1": {
+      "pair": 1,
+      "family": "stat",
+      "different": true,
+      "anchor": [
+        "P15",
+        "C24L03"
+      ],
+      "style": "literal",
+      "source": "median",
+      "implemented": "mean"
+    },
+    "5016723e1f796acc": {
+      "pair": 2,
+      "family": "stat",
+      "different": false,
+      "anchor": [
+        "P59",
+        "C68L03"
+      ],
+      "style": "literal",
+      "source": "mean",
+      "implemented": "mean"
+    },
+    "13482cabe8dc8800": {
+      "pair": 2,
+      "family": "stat",
+      "different": true,
+      "anchor": [
+        "P59",
+        "C68L03"
+      ],
+      "style": "literal",
+      "source": "mean",
+      "implemented": "median"
+    },
+    "cf16e38a7ea31db7": {
+      "pair": 3,
+      "family": "order",
+      "different": false,
+      "anchor": [
+        "P63",
+        "C71L02",
+        "C71L08"
+      ],
+      "style": "literal",
+      "source": "reduce_first",
+      "implemented": "reduce_first"
+    },
+    "66e2f2cc902516e1": {
+      "pair": 3,
+      "family": "order",
+      "different": true,
+      "anchor": [
+        "P63",
+        "C71L02",
+        "C71L08"
+      ],
+      "style": "literal",
+      "source": "rank_first",
+      "implemented": "reduce_first"
+    },
+    "82e2183c66fb4501": {
+      "pair": 4,
+      "family": "order",
+      "different": false,
+      "anchor": [
+        "P09",
+        "C17L02"
+      ],
+      "style": "literal",
+      "source": "rank_first",
+      "implemented": "rank_first"
+    },
+    "2c021d1f43cb7bf7": {
+      "pair": 4,
+      "family": "order",
+      "different": true,
+      "anchor": [
+        "P09",
+        "C17L02"
+      ],
+      "style": "literal",
+      "source": "reduce_first",
+      "implemented": "rank_first"
+    },
+    "db9f31c04ddf23df": {
+      "pair": 5,
+      "family": "population",
+      "different": false,
+      "anchor": [
+        "P09",
+        "C16L07"
+      ],
+      "style": "inclusive",
+      "source": 3,
+      "implemented": 3
+    },
+    "ed096754b6d0ec04": {
+      "pair": 5,
+      "family": "population",
+      "different": true,
+      "anchor": [
+        "P09",
+        "C16L07"
+      ],
+      "style": "inclusive",
+      "source": 3,
+      "implemented": 4
+    },
+    "7e2b93264da71ec7": {
+      "pair": 6,
+      "family": "population",
+      "different": false,
+      "anchor": [
+        "P43",
+        "C50L07"
+      ],
+      "style": "exclusive",
+      "source": 5,
+      "implemented": 5
+    },
+    "f0f0382a127ce104": {
+      "pair": 6,
+      "family": "population",
+      "different": true,
+      "anchor": [
+        "P43",
+        "C50L07"
+      ],
+      "style": "exclusive",
+      "source": 5,
+      "implemented": 4
+    },
+    "d433ec59a70756e5": {
+      "pair": 7,
+      "family": "coverage",
+      "different": false,
+      "anchor": [
+        "P74",
+        "C79L20"
+      ],
+      "style": "literal",
+      "source": 95,
+      "implemented": 95
+    },
+    "db503f01e1b183c1": {
+      "pair": 7,
+      "family": "coverage",
+      "different": true,
+      "anchor": [
+        "P74",
+        "C79L20"
+      ],
+      "style": "literal",
+      "source": 95,
+      "implemented": 90
+    },
+    "49fe83182024da25": {
+      "pair": 8,
+      "family": "coverage",
+      "different": false,
+      "anchor": [
+        "P60",
+        "C65L20"
+      ],
+      "style": "literal",
+      "source": 90,
+      "implemented": 90
+    },
+    "186defdbf4fb5426": {
+      "pair": 8,
+      "family": "coverage",
+      "different": true,
+      "anchor": [
+        "P60",
+        "C65L20"
+      ],
+      "style": "literal",
+      "source": 95,
+      "implemented": 90
+    },
+    "7de89cb5a138c55b": {
+      "pair": 9,
+      "family": "stat",
+      "different": false,
+      "anchor": [
+        "P72",
+        "C81L03"
+      ],
+      "style": "paraphrase",
+      "source": "median",
+      "implemented": "median"
+    },
+    "d03892e5a014fbd0": {
+      "pair": 9,
+      "family": "stat",
+      "different": true,
+      "anchor": [
+        "P72",
+        "C81L03"
+      ],
+      "style": "paraphrase",
+      "source": "median",
+      "implemented": "mean"
+    },
+    "4cc2f08792f9d70e": {
+      "pair": 10,
+      "family": "population",
+      "different": false,
+      "anchor": [
+        "P08",
+        "C15L07"
+      ],
+      "style": "paraphrase",
+      "source": 6,
+      "implemented": 6
+    },
+    "b3faa200c09eb858": {
+      "pair": 10,
+      "family": "population",
+      "different": true,
+      "anchor": [
+        "P08",
+        "C15L07"
+      ],
+      "style": "paraphrase",
+      "source": 6,
+      "implemented": 5
+    }
+  }
+}

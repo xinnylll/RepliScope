@@ -1,0 +1,73 @@
+{
+  "findings": [
+    {
+      "subject": "Disruption reference sample source and size",
+      "paper": "P17: The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "C22L01: DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P17",
+        "C22L01",
+        "C20L01"
+      ],
+      "consequence": "The code correctly samples the reference distribution from the entire dataset (variable `disruption` derived from full `W`) before filtering for plotted groups.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval parameters",
+      "paper": "P18/P19: Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "C23L12: m=int(len(data)/10); C24L05/C24L06: calculateCI(..., n=50); C23L20: np.percentile(ms,2.5/97.5)",
+      "evidence": [
+        "P18",
+        "P19",
+        "C23L12",
+        "C23L20",
+        "C24L05",
+        "C24L06"
+      ],
+      "consequence": "Implementation matches the specified bootstrap methodology: 50 iterations, sample size floor(N/10), and 2.5-97.5 percentile bounds for 95% CI.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Disruption statistic definition",
+      "paper": "P16: The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "C24L02: np.mean(v) calculates group means; C24L08: stats.percentileofscore(DisruptionPaper, i) converts to percentile ranks.",
+      "evidence": [
+        "P16",
+        "C24L02",
+        "C24L08"
+      ],
+      "consequence": "The plotted disruption values are correctly computed as percentile ranks of group means against the reference sample.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Impact statistic definition",
+      "paper": "P15: The red line gives the median citation count for each team size.",
+      "code": "C24L03: np.median(v) calculates the median impact for each group.",
+      "evidence": [
+        "P15",
+        "C24L03"
+      ],
+      "consequence": "The plotted impact values are correctly computed as medians.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Filtering criteria for plotted points",
+      "paper": "P13/P14: Points summarize team sizes 1-10; articles enter if citations >= 2.",
+      "code": "C21L07: if 1<=ts<=10 and imp >= 2:",
+      "evidence": [
+        "P13",
+        "P14",
+        "C21L07"
+      ],
+      "consequence": "Only articles meeting the specified criteria contribute to the plotted series.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [],
+  "limits": [
+    "Exact reproduction of specific random samples (reference set and bootstrap draws) requires the original random seed or state, which is not provided in the implementation.",
+    "If any team size group has fewer than 10 articles, the bootstrap draw size becomes 0, potentially causing errors or undefined behavior in `np.random.choice`, though this is unlikely given the large N.",
+    "The code assumes continuous presence of team sizes 1-10 for the x-axis range in `fill_between`; missing groups would result in gaps or misalignment if not handled by the plotting library's default behavior."
+  ],
+  "recipe": "1. Load dataset W with columns: teamsize, impact, disruption.\n2. Extract the 'disruption' column from the entire unfiltered W dataset.\n3. Randomly sample 10,000 values from this full disruption array to create the reference distribution (`DisruptionPaper`).\n4. Filter W to include only rows where `1 <= teamsize <= 10` AND `impact >= 2`.\n5. Group the filtered data by `teamsize`.\n6. For each team size group:\n   a. Calculate the mean of the `disruption` scores.\n   b. Calculate the median of the `impact` scores.\n   c. Compute 95% bootstrap CI for the mean disruption: perform 50 iterations, each sampling `floor(N_group/10)` items with replacement, calculating the mean, then taking 2.5th and 97.5th percentiles of these means.\n   d. Compute 95% bootstrap CI for the median impact: perform 50 iterations, each sampling `floor(N_group/10)` items with replacement, calculating the median, then taking 2.5th and 97.5th percentiles of these medians.\n7. Convert the group mean disruption scores and their CI bounds into percentile ranks relative to `DisruptionPaper`.\n8. Plot Team Size (x) vs Disruption Percentile (left y, green line) and Team Size (x) vs Impact Median (right y, red line), including shaded CIs."
+}

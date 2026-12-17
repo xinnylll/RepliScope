@@ -1,0 +1,5 @@
+{
+  "tool": "repeat_reference",
+  "id": "S1",
+  "purpose": "Does the variation in S1 (Mean Disruption Percentile) fall within the expected range of stochastic noise from the reference sample, or does it indicate a systematic discrepancy?"
+}

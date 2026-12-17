@@ -1,0 +1,64 @@
+{
+  "findings": [
+    {
+      "subject": "Impact metric definition",
+      "paper": "The paper states that median citations increase with team size (P05).",
+      "code": "The code calculates the arithmetic mean of impact values for each team size (`np.mean(v)` in C12L03) and plots this mean (C13L09). The confidence interval calculation also uses 'mean' (C12L06).",
+      "evidence": [
+        "P05",
+        "C12L03",
+        "C12L06",
+        "C13L09"
+      ],
+      "consequence": "The plotted red curve represents the mean citation count, not the median. Given heavy-tailed citation distributions, the mean will likely be higher than the median, altering the visual magnitude and potentially the slope compared to the text's description.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption metric calculation order",
+      "paper": "The paper describes the green curves as the 'average disruption percentile' (P06). This phrasing typically implies calculating the percentile rank for each individual article first, then averaging those ranks per team size.",
+      "code": "The code calculates the arithmetic mean of raw disruption scores for each team size (`np.mean(v)` in C12L02), then computes the percentile rank of this single group mean against a reference sample (`stats.percentileofscore` in C12L08).",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "The code plots the percentile position of the *group mean* disruption score, whereas the text describes the *average* of individual percentiles. These are mathematically distinct operations; if the distribution of disruption scores is skewed or non-normal within groups, the resulting y-values will differ.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption reference population",
+      "paper": "The text refers to 'disruption percentile' without explicitly defining the reference set used for ranking (e.g., all articles, same year, same field).",
+      "code": "The code defines `DisruptionPaper` as a random sample of 10,000 values from the full `disruption` array (C10L01). The percentile calculation compares team-specific means against this specific random subsample (C12L08).",
+      "evidence": [
+        "P06",
+        "C10L01",
+        "C12L08"
+      ],
+      "consequence": "The resulting percentile values depend on the specific random seed used for the 10,000-sample subset. If the paper intended a deterministic percentile based on the full dataset or a different reference class, the code introduces stochasticity and potential bias due to sampling error.",
+      "status": "unclear"
+    },
+    {
+      "subject": "Team size range filtering",
+      "paper": "The figure caption notes that teams of between 1 and 10 authors are presented (P08).",
+      "code": "The aggregation loop explicitly filters for team sizes where `1 <= ts <= 10` (C09L07). The plotting x-axis limits are also set to 1-10 (C13L13).",
+      "evidence": [
+        "P08",
+        "C09L07",
+        "C13L13"
+      ],
+      "consequence": "The analysis correctly restricts the visualized data to the specified small-team range.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [
+    "Withdrew earlier note claiming 'Impact metric definition' status was 'agrees'. It is 'conflict' because P05 specifies 'median' while C12L03/C13L09 implement 'mean'.",
+    "Withdrew earlier note claiming 'Disruption metric calculation' status was 'unclear'. It is 'conflict' because the mathematical operation order (mean-of-percentiles vs percentile-of-mean) differs between P06 description and C12L02/C12L08 implementation."
+  ],
+  "limits": [
+    "The code uses a random sample of 10,000 for the disruption percentile reference, making the results non-deterministic across runs unless a seed is fixed.",
+    "The implementation does not include the bootstrapped confidence intervals shown in the paper (grey zones) in the same manner; while `calculateCI` is defined, the main lines use simple means/medians? No, C12L02/L03 use np.mean. The CI functions are used for the fill_between, but the central line logic differs from text.",
+    "The 'referenceAge' and 'referencePopularity' variables are loaded and aggregated (C09L10-C09L11) but never plotted or used in the final Figure 2a generation steps shown.",
+    "No numeric benchmarks were available to verify if the discrepancy between mean/median or percentile-ordering significantly alters the qualitative trend (increase/decrease)."
+  ],
+  "recipe": "To reproduce the exact output of the provided code: 1. Load the W dataframe containing teamsize, impact, and disruption columns. 2. Filter rows to keep only those with teamsize between 1 and 10 inclusive. 3. Group by teamsize. 4. For Impact: Calculate the arithmetic mean of the 'impact' column for each group. 5. For Disruption: Create a random sample of 10,000 'disruption' values from the entire unfiltered dataset. Calculate the arithmetic mean of 'disruption' for each teamsize group. Compute the percentile rank of these group means against the 10,000-value sample using scipy.stats.percentileofscore. 6. Plot Mean Impact vs Team Size (right axis) and Disruption Percentile vs Team Size (left axis)."
+}

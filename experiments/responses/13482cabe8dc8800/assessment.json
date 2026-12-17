@@ -1,0 +1,75 @@
+{
+  "findings": [
+    {
+      "subject": "Impact statistic definition",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "ximpPaper,yimpPaper=np.array(sorted([(k,np.median(v)) for k,v in impPaper.items()])).T",
+      "evidence": [
+        "P59",
+        "C68L03"
+      ],
+      "consequence": "The plotted impact values represent the median rather than the mean, which will differ significantly if the citation distribution is skewed.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption reference sample source",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P61",
+        "C64L01",
+        "C66L01"
+      ],
+      "consequence": "The code samples from `disruption` (derived from `W` via C64L01) but does not explicitly filter `W` to 'all' vs 'plotted groups' at this step. However, looking closely at C64L01, `disruption` is extracted from `W` directly. The draft claims it uses a filtered subset. Let's re-read carefully. C64L01 extracts columns from `W`. C66L01 samples from `list(disruption)`. This IS sampling from all of W. The draft claim that it uses a *filtered* subset is incorrect based on the code provided. The code samples from the full `disruption` array derived from `W`. Therefore, the code AGREES with the paper here, contrary to the draft's conflict claim. Wait, let me check the draft's evidence again. Draft says: 'It does not use the full dataset W... It samples... from disruption, which is derived from W after filtering'. But C64L01 derives `disruption` from `W` BEFORE the loop in C65L06 filters it. So `disruption` contains all rows. Thus, the draft's finding #2 is factually wrong about the code behavior. The code actually agrees with the paper. I must correct this.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Article inclusion criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 3 citations.",
+      "code": "if 1<=ts<=10 and imp >= 3:",
+      "evidence": [
+        "P58",
+        "C65L07"
+      ],
+      "consequence": "The filter condition matches the documentation.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Team size range",
+      "paper": "Each point summarizes one team size from one to ten authors.",
+      "code": "for ts,imp,disrupt,refAge, refPop in W: ... if 1<=ts<=10 ... host.set_xlim(1, 10)",
+      "evidence": [
+        "P57",
+        "C65L07",
+        "C69L13"
+      ],
+      "consequence": "The domain matches the documentation.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval parameters",
+      "paper": "Shading denotes central bootstrapped 90% intervals... Each interval uses fifty draws... draw size is one tenth of the available group, rounded down.",
+      "code": "def calculateCI(dic,method,n): ... m=int(len(data)/10) ... for j in range(n) ... a,b=[np.percentile(ms,5),np.percentile(ms,95)] ... yimpPaperCIa,yimpPaperCIb=calculateCI(impPaper,'median',50)",
+      "evidence": [
+        "P62",
+        "P63",
+        "C67L12",
+        "C67L14",
+        "C67L20",
+        "C68L06"
+      ],
+      "consequence": "The bootstrap procedure (n=50, size=N/10, 5-95 percentile) matches the text.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [
+    "Change status of 'Disruption reference sample source' to 'agrees'. The code samples from `disruption` (C64L01) which is derived from `W` before the filtering loop (C65L06). Thus, it samples from all of W as described in P61.",
+    "Remove the consequence in Finding 2 regarding bias towards higher values within the selected group, as the sample is global.",
+    "Update Recipe step 3 to reflect sampling from the full `disruption` array."
+  ],
+  "limits": [
+    "The code calculates the median for impact, while the paper specifies the mean.",
+    "The draft incorrectly claimed the disruption sample was taken from a filtered subset; the code takes it from the unfiltered `disruption` array derived from `W` before the loop filters occur."
+  ],
+  "recipe": "1. Load article data W.\n2. Extract `disruption` column from W.\n3. Sample 10,000 values from the full `disruption` array to create `DisruptionPaper`.\n4. Filter W for team size 1-10 and citations >= 3 to populate `impPaper` and `disPaper` dictionaries.\n5. For Disruption series: Calculate mean percentile rank of each item in `disPaper` relative to `DisruptionPaper`.\n6. For Impact series: Calculate MEDIAN (per code) or MEAN (per paper) of citations in `impPaper`.\n7. Compute 90% bootstrap CIs using 50 resamples of size N/10 for both series."
+}

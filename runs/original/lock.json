@@ -1,0 +1,99 @@
+{
+  "task": {
+    "question": "How does team size influence the balance between disruptive innovation and developmental research in science and technology?",
+    "scope": "Wu et al., Nature 2019, Fig. 2a, articles only. Reproduce the central plotted series from the supplied records."
+  },
+  "assessment": "e59112e3568faa25f10b381a15a08be5ed21dd446f8580cf390c2cde3bf1ef6b",
+  "plan": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "filter": "(teamsize >= 1) & (teamsize <= 10)",
+    "bootstrap": {
+      "fraction": 0.1,
+      "repeats": 50,
+      "level": 0.95
+    },
+    "series": [
+      {
+        "metric": "disruption",
+        "role": "primary",
+        "label": "Mean Disruption Percentile (Code)",
+        "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+        "basis": [
+          "C12L02",
+          "C12L08",
+          "C10L01"
+        ],
+        "rationale": "The code calculates the mean disruption score per team size (C12L02) and converts it to a percentile rank against a random sample of 10,000 full-dataset disruption values (C10L01, C12L08). This matches the 'average disruption percentile' description in P06."
+      },
+      {
+        "metric": "disruption",
+        "role": "sensitivity",
+        "label": "Mean Disruption Percentile (Full Pop)",
+        "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+        "basis": [
+          "C12L02",
+          "C12L08",
+          "C10L01"
+        ],
+        "rationale": "Deterministic analogue for the stochastic reference distribution used in the primary expression. Uses the entire population of disruption scores instead of a 10,000-sample subset to remove sampling noise from the percentile calculation."
+      },
+      {
+        "metric": "disruption",
+        "role": "alternative",
+        "label": "Median Disruption Percentile (Alt)",
+        "expr": "percentileofscore(sample(all_disruption, 10000), np.median(disruption))",
+        "basis": [
+          "P06",
+          "C12L02"
+        ],
+        "rationale": "While the code uses mean, 'average' can sometimes imply median in robust statistics contexts, or this serves as a sensitivity check for skewness in disruption scores which are bounded [-1, 1]."
+      },
+      {
+        "metric": "citations",
+        "role": "primary",
+        "label": "Mean Citations (Code)",
+        "expr": "np.mean(impact)",
+        "basis": [
+          "C12L03"
+        ],
+        "rationale": "The released code explicitly calculates `np.mean(v)` for impact/citations (C12L03). Although the paper text (P05) claims 'median citations', the instruction is to implement what is drawn in the released code as the primary specification."
+      },
+      {
+        "metric": "citations",
+        "role": "alternative",
+        "label": "Median Citations (Paper Text)",
+        "expr": "np.median(impact)",
+        "basis": [
+          "P05"
+        ],
+        "rationale": "The paper text states that 'median citations' are plotted (P05). This contradicts the code implementation (mean) but represents the textual claim. Implemented as an alternative due to the conflict noted in findings."
+      }
+    ],
+    "decisions": [
+      "Primary metric for 'disruption' follows the code's use of `np.mean` followed by `stats.percentileofscore` against a reference distribution.",
+      "Reference distribution for disruption percentiles uses `sample(all_disruption, 10000)` to mimic the `random.sample(list(disruption), 10000)` in C10L01. Note: The engine's `sample` function draws without replacement from the full array, whereas Python's `random.sample` also draws without replacement. If the full array is large enough, these are equivalent.",
+      "Added deterministic full-population sensitivity variant for the disruption percentile to address the stochastic nature of the reference sample.",
+      "Primary metric for 'citations' follows the code's `np.mean` (C12L03), despite the paper text claiming 'median' (P05). The median version is provided as an alternative.",
+      "Bootstrap parameters (10% fraction, 50 repeats, 95% level) are derived from `calculateCI` usage in C12L05/C12L06 and definition in C11L08-C11L21.",
+      "Filter restricts analysis to team sizes 1-10 inclusive, consistent with C09L07 and P08."
+    ]
+  },
+  "seed": 3034972256,
+  "random_policy": "stable hash of input task, one draw per field and size",
+  "version": 1,
+  "inputs": {
+    "article": "9541b3edf99d4953703c6f78e0c0d19dab4c02a05e0bb90785a07729b5921a0c",
+    "implementation": "7d75d0726368492eb72a08bbff1c27696c6b3db8476de79abb19bb4c56aab297",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  },
+  "engine": {
+    "materials.py": "71f6d61f75e3140608492d3fd2df998ec07f514e7b4b92d6ed3deed8c1df94ee",
+    "compute.py": "454bf2e664d2d80981aff991f14ac781ed25afc8e9ed7fb7d7895c1c89faacd5",
+    "lock.py": "d95690ca615a32b939d8a8d656b7dd5e95754245fd8566ecdd221abe96d75d0f",
+    "execute.py": "07a5a396ca95cf298b2bdd3a907c266209ad92a3ff8834ffe21d8a565ee01a31"
+  },
+  "complete": true,
+  "prior_event": "ae13a1a2b1ee377c7140995c92e9076457861caec719d2c9147d2657edc5bb42"
+}

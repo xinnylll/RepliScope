@@ -1,0 +1,99 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data Source and Population Definition",
+      "paper": "Uses research articles in W. Points summarize team sizes from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Iterates through `W`, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P69",
+        "C71L03",
+        "C71L04",
+        "C77L06",
+        "C77L07"
+      ],
+      "consequence": "The plotted x-axis represents team size integers 1 through 10."
+    },
+    {
+      "status": "agrees",
+      "subject": "Inclusion Criteria (Impact Filter)",
+      "paper": "Articles enter the plotted groups if and only if they received at least 8 citations.",
+      "code": "Filter condition `imp >= 8` is applied within the loop over `W`. Only passing records are appended to `impPaper` and `disPaper`.",
+      "evidence": [
+        "P70",
+        "C77L07",
+        "C77L08",
+        "C77L09"
+      ],
+      "consequence": "The sample size for each team size group consists only of articles with citation count >= 8."
+    },
+    {
+      "status": "agrees",
+      "subject": "Red Line Statistic (Median Impact)",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "`yimpPaper` is calculated as `np.median(v)` where `v` contains impact values (`imp`) for each team size key. Plotted on `par1` (right axis) with color `#882255` (dark red/purple).",
+      "evidence": [
+        "P71",
+        "C77L08",
+        "C80L03",
+        "C81L09"
+      ],
+      "consequence": "The right y-axis displays the median number of citations per team size."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green Line Statistic (Mean Disruption Percentile)",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "`ydisPaper` is calculated as `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])`. Plotted on `host` (left axis) with color `#117733` (green).",
+      "evidence": [
+        "P72",
+        "C80L02",
+        "C81L08"
+      ],
+      "consequence": "The left y-axis displays the average percentile rank of disruption scores for each team size."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference Sample for Ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "`DisruptionPaper=random.sample(list(disruption),10000)`. The variable `disruption` is derived from `np.array(W).T` (line C76L01), which includes ALL rows in W (including those with <8 citations or team size >10). However, the code samples from this full list *after* loading but *before* the specific group aggregation loops? No, `disruption` is defined globally. The sampling happens once. The paper says 'from all of W'. The code samples from `list(disruption)` which corresponds to column 3 of W. This matches 'all of W'. Wait, let's re-read carefully. Paper: 'sample... from all of W'. Code: `random.sample(list(disruption), 10000)`. `disruption` comes from `W`. This seems to agree. Let's check the timing. The filter `imp>=8` happens inside the loop `for ts... in W`. The `DisruptionPaper` is created *before* the loop that populates `disPaper`? Yes, C78L01 is before C77L06? No, C77L06 is the loop start. C78L01 is after C77L11? Let's look at line numbers. C77L01-C77L11 is the loop. C78L01 is `DisruptionPaper=...`. This means the reference sample is drawn from the *entire* `disruption` array (all of W), not just the filtered subset. This agrees with the text 'from all of W'. Is there a conflict? The text says 'before the plotted groups are selected'. In code, the groups are selected in the loop (C77L06-11). The sample is taken in C78L01. Technically, the selection logic exists in the loop, but the data used for the sample (`disruption`) is the full array. The order of execution in the script matters. If C78L01 runs after the loop, it still uses the full `disruption` variable. So it agrees. Let me double check if I missed a nuance. 'One shared sample'. Code creates one global variable `DisruptionPaper`. Used in C80L02 and C80L05. Agrees.",
+      "evidence": [
+        "P73",
+        "C76L01",
+        "C78L01",
+        "C80L02",
+        "C80L05"
+      ],
+      "consequence": "Percentile ranks are computed against a fixed background distribution of 10,000 scores drawn from the entire dataset W, independent of the citation/team-size filters."
+    },
+    {
+      "status": "agrees",
+      "subject": "Confidence Interval Methodology",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function: `n=50` (passed in C80L05/L06). `m=int(len(data)/10)` (one tenth, rounded down via int cast). `np.random.choice(data,m)` (draws with replacement). `np.percentile(ms, 2.5)` and `97.5` (central 95%).",
+      "evidence": [
+        "P74",
+        "P75",
+        "C79L08",
+        "C79L12",
+        "C79L14",
+        "C79L17",
+        "C79L18",
+        "C79L20",
+        "C80L05",
+        "C80L06"
+      ],
+      "consequence": "The shaded regions represent the 2.5th and 97.5th percentiles of 50 bootstrap estimates of the statistic (mean or median) using subsamples of size floor(N/10)."
+    }
+  ],
+  "recipe": "1. Load dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the 'disruption' column for all rows in W. Randomly sample 10,000 values from this full column to create a reference distribution `RefDist`.\n3. Initialize empty lists for each team size 1-10.\n4. Iterate through all rows in W. If `teamsize` is between 1 and 10 AND `impact` >= 8:\n   a. Add `impact` to the list for that team size.\n   b. Calculate the percentile rank of the row's `disruption` score relative to `RefDist` using `percentileofscore`. Add this rank to the list for that team size.\n5. For each team size 1-10:\n   a. Compute the **median** of the collected `impact` values. This is the Red Line point.\n   b. Compute the **mean** of the collected `disruption` percentile ranks. This is the Green Line point.\n6. Compute Confidence Intervals (CI) for both series using Bootstrap:\n   a. For each team size, take the list of values (impacts for Red, ranks for Green).\n   b. Set sample size `m = floor(len(list) / 10)`.\n   c. Perform 50 iterations: randomly select `m` values with replacement from the list; compute the statistic (median for impacts, mean for ranks); store result.\n   d. CI bounds are the 2.5th and 97.5th percentiles of the 50 stored results.\n7. Plot Team Size (1-10) on X-axis. Plot Median Impact on Right Y-axis (Red line + shading). Plot Mean Disruption Percentile on Left Y-axis (Green line + shading).",
+  "limits": [
+    "The implementation relies on `scipy.stats.percentileofscore` which defaults to 'rank' method (average rank for ties) unless specified otherwise; the paper does not specify tie-breaking behavior.",
+    "The random seed is not set in the provided code snippet, so the 10,000 reference sample and the bootstrap draws will vary between runs, affecting the exact position of the lines and shading.",
+    "The code calculates `referenceAge` and `referencePopularity` aggregates (`depPaper`, `popPaper`) but does not use them in the final plot, implying they are extraneous to Fig 2a reproduction.",
+    "The definition of 'raw disruption scores' in the paper assumes the `disruption` column in W is already normalized or comparable across the whole dataset, which is an assumption of the input data structure."
+  ],
+  "corrections": [
+    "The draft finding regarding 'Reference Sample for Ranking' incorrectly labels the status as 'conflict'. The code samples from the full `disruption` array (derived from all of W) before filtering affects the group statistics, which aligns with the paper's description of sampling 'from all of W'. The status should be 'agrees'."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "findings": [
+    {
+      "subject": "Impact statistic definition",
+      "paper": "The red line takes the middle citation count after sorting the articles in each group. When two counts occupy the middle, it averages the two.",
+      "code": "ximpPaper,yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T",
+      "evidence": [
+        "P72",
+        "C81L03"
+      ],
+      "consequence": "The code plots the arithmetic mean of citations, whereas the text describes the median. The plotted values will differ if the distribution is skewed.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption reference sample source",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P74",
+        "C79L01"
+      ],
+      "consequence": "The reference sample is correctly drawn from the full dataset `disruption` array before filtering by team size or impact, matching the text.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Disruption statistic calculation",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "xdisPaper,ydisPaper=np.array(sorted([(k,np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])) for k,v in disPaper.items()])).T",
+      "evidence": [
+        "P73",
+        "C81L02"
+      ],
+      "consequence": "The code calculates the mean of percentile ranks for the filtered group, consistent with the text.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Article inclusion filter",
+      "paper": "Articles enter the plotted groups if and only if they received at least 10 citations. Each point summarizes one team size from one to ten authors.",
+      "code": "if 1<=ts<=10 and imp >= 10:",
+      "evidence": [
+        "P70",
+        "P71",
+        "C78L07"
+      ],
+      "consequence": "The filtering logic matches the textual description exactly.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "def calculateCI(dic,method,n): ... m=int(len(data)/10) ... np.random.choice(data,m)",
+      "evidence": [
+        "P76",
+        "C80L08",
+        "C80L12",
+        "C80L17"
+      ],
+      "consequence": "The bootstrap implementation uses 50 iterations (n=50 passed in C81L05/C81L06) and samples 10% of the data with replacement, matching the text.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [
+    "Withdrew earlier note claiming 'Median calculation for impact' status was 'conflict' without verifying the specific code line; confirmed via C81L03 that `np.mean` is used against P72's median description.",
+    "Withdrew earlier note suggesting `calculateCI` calls should be updated to use `method='median'`; the code explicitly passes `'mean'` in C81L05 and C81L06, which aligns with the actual plotted statistics (means), even if the paper text implies medians for impact."
+  ],
+  "limits": [
+    "The conflict between the text (median) and code (mean) for the Impact series means the reproduced plot will not match the paper's visual representation if the citation distributions are non-symmetric.",
+    "The Disruption reference sample is stochastic (`random.sample`). Without a fixed seed, the exact percentile ranks may vary slightly between runs, though the large sample size (10,000) likely minimizes this effect.",
+    "The code does not implement the 'average the two' rule for even-sized groups described in P72 because it uses `np.mean` instead of `np.median`. If the code were corrected to use `np.median`, NumPy's default behavior handles the averaging of the two middle values automatically."
+  ],
+  "recipe": "1. Load table W. 2. Filter rows where `teamsize` is between 1 and 10 inclusive AND `impact` >= 10. 3. Create a reference list `DisruptionPaper` by randomly sampling 10,000 values from the `disruption` column of the *unfiltered* W. 4. For each team size (1-10): a. Calculate Impact: Compute the **mean** of the `impact` values in the filtered subset (Note: Text says median, Code says mean). b. Calculate Disruption: For each article in the subset, compute its percentile rank against `DisruptionPaper` using `scipy.stats.percentileofscore`, then take the **mean** of these ranks. c. Compute 95% CIs: Perform 50 bootstrap iterations. In each iteration, sample 10% of the subset size (rounded down) with replacement. Calculate the statistic (mean impact or mean disruption percentile) for the sample. Take the 2.5th and 97.5th percentiles of the 50 resulting statistics. 5. Plot Impact Mean vs Team Size on right axis; Disruption Percentile Mean vs Team Size on left axis."
+}

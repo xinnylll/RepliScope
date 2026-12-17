@@ -1,0 +1,11 @@
+{
+  "task": {
+    "question": "How does team size influence the balance between disruptive innovation and developmental research in science and technology?",
+    "scope": "Wu et al., Nature 2019, Fig. 2a, articles only. Reproduce the central plotted series from the supplied records."
+  },
+  "resources": {
+    "article": "58e43781c86c4ba298c61689c26668a896bb30d6d9cda6df6029fd737813a9b2",
+    "implementation": "04e0861c381f84088839c788e172218e2adea02f8ada59ab408fe35025146a50",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  }
+}

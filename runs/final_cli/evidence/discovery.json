@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption metric calculation (mean vs. percentile)",
+      "paper": "The paper states that the green curves represent the 'average disruption percentile' (P06). This implies calculating the CD index for each article, then finding its percentile rank within the distribution, and finally averaging those percentiles by team size.",
+      "code": "The code calculates the arithmetic mean of the raw disruption scores (`np.mean(v)`) for each team size (C12L02). It then converts this single mean value into a percentile score using `stats.percentileofscore` against a random sample of the total population (C12L08). This computes the percentile of the *mean* disruption, not the mean of the *percentiles*.",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "The plotted y-values for disruption will differ from the paper's description if the distribution of disruption scores is skewed or non-linear. The code plots the position of the average score, whereas the text describes the average position."
+    },
+    {
+      "status": "unclear",
+      "subject": "Impact metric definition (Mean vs. Median)",
+      "paper": "The paper caption explicitly states that 'median citations (red curves...)' are presented (P05).",
+      "code": "The code calculates the arithmetic mean of impact values for each team size (`np.mean(v)` in C12L03) and plots these means as the red curve (C13L09). There is no median calculation for the plotted series.",
+      "evidence": [
+        "P05",
+        "C12L03",
+        "C13L09"
+      ],
+      "consequence": "If citation distributions are highly skewed (which they typically are), the mean will be significantly higher than the median. The plotted red curve represents average citations, contradicting the label 'median citations'."
+    },
+    {
+      "status": "conflict",
+      "subject": "Confidence Interval Methodology",
+      "paper": "The paper states that 'Bootstrapped 95% confidence intervals are shown as grey zones' (P09). Standard bootstrapping involves resampling with replacement from the full dataset to estimate the sampling distribution of the statistic.",
+      "code": "The function `calculateCI` (C11L08) takes 10% of the data for each team size (`m=int(len(data)/10)` in C11L12) and performs subsampling without replacement (`np.random.choice(data,m)` defaults to replace=False in numpy unless specified, though here it creates subsets of size m from the list). It then calculates percentiles of these subset means/medians. This is a subsampling method, not a standard bootstrap resampling of the original population size.",
+      "evidence": [
+        "P09",
+        "C11L12",
+        "C11L17"
+      ],
+      "consequence": "The width of the confidence intervals may be artificially inflated or deflated compared to true bootstrapped CIs because the variance of the estimator depends on the sample size $n$. Using $n/10$ changes the standard error scaling ($\frac{1}{\text{sqrt}(n)}$ vs $\frac{1}{\text{sqrt}(n/10)}$)."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team Size Range",
+      "paper": "The analysis focuses on teams of between 1 and 10 authors (P08).",
+      "code": "The aggregation loop filters for team sizes where `1<=ts<=10` (C09L07). The plotting x-axis limits are set to `(1, 10)` (C13L13).",
+      "evidence": [
+        "P08",
+        "C09L07",
+        "C13L13"
+      ],
+      "consequence": "The domain of the plot matches the documented scope."
+    }
+  ],
+  "recipe": "To reproduce the central plotted series exactly as implemented in the code: 1. Load the WOS articles dataset (N=24,174,022). 2. Filter for team sizes 1 through 10. 3. For Impact: Calculate the arithmetic mean of citation counts for each team size. 4. For Disruption: Calculate the arithmetic mean of the raw disruption scores for each team size. Then, draw a random sample of 10,000 disruption scores from the entire filtered population. Compute the percentile rank of each team-size mean against this reference sample. 5. Plot Mean Impact on the right axis and Percentile-of-Mean-Disruption on the left axis.",
+  "limits": [
+    "The code uses a fixed random seed implicitly via `random.sample` and `np.random.choice` without setting a global seed, making the CI bounds and the disruption reference sample non-reproducible across runs.",
+    "The implementation ignores the 'median' instruction for citations found in the paper text, plotting means instead.",
+    "The implementation ignores the 'average percentile' instruction for disruption found in the paper text, plotting the percentile of the average instead.",
+    "The confidence interval calculation uses a subsample of 10% rather than a bootstrap resample of the full size, altering the statistical properties of the error bars."
+  ]
+}

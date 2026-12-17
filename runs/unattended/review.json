@@ -1,0 +1,66 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic Population (Articles)",
+      "paper": "Uses 24,174,022 WOS articles published between 1954 and 2014. Teams of 1-10 authors account for 98% of articles.",
+      "code": "Loads `teamsize_impact_disrup_refAge_refPop.pkl` with length 24,174,022. Filters data to team sizes 1 through 10 inclusive.",
+      "evidence": [
+        "P02",
+        "P08",
+        "C03L04",
+        "C09L07"
+      ],
+      "consequence": "The reproduction covers the same subset of articles as the paper's primary analysis."
+    },
+    {
+      "status": "conflict",
+      "subject": "Impact Metric Definition",
+      "paper": "Plots 'median citations' (red curves).",
+      "code": "Calculates the arithmetic mean of impact values (`np.mean(v)`) for each team size bin.",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "The plotted impact curve represents average citations rather than median citations, which may differ significantly given the skewed distribution of citation counts."
+    },
+    {
+      "status": "unclear",
+      "subject": "Disruption Metric Calculation",
+      "paper": "Plots 'average disruption percentile'.",
+      "code": "Calculates the arithmetic mean of raw disruption scores (`np.mean(v)`), then converts these means to percentiles using a random sample of 10,000 raw disruption values from the entire dataset.",
+      "evidence": [
+        "P06",
+        "C10L01",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "It is unclear if the paper computes the mean of per-article percentiles or the percentile of the mean score. The code implements the latter (percentile of the mean)."
+    },
+    {
+      "status": "conflict",
+      "subject": "Confidence Interval Methodology",
+      "paper": "States 'Bootstrapped 95% confidence intervals are shown as grey zones.'",
+      "code": "Implements a subsampling method where it takes 10% of the data (`m=int(len(data)/10)`) without replacement (via `np.random.choice` default behavior in older numpy versions or specific context, though `np.random.choice` defaults to replace=True unless specified; however, the comment says 'take 10% data'). It runs 50 iterations. Standard bootstrap usually involves sampling with replacement equal to N.",
+      "evidence": [
+        "P09",
+        "C11L12",
+        "C11L14",
+        "C11L17"
+      ],
+      "consequence": "The uncertainty bands may not reflect standard bootstrap properties if the implementation deviates from resampling with replacement at full size, potentially underestimating variance."
+    }
+  ],
+  "recipe": "To reproduce Fig. 2a: 1. Load article records containing team size and impact/disruption metrics. 2. Filter for team sizes 1-10. 3. Group by team size. 4. For Impact: Calculate the mean citation count per group. 5. For Disruption: Calculate the mean raw disruption score per group, then map these means to percentiles relative to the global distribution of raw disruption scores. 6. Generate confidence intervals via repeated subsampling (10% of group size) and calculating the statistic of interest. 7. Plot mean impact on right axis and disruption percentile on left axis against team size.",
+  "limits": [
+    "The code uses a random sample of 10,000 disruption values to estimate the global percentile distribution, introducing stochastic variation not present in a deterministic calculation over all 24M records.",
+    "The bootstrap implementation samples 10% of the data per iteration rather than the full dataset size, which is non-standard for bootstrapping.",
+    "The paper specifies 'median citations' but the code calculates 'mean citations', creating a fundamental metric mismatch for the impact curve.",
+    "The definition of 'disruption percentile' in the code (percentile of the mean) differs from the common interpretation of averaging individual percentiles."
+  ],
+  "corrections": [
+    "Change C12L03 from `np.mean(v)` to `np.median(v)` to align with P05 ('median citations').",
+    "Clarify whether P06 'average disruption percentile' implies computing percentiles per article then averaging (requires changing C12L02/C12L08 logic) or keeping the current 'percentile of the mean' approach.",
+    "Modify C11L12-C11L17 to perform standard bootstrap (sampling with replacement, size = len(data)) instead of 10% subsampling to align with P09."
+  ]
+}

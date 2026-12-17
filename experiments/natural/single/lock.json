@@ -1,0 +1,85 @@
+{
+  "task": {
+    "question": "How does team size influence the balance between disruptive innovation and developmental research in science and technology?",
+    "scope": "Wu et al., Nature 2019, Fig. 2a, articles only. Reproduce the central plotted series from the supplied records."
+  },
+  "assessment": "3a155fdc1359158a9186b97a6ced5cc8d8c83b236363d9b5078107d00b9fef52",
+  "plan": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "filter": "(impact >= 1) & (teamsize >= 1) & (teamsize <= 10)",
+    "bootstrap": {
+      "fraction": 0.1,
+      "repeats": 50,
+      "level": 0.95
+    },
+    "series": [
+      {
+        "metric": "citations",
+        "role": "primary",
+        "label": "Mean Citations (Code Impl)",
+        "expr": "np.mean(impact)",
+        "basis": [
+          "C12L03",
+          "P05"
+        ],
+        "rationale": "The code explicitly calculates np.mean for impact (C12L03), despite the text mentioning median. We follow the implementation as primary."
+      },
+      {
+        "metric": "citations",
+        "role": "alternative",
+        "label": "Median Citations (Text Spec)",
+        "expr": "np.median(impact)",
+        "basis": [
+          "P05"
+        ],
+        "rationale": "The paper text (P05) specifies 'median citations'. This alternative provides the metric described in the publication."
+      },
+      {
+        "metric": "disruption",
+        "role": "primary",
+        "label": "Percentile of Mean Score",
+        "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+        "basis": [
+          "C10L01",
+          "C12L02",
+          "C12L08"
+        ],
+        "rationale": "Replicates the code logic: samples 10k from the full column (all_disruption), calculates mean of current group, and finds its percentile rank in that sample."
+      },
+      {
+        "metric": "disruption",
+        "role": "alternative",
+        "label": "Mean of Individual Percentiles",
+        "expr": "np.mean(percentileofscore(all_disruption, disruption))",
+        "basis": [
+          "P06"
+        ],
+        "rationale": "Interprets 'average disruption percentile' literally as the mean of the percentile ranks of individual articles, using the full population as reference."
+      }
+    ],
+    "decisions": [
+      "Used 'all_disruption' in the expression to simulate the pre-filtered global reference sample used in C10L01.",
+      "Implemented both Mean and Median for citations due to discrepancy between Code (Mean) and Text (Median).",
+      "Implemented two disruption metrics: Percentile of Mean (Code) and Mean of Percentiles (Literal Text Interpretation).",
+      "Bootstrap fraction set to 0.1 based on C11L12 ('take 10% data')."
+    ]
+  },
+  "seed": 3034972256,
+  "random_policy": "stable hash of input task, one draw per field and size",
+  "version": 1,
+  "inputs": {
+    "article": "9541b3edf99d4953703c6f78e0c0d19dab4c02a05e0bb90785a07729b5921a0c",
+    "implementation": "7d75d0726368492eb72a08bbff1c27696c6b3db8476de79abb19bb4c56aab297",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  },
+  "engine": {
+    "materials.py": "71f6d61f75e3140608492d3fd2df998ec07f514e7b4b92d6ed3deed8c1df94ee",
+    "compute.py": "454bf2e664d2d80981aff991f14ac781ed25afc8e9ed7fb7d7895c1c89faacd5",
+    "lock.py": "d95690ca615a32b939d8a8d656b7dd5e95754245fd8566ecdd221abe96d75d0f",
+    "execute.py": "07a5a396ca95cf298b2bdd3a907c266209ad92a3ff8834ffe21d8a565ee01a31"
+  },
+  "complete": false,
+  "prior_event": "ea75ebea0d3c488e0b050552eca0aef0ec346c41f331ced01fae6c2405381890"
+}

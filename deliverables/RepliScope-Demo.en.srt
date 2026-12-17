@@ -1,0 +1,244 @@
+1
+00:00:00,100 --> 00:00:02,675
+This is a recorded run of RepliScope.
+
+2
+00:00:02,710 --> 00:00:09,493
+A single command asks a language model to
+reproduce Figure two A, from a study of team size
+
+3
+00:00:09,528 --> 00:00:10,927
+and scientific disruption.
+
+4
+00:00:11,433 --> 00:00:14,552
+The release run finished in under three minutes.
+
+5
+00:00:14,587 --> 00:00:18,362
+This guide replays the earlier run used in our
+comparison.
+
+6
+00:00:18,397 --> 00:00:23,485
+It starts with the caption, notebook code, and a
+profile of the authors' data.
+
+7
+00:00:23,975 --> 00:00:26,693
+Here is the actual audit instruction.
+
+8
+00:00:26,728 --> 00:00:29,867
+It asks for evidence and accepts agreement.
+
+9
+00:00:29,902 --> 00:00:32,348
+It gives no expected discrepancy.
+
+10
+00:00:32,383 --> 00:00:36,142
+The developers had seen the source data in a
+pilot.
+
+11
+00:00:36,642 --> 00:00:38,257
+Look at the first audit.
+
+12
+00:00:38,292 --> 00:00:45,070
+The model describes a difference in citation
+statistics, yet its status field says that the
+
+13
+00:00:45,105 --> 00:00:45,729
+two sources agree.
+
+14
+00:00:46,225 --> 00:00:49,956
+The referee traces the plotted array through the
+source code.
+
+15
+00:00:49,991 --> 00:00:52,623
+Its status changes to conflict.
+
+16
+00:00:53,100 --> 00:00:56,549
+The final assessment points to the precise lines.
+
+17
+00:00:56,584 --> 00:00:58,895
+The caption specifies the median.
+
+18
+00:00:58,930 --> 00:01:03,588
+Cell twelve computes the arithmetic mean and
+feeds it to the plot.
+
+19
+00:01:04,100 --> 00:01:09,185
+Before looking at reference points, the agent
+wrote five candidate expressions.
+
+20
+00:01:09,220 --> 00:01:14,952
+The executor checked a restricted numerical
+language and locked the plan and random seed.
+
+21
+00:01:15,433 --> 00:01:19,819
+The system then computed every candidate and
+recorded its estimates.
+
+22
+00:01:19,854 --> 00:01:22,417
+The benchmark was still closed.
+
+23
+00:01:22,892 --> 00:01:27,625
+Only after that event did the scoring adapter
+open the publisher's worksheet.
+
+24
+00:01:27,660 --> 00:01:31,085
+The log preserves both times and file hashes.
+
+25
+00:01:31,600 --> 00:01:37,946
+For citations, the mean misses the published
+points by about four hundredths of a citation
+
+26
+00:01:37,981 --> 00:01:39,371
+on average.
+
+27
+00:01:39,406 --> 00:01:41,278
+The median misses by nearly fifteen.
+
+28
+00:01:41,767 --> 00:01:47,509
+Across more than twenty three million displayed
+articles, citations rise overall.
+
+29
+00:01:47,544 --> 00:01:50,719
+Notice the dip between two and three authors.
+
+30
+00:01:51,225 --> 00:01:53,446
+Disruption declines throughout.
+
+31
+00:01:53,481 --> 00:01:58,469
+Four authors give the largest error, just under
+one percentile point.
+
+32
+00:01:58,504 --> 00:02:03,721
+The reference value falls outside the middle
+range of two hundred fresh draws.
+
+33
+00:02:03,756 --> 00:02:06,257
+Its cause remains unresolved.
+
+34
+00:02:06,767 --> 00:02:11,960
+The original editor incorrectly reported an
+increase between seven and eight authors.
+
+35
+00:02:11,995 --> 00:02:16,259
+The final report checks every direction against
+the numerical rows.
+
+36
+00:02:16,767 --> 00:02:20,434
+All three methods produced the same twenty
+estimates.
+
+37
+00:02:20,469 --> 00:02:24,168
+A rule program also found the citation conflict.
+
+38
+00:02:24,203 --> 00:02:31,299
+In this example, the agent added alternative
+calculations and review, without improving
+
+39
+00:02:31,334 --> 00:02:31,973
+numerical accuracy.
+
+40
+00:02:32,475 --> 00:02:36,321
+We then tested ten matched pairs of synthetic
+documents.
+
+41
+00:02:36,356 --> 00:02:39,896
+Each pair contains one agreement and one
+conflict.
+
+42
+00:02:39,931 --> 00:02:42,578
+The rules passed eighteen cases.
+
+43
+00:02:42,613 --> 00:02:44,982
+The initial model passed two.
+
+44
+00:02:45,017 --> 00:02:47,412
+Review raised that to sixteen.
+
+45
+00:02:47,892 --> 00:02:49,007
+Here is a miss.
+
+46
+00:02:49,042 --> 00:02:53,525
+The fifth and ninety fifth percentiles span
+ninety percent.
+
+47
+00:02:53,560 --> 00:02:55,976
+The caption claimed ninety five.
+
+48
+00:02:56,011 --> 00:02:58,810
+The reviewer marked them as agreeing.
+
+49
+00:02:59,308 --> 00:03:03,654
+Clarifying one sentence raised the reviewed
+result to seventeen.
+
+50
+00:03:03,689 --> 00:03:06,332
+The same cases were tested again.
+
+51
+00:03:06,367 --> 00:03:08,711
+Both interval errors remained.
+
+52
+00:03:09,225 --> 00:03:13,058
+The strongest evidence is the reduction in false
+alarms.
+
+53
+00:03:13,093 --> 00:03:15,683
+These tests cover one notebook family.
+
+54
+00:03:15,718 --> 00:03:22,031
+The package includes the program, provider
+responses, failure records, and a verification
+
+55
+00:03:22,066 --> 00:03:24,386
+command that runs without an API key.

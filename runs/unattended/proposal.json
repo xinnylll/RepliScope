@@ -1,0 +1,64 @@
+{
+  "group": "teamsize",
+  "start": 1,
+  "stop": 10,
+  "filter": "(impact >= 1) & (disruption != None)",
+  "bootstrap": {
+    "fraction": 0.1,
+    "repeats": 50,
+    "level": 0.95
+  },
+  "series": [
+    {
+      "metric": "citations",
+      "role": "primary",
+      "label": "Mean citations per team size",
+      "expr": "np.mean(impact)",
+      "basis": [
+        "C12L03"
+      ],
+      "rationale": "The released code calculates the arithmetic mean of impact values for each team size bin."
+    },
+    {
+      "metric": "citations",
+      "role": "alternative",
+      "label": "Median citations per team size",
+      "expr": "np.median(impact)",
+      "basis": [
+        "P05",
+        "assessment.corrections[0]"
+      ],
+      "rationale": "The paper text specifies 'median citations' in Fig. 2a, conflicting with the code's use of mean. This implements the textual specification."
+    },
+    {
+      "metric": "disruption",
+      "role": "primary",
+      "label": "Percentile of mean disruption score",
+      "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+      "basis": [
+        "C10L01",
+        "C12L02",
+        "C12L08"
+      ],
+      "rationale": "The code computes the mean raw disruption score per group, then maps these means to percentiles relative to a random sample of 10,000 global disruption values."
+    },
+    {
+      "metric": "disruption",
+      "role": "sensitivity",
+      "label": "Percentile of mean disruption (full ref)",
+      "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+      "basis": [
+        "C10L01",
+        "assessment.limits[0]"
+      ],
+      "rationale": "Sensitivity variant replacing the stochastic 10,000-sample reference distribution with the deterministic full-population analogue to remove sampling noise from the percentile calculation."
+    }
+  ],
+  "decisions": [
+    "Implemented primary series exactly as drawn in the released code (mean impact, percentile-of-mean disruption).",
+    "Added median impact as an alternative to align with the paper's text ('median citations').",
+    "Added full-population reference for disruption percentile as a sensitivity variant to address the stochastic nature of the 10k sample in the code.",
+    "Bootstrap parameters set to fraction=0.1 and repeats=50 based on C11L12 and C12L05/C12L06, despite assessment notes suggesting standard bootstrap might be intended; the prompt asks to implement what is drawn in the released code as primary.",
+    "Filter includes impact >= 1 to match P08 ('one or more citations') and the data universe constraints."
+  ]
+}

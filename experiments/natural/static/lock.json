@@ -1,0 +1,66 @@
+{
+  "task": {
+    "question": "How does team size influence the balance between disruptive innovation and developmental research in science and technology?",
+    "scope": "Wu et al., Nature 2019, Fig. 2a, articles only. Reproduce the central plotted series from the supplied records."
+  },
+  "assessment": "38a778269601f72993e935174e21558bd8d292b26eea5a18d27e78544fc79b14",
+  "plan": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "bootstrap": null,
+    "filter": "True",
+    "series": [
+      {
+        "metric": "disruption",
+        "role": "primary",
+        "label": "Static translation",
+        "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+        "basis": [
+          "C09L09",
+          "C12L02",
+          "C10L01",
+          "C12L08"
+        ]
+      },
+      {
+        "metric": "citations",
+        "role": "primary",
+        "label": "Static translation",
+        "expr": "np.mean(impact)",
+        "basis": [
+          "C09L08",
+          "C12L03"
+        ]
+      },
+      {
+        "metric": "citations",
+        "role": "alternative",
+        "label": "Explicit caption aggregation",
+        "expr": "np.median(impact)",
+        "basis": [
+          "P05"
+        ]
+      }
+    ],
+    "decisions": [
+      "Static translation of point estimates. No interval estimation."
+    ]
+  },
+  "seed": 3034972256,
+  "random_policy": "stable hash of input task, one draw per field and size",
+  "version": 1,
+  "inputs": {
+    "article": "9541b3edf99d4953703c6f78e0c0d19dab4c02a05e0bb90785a07729b5921a0c",
+    "implementation": "7d75d0726368492eb72a08bbff1c27696c6b3db8476de79abb19bb4c56aab297",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  },
+  "engine": {
+    "materials.py": "71f6d61f75e3140608492d3fd2df998ec07f514e7b4b92d6ed3deed8c1df94ee",
+    "compute.py": "454bf2e664d2d80981aff991f14ac781ed25afc8e9ed7fb7d7895c1c89faacd5",
+    "lock.py": "d95690ca615a32b939d8a8d656b7dd5e95754245fd8566ecdd221abe96d75d0f",
+    "execute.py": "07a5a396ca95cf298b2bdd3a907c266209ad92a3ff8834ffe21d8a565ee01a31"
+  },
+  "complete": false,
+  "prior_event": "ed22bd958f86c92a885fe900826133a65ca14ef83d4771e19054039ff6e0573d"
+}

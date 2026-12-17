@@ -1,0 +1,74 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Citation inclusion threshold",
+      "paper": "An article enters the plotted groups if and only if it received more than 4 citations.",
+      "code": "The filter condition is `imp >= 4`, which includes articles with exactly 4 citations.",
+      "evidence": [
+        "P43",
+        "C50L07"
+      ],
+      "consequence": "The implemented population includes a subset of articles (those with exactly 4 citations) that are excluded by the documented procedure, potentially altering group means and confidence intervals."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team size range",
+      "paper": "Each point summarizes one team size from one to ten authors.",
+      "code": "The loop iterates through team sizes 1 to 10 (`range(1,11)`), and the filter checks `1<=ts<=10`.",
+      "evidence": [
+        "P42",
+        "C50L07",
+        "C52L10"
+      ],
+      "consequence": "The analytic population for team size matches the description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption reference sample",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "`DisruptionPaper` is created via `random.sample(list(disruption), 10000)` using the full `disruption` array derived from all rows of W before any filtering.",
+      "evidence": [
+        "P46",
+        "C49L01",
+        "C51L01"
+      ],
+      "consequence": "The percentile ranks are calculated against the correct global distribution as described."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` is called with `n=50`. Inside the function, `m=int(len(data)/10)` calculates the sample size (integer division rounds down). `np.random.choice(data,m)` performs sampling with replacement.",
+      "evidence": [
+        "P48",
+        "C52L12",
+        "C52L17",
+        "C53L05",
+        "C53L06"
+      ],
+      "consequence": "The bootstrapping procedure matches the documented specifications."
+    },
+    {
+      "status": "agrees",
+      "subject": "Plotted statistics",
+      "paper": "The red line gives the mean citation count... The green line is the mean of the individual disruption percentile ranks...",
+      "code": "`yimpPaper` is calculated as `np.mean(v)` on impact values. `ydisPaper` is calculated as `np.mean([stats.percentileofscore(...)])` on disruption values. Plotting commands use these variables.",
+      "evidence": [
+        "P44",
+        "P45",
+        "C53L02",
+        "C53L03",
+        "C54L08",
+        "C54L09"
+      ],
+      "consequence": "The central lines represent the correct summary statistics."
+    }
+  ],
+  "recipe": "Load table W. Create a reference list of 10,000 random samples from the 'disruption' column of all rows in W. Filter W to keep rows where teamsize is between 1 and 10 inclusive AND impact >= 4. Group the filtered data by teamsize. For each group, calculate the mean of 'impact' and the mean of 'percentileofscore(reference_list, disruption)' for each row. Compute 90% bootstrap confidence intervals for these means using 50 resamples of size floor(N/10) per group.",
+  "limits": [
+    "The code uses `>= 4` for citations while the text specifies `> 4`; this discrepancy affects the composition of the analyzed groups.",
+    "The code relies on `pickle` files (`D_values.pkl`, `teamsize_impact_disrup_refAge_refPop.pkl`) not provided in the materials; exact reproduction requires these specific binary files.",
+    "Randomness in `random.sample` and `np.random.choice` means results will vary between runs unless seeds are fixed (no seed setting is visible in the provided snippet)."
+  ]
+}

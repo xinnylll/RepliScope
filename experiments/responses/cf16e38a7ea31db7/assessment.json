@@ -1,0 +1,71 @@
+{
+  "findings": [
+    {
+      "subject": "Data Filtering Criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 4 citations.",
+      "code": "if 1<=ts<=10 and imp >= 4:",
+      "evidence": [
+        "P61",
+        "C68L07"
+      ],
+      "consequence": "The implementation filters for citation count (impact) >= 4 and team size between 1 and 10, matching the paper's inclusion criteria.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Reference Sample for Percentile Ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P64",
+        "C69L01",
+        "C67L01"
+      ],
+      "consequence": "The code samples 10,000 values from the full `disruption` array (derived from unfiltered W) to create the reference distribution used for percentile calculations.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Green Line Definition (Disruption)",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "ydisPaper=[stats.percentileofscore(DisruptionPaper,i) for i in ydisPaper]",
+      "evidence": [
+        "P63",
+        "C71L02",
+        "C71L08"
+      ],
+      "consequence": "The code calculates the mean raw disruption for each team size group (`np.mean(v)` in C71L02) and then converts these means to percentiles relative to the reference sample.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Red Line Definition (Impact)",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "ximpPaper,yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T",
+      "evidence": [
+        "P62",
+        "C71L03",
+        "C72L09"
+      ],
+      "consequence": "The code calculates the mean impact (citations) for each team size group and plots it on the secondary axis.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap Interval Calculation",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "m=int(len(data)/10) ... for j in range(n): ... np.random.choice(data,m)",
+      "evidence": [
+        "P66",
+        "C70L12",
+        "C70L14",
+        "C70L17"
+      ],
+      "consequence": "The implementation sets the bootstrap sample size to floor(group_size/10) and performs 50 iterations (n=50 passed in C71L05/C71L06) using `np.random.choice` with replacement.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [],
+  "limits": [
+    "The code uses Python's `random.sample` for the reference set and NumPy's `np.random.choice` for bootstrapping. Exact reproduction requires setting seeds for both libraries separately, which are not specified in the provided snippets.",
+    "The paper refers to 'Research articles'. The code loads `W` directly without an explicit type filter visible in the snippet. If `W` contains non-research articles that were excluded in the paper's definition but included in the code's `W`, the populations differ.",
+    "The records indicate `impact` is 'received citation count', aligning with the paper's description."
+  ],
+  "recipe": "1. Load dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the full `disruption` column as an array.\n3. Create a reference sample `DisruptionPaper` by randomly sampling 10,000 values from the full `disruption` array (without replacement).\n4. Filter rows where `teamsize` is between 1 and 10 (inclusive) AND `impact` >= 4.\n5. Group the filtered data by `teamsize`.\n6. For each team size group:\n   a. Calculate the mean `impact` (for red line).\n   b. Calculate the mean `disruption` (raw score, for green line base).\n   c. Convert the mean `disruption` to a percentile rank using `DisruptionPaper` as the reference distribution.\n7. Calculate 95% confidence intervals for both mean `impact` and mean `disruption` (raw) for each group using bootstrapping:\n   a. Set number of iterations n=50.\n   b. Determine sample size m = floor(group_size / 10).\n   c. Perform 50 draws with replacement of size m from the group's data.\n   d. Compute the mean for each draw.\n   e. Take the 2.5th and 97.5th percentiles of these 50 means as CI bounds.\n   f. For the disruption series, convert the raw CI bounds to percentiles using `DisruptionPaper`.\n8. Plot Team Size (x-axis) vs. Disruption Percentile (left y-axis, green line) and Team Size (x-axis) vs. Mean Citations (right y-axis, red line). Include shaded regions for the CIs."
+}

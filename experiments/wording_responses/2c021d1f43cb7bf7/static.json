@@ -1,0 +1,51 @@
+{
+  "findings": [
+    {
+      "subject": "impact",
+      "status": "agrees",
+      "paper": "median",
+      "code": "median",
+      "evidence": [
+        "P08",
+        "C17L03"
+      ],
+      "consequence": "Literal comparison."
+    },
+    {
+      "subject": "order",
+      "status": "conflict",
+      "paper": "reduce_first",
+      "code": "rank_first",
+      "evidence": [
+        "P09",
+        "C17L02"
+      ],
+      "consequence": "Literal comparison."
+    },
+    {
+      "subject": "ci",
+      "status": "agrees",
+      "paper": "90.0",
+      "code": "90",
+      "evidence": [
+        "P11",
+        "C16L20"
+      ],
+      "consequence": "Literal comparison."
+    },
+    {
+      "subject": "population",
+      "status": "agrees",
+      "paper": "5",
+      "code": "5",
+      "evidence": [
+        "P07",
+        "C14L07"
+      ],
+      "consequence": "Literal comparison."
+    }
+  ],
+  "limits": [
+    "Abstains on unrecognized phrasing. Profile minimum is treated as an eligibility floor."
+  ]
+}

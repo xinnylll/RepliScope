@@ -1,0 +1,11 @@
+# Preserve binary hashes of original evidence files on every platform.
+* -text
+*.py diff=python
+*.md diff
+*.json diff
+*.jsonl diff
+*.csv diff
+*.html diff
+*.pdf binary
+*.mp4 binary
+

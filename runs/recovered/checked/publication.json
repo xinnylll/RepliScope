@@ -1,0 +1,122 @@
+{
+  "parent_event": "84898b82e4c393498303c6483b920aaade8860baa69bbbdad4fdf5b990122012",
+  "plan": "7d0b1ae0fb8fa5172eef327a6d9248509999cee5f51bf1d3ca271f8b188f40b9",
+  "adjacent_changes": {
+    "disruption": [
+      {
+        "from": 1,
+        "to": 2,
+        "signed_change": -5.079999999999998,
+        "direction": "down"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "signed_change": -4.159999999999997,
+        "direction": "down"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "signed_change": -18.490000000000002,
+        "direction": "down"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "signed_change": -11.25,
+        "direction": "down"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "signed_change": -4.960000000000001,
+        "direction": "down"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "signed_change": -2.229999999999997,
+        "direction": "down"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "signed_change": -1.25,
+        "direction": "down"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "signed_change": -1.5399999999999991,
+        "direction": "down"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "signed_change": -1.0399999999999991,
+        "direction": "down"
+      }
+    ],
+    "citations": [
+      {
+        "from": 1,
+        "to": 2,
+        "signed_change": 1.8601972348341853,
+        "direction": "up"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "signed_change": -1.331442146402253,
+        "direction": "down"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "signed_change": 0.10378848451545508,
+        "direction": "up"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "signed_change": 0.466585988722759,
+        "direction": "up"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "signed_change": 0.9084975878943027,
+        "direction": "up"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "signed_change": 1.4510488085864388,
+        "direction": "up"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "signed_change": 1.5207142780494465,
+        "direction": "up"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "signed_change": 1.6491673126886432,
+        "direction": "up"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "signed_change": 1.5752251909421915,
+        "direction": "up"
+      }
+    ]
+  },
+  "pdf_sha256": "cd7d9435ee5a478c2562a6ac426e6b0805028ca21825845e3564a64fbfcee783",
+  "renderer": "e98952a678089bdf249100de0cc1a010e492a9c57c445d8bf6e2dd74173aa0b3",
+  "pages": 4,
+  "edition": "paginated replay"
+}

@@ -1,0 +1,6 @@
+{
+  "finding": "The mean citation count rises from twenty two to thirty as team size increases, while the disruption percentile falls from eighty six to thirty six. This inverse relationship shows larger teams produce more citations but less disruptive work.",
+  "methods": "Calculating the percentile of the mean disruption score aligns closely with published values, whereas averaging individual percentiles yields a poor fit. The code implements the former method, confirming that aggregate scores are transformed rather than individual ones.",
+  "uncertainty": "Bootstrap intervals indicate that sampling variability alone does not explain the discrepancy for four author teams, where the reported value lies outside the confidence range. This suggests potential differences in data filtering or calculation methods remain unresolved.",
+  "scope": "This analysis covers only articles with at least one citation and a valid disruption score within the specified team size range. It cannot establish trends for uncited works or teams larger than ten authors."
+}

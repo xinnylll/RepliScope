@@ -1,0 +1,20 @@
+{
+  "request": "6c886921909eda455db38bfc0f7ad8b9a4f6ebe5f1c0bbe458c9558ef875bfc9",
+  "id": "chatcmpl-c31fd816-6f13-92da-bc76-8b974d1c9ca5",
+  "model": "qwen3.8-flash",
+  "usage": {
+    "prompt_tokens": 3985,
+    "completion_tokens": 160,
+    "total_tokens": 4145,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3985
+    },
+    "completion_tokens_details": {
+      "text_tokens": 160
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 2.968,
+  "text": "{\n\"finding\": \"Disruption percentiles decline from single authors to ten, dropping sharply at four members before stabilizing. Citation means rise slightly with team size, peaking at ten authors.\",\n\"methods\": \"The code calculates mean disruption and citations, contradicting the text's claim of median citations. The mean implementation aligns closely with reported values, supporting its use over the textual description.\",\n\"uncertainty\": \"Bootstrap diagnostics show most source values fall within confidence intervals, except for four-author teams. This suggests sampling variability or minor estimation errors rather than a systematic bias in the method.\",\n\"scope\": \"Results apply only to articles with one to ten authors, excluding larger teams. The analysis cannot determine causal mechanisms behind the observed trends or generalize to other publication types.\"\n}"
+}

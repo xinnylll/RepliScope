@@ -1,0 +1,64 @@
+{
+  "findings": [
+    {
+      "subject": "Article inclusion criteria for plotted groups",
+      "paper": "P09: Articles enter the plotted groups if and only if they received at least 3 citations.",
+      "code": "C16L07: `if 1<=ts<=10 and imp >= 4:`",
+      "evidence": [
+        "P09",
+        "C16L07"
+      ],
+      "consequence": "The code excludes articles with exactly 3 citations, whereas the paper includes them. This results in a smaller sample size per team size group in the implementation compared to the documented procedure.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "P12: The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "C17L01: `DisruptionPaper=random.sample(list(disruption),10000)` (where `disruption` is derived from all rows of W in C15L01).",
+      "evidence": [
+        "P12",
+        "C15L01",
+        "C17L01"
+      ],
+      "consequence": "The implementation correctly draws the reference sample from the entire dataset before filtering, matching the paper's description.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval parameters",
+      "paper": "P14: Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "C18L08-C18L19: `calculateCI` uses `n=50` (passed in C19L05/C19L06), calculates `m=int(len(data)/10)`, and samples using `np.random.choice(data,m)`.",
+      "evidence": [
+        "P14",
+        "C18L08",
+        "C18L12",
+        "C18L17",
+        "C18L19",
+        "C19L05",
+        "C19L06"
+      ],
+      "consequence": "The bootstrap method implements the specified number of iterations and sample size calculation.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Plotted statistics for Impact and Disruption",
+      "paper": "P10: The red line gives the median citation count for each team size. P11: The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "C19L03: `yimpPaper` computed via `np.median(v)`. C19L02: `ydisPaper` computed via `np.mean(v)`. C19L08: `ydisPaper` converted to percentiles via `stats.percentileofscore`.",
+      "evidence": [
+        "P10",
+        "P11",
+        "C19L02",
+        "C19L03",
+        "C19L08"
+      ],
+      "consequence": "The central lines represent the correct summary statistics (median for impact, mean for disruption) as defined in the text.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [],
+  "limits": [
+    "The discrepancy between 'at least 3' (paper) and '>= 4' (code) means the reproduced plot will be based on a strictly subsetted population compared to the published figure.",
+    "The code does not explicitly handle cases where a team size group has fewer than 10 articles; `int(len(data)/10)` would result in a sample size of 0, potentially causing errors or empty distributions in the bootstrap calculation.",
+    "The paper mentions 'Research articles in W', but the code operates on the entire loaded pickle file without explicit type filtering other than the numeric thresholds."
+  ],
+  "recipe": "1. Load table W containing teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference list of 10,000 random samples from the 'disruption' column of the entire table W.\n3. Filter W to include only rows where teamsize is between 1 and 10 AND impact >= 4 (Note: Paper says impact >= 3).\n4. Group filtered data by teamsize.\n5. For each group, calculate the mean 'disruption' and the median 'impact'.\n6. Convert the mean 'disruption' for each group into a percentile rank relative to the reference list from step 2.\n7. Calculate 95% bootstrapped confidence intervals for these statistics using 50 iterations, where each iteration samples 10% of the group's data (rounded down) with replacement.\n8. Plot the median impact vs teamsize (right axis) and the disruption percentile vs teamsize (left axis) with shading for the CIs."
+}

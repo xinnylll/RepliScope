@@ -1,0 +1,20 @@
+{
+  "request": "81af753d9976acf4709ba49f3c504671db7939b7c407e014b250b61d9fd92947",
+  "id": "chatcmpl-543f5827-39d6-971e-bfe8-4fb3907bcadc",
+  "model": "qwen3.8-flash",
+  "usage": {
+    "prompt_tokens": 4605,
+    "completion_tokens": 823,
+    "total_tokens": 5428,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 4605
+    },
+    "completion_tokens_details": {
+      "text_tokens": 823
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 6.578,
+  "text": "{\n  \"group\": \"teamsize\",\n  \"start\": 1,\n  \"stop\": 10,\n  \"filter\": \"(impact >= 1) & (disruption >= -1.0) & (referenceAge >= 0.0)\",\n  \"bootstrap\": {\n    \"fraction\": 0.1,\n    \"repeats\": 50,\n    \"level\": 0.95\n  },\n  \"series\": [\n    {\n      \"metric\": \"citations\",\n      \"role\": \"primary\",\n      \"label\": \"Mean citations per article\",\n      \"expr\": \"np.mean(impact)\",\n      \"basis\": [\n        \"C12L03\"\n      ],\n      \"rationale\": \"The released code calculates the arithmetic mean of impact values for each team size group.\"\n    },\n    {\n      \"metric\": \"citations\",\n      \"role\": \"alternative\",\n      \"label\": \"Median citations per article\",\n      \"expr\": \"np.median(impact)\",\n      \"basis\": [\n        \"P05\"\n      ],\n      \"rationale\": \"The paper text explicitly describes 'median citations' in the figure caption, contradicting the code's use of mean.\"\n    },\n    {\n      \"metric\": \"disruption\",\n      \"role\": \"primary\",\n      \"label\": \"Percentile of mean disruption\",\n      \"expr\": \"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))\",\n      \"basis\": [\n        \"C10L01\",\n        \"C12L02\",\n        \"C12L08\"\n      ],\n      \"rationale\": \"The code computes the mean disruption score for the group and then finds its percentile rank against a random sample of 10,000 from the full population.\"\n    },\n    {\n      \"metric\": \"disruption\",\n      \"role\": \"sensitivity\",\n      \"label\": \"Percentile of mean (full ref)\",\n      \"expr\": \"percentileofscore(all_disruption, np.mean(disruption))\",\n      \"basis\": [\n        \"C10L01\",\n        \"C12L02\",\n        \"C12L08\"\n      ],\n      \"rationale\": \"Deterministic analogue using the full population as reference instead of the stochastic 10k sample, addressing the preflight check for missing full-population counterpart.\"\n    },\n    {\n      \"metric\": \"disruption\",\n      \"role\": \"alternative\",\n      \"label\": \"Mean of disruption percentiles\",\n      \"expr\": \"np.mean(percentileofscore(all_disruption, disruption))\",\n      \"basis\": [\n        \"P06\"\n      ],\n      \"rationale\": \"The paper text describes 'average disruption percentile', implying calculating the percentile for each item first, then averaging those percentiles by group.\"\n    }\n  ],\n  \"decisions\": [\n    \"Filter includes impact >= 1 to match the paper's scope of 'work with one or more citations'.\",\n    \"Disruption primary expression uses `sample` to mimic the fixed reference set drawn once in the code (`random.sample(list(disruption), 10000)`).\",\n    \"Bootstrap parameters reflect the code's subsampling method (10% fraction, 50 repeats) rather than standard bootstrap, as implemented in `calculateCI`.\",\n    \"Group range is strictly 1 to 10 inclusive as per code loop and axis limits.\",\n    \"Added sensitivity variant for Disruption metric using full population reference to satisfy preflight requirement for deterministic analogue of stochastic intermediate.\"\n  ]\n}"
+}

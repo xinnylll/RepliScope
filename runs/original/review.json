@@ -1,0 +1,52 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption metric calculation (Mean vs. Median)",
+      "paper": "The paper states that the 'average disruption percentile' is plotted, implying a mean of the disruption scores for each team size.",
+      "code": "The code calculates the **mean** of the disruption values for each team size (`np.mean`) in `C12L02` and uses these means to compute the final percentile (`ydisPaper`).",
+      "evidence": [
+        "P06",
+        "C12L02"
+      ],
+      "consequence": "The draft incorrectly claims the code uses `np.median` for disruption. The code actually uses `np.mean`, which aligns with the paper's description of 'average disruption'. The draft's finding of a conflict between text (average) and code (median) is factually wrong regarding the code implementation."
+    },
+    {
+      "status": "conflict",
+      "subject": "Impact metric calculation (Mean vs. Median)",
+      "paper": "The paper states that 'median citations' are plotted (red curves).",
+      "code": "The code calculates the **mean** of the impact (citation) values for each team size (`np.mean`) in `C12L03` and plots these means (`yimpPaper`).",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "There is a genuine discrepancy between the paper text ('median citations') and the code implementation ('mean'). The draft correctly identified this conflict but mislabeled the code operation in its reasoning (claiming code used mean for impact is correct, but the draft's previous point about disruption was wrong)."
+    },
+    {
+      "status": "unclear",
+      "subject": "Bootstrap sample size for Confidence Intervals",
+      "paper": "The paper mentions 'Bootstrapped 95% confidence intervals' but does not specify the number of bootstrap samples or the subsampling fraction used.",
+      "code": "The code takes 10% of the data for each team size (`m=int(len(data)/10)` in `C11L12`) and performs 50 bootstrap iterations (`n=50` passed to `calculateCI` in `C12L05` and `C12L06`).",
+      "evidence": [
+        "P09",
+        "C11L12",
+        "C12L05",
+        "C12L06"
+      ],
+      "consequence": "The specific parameters (10% subsample, 50 iterations) are implementation details not present in the paper text. This makes it unclear if the published figure used these exact parameters or different ones, though the method (bootstrapping CIs) matches."
+    }
+  ],
+  "recipe": "To reproduce Fig. 2a based on the provided code: 1. Load article data W (teamsize, impact, disruption). 2. Filter for team sizes 1-10. 3. For each team size, calculate the MEAN of 'impact' (`C12L03`) and the MEAN of 'disruption' (`C12L02`). 4. Convert the mean disruption values to percentiles using a random sample of 10,000 disruption values from the entire dataset (`C10L01`, `C12L08`). 5. Plot Mean Impact on the right y-axis and Disruption Percentile on the left y-axis against Team Size. 6. Calculate CIs by taking 10% subsamples of the data for each team size, computing the statistic (mean) over 50 iterations (`C11L17`), and taking the 2.5th and 97.5th percentiles of those statistics.",
+  "limits": [
+    "The code implements 'mean' for both impact and disruption, whereas the paper text specifies 'median' for impact and 'average' (implying mean) for disruption. This creates a mismatch for the impact series.",
+    "The disruption percentile normalization relies on a fixed random sample of 10,000 values (`C10L01`) without a visible seed setting in the snippet, introducing stochastic variation if re-run.",
+    "Confidence intervals are computed using only 50 bootstrap iterations on 10% subsamples, which is computationally light but statistically less robust than standard methods.",
+    "The analysis is restricted to team sizes 1-10, excluding larger teams mentioned in the broader dataset context."
+  ],
+  "corrections": [
+    "Correct the draft's claim that the code uses `np.median` for disruption. The code uses `np.mean` (`C12L02`).",
+    "Update the 'Disruption metric calculation' finding: The code uses Mean, matching the paper's 'Average'. There is no conflict here; the draft was incorrect.",
+    "Maintain the 'Impact metric calculation' finding: The code uses Mean (`C12L03`), while the paper says Median (`P05`). This is a valid conflict.",
+    "Update the recipe to reflect that the code calculates the MEAN for both impact and disruption, not median for disruption."
+  ]
+}

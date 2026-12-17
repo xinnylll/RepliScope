@@ -1,0 +1,147 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>RepliScope · Figure 2a evidence</title>
+<style>
+:root{--ink:#102e42;--teal:#006857;--slate:#466174;--line:#c7d7da;--light:#e8f4ef;--rust:#a83e18;--soft:#f1f5f6;--bad:#fff0e7}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:17px/1.42 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+button,a{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}button:hover,a:hover{color:var(--teal);text-decoration:underline;text-underline-offset:5px}
+:focus-visible{outline:3px solid #269c8a;outline-offset:4px}a{text-decoration:none}strong,b,th{font-weight:650}
+header,main,footer{width:min(1420px,91vw);margin:auto}
+header{height:85px;display:flex;align-items:center;border-bottom:1.6px solid var(--ink);gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:720;letter-spacing:-.6px}.logo i{display:flex;align-items:flex-end;gap:3px}.logo i b{width:5px;height:14px;background:var(--teal)}.logo i b:nth-child(2){height:21px}.logo i b:nth-child(3){height:28px}
+.eyebrow,small{color:var(--teal);font-size:13px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase}
+header small{color:var(--slate)}.push{margin-left:auto}.launch,button.soft{display:inline-block;font-size:15px;font-weight:600;padding:9px 16px;border:1px solid var(--line);border-radius:4px;color:var(--teal);background:white}.launch{background:var(--teal);color:white;border-color:var(--teal)}a.launch:hover{color:white}
+nav{display:flex;gap:clamp(22px,2.95vw,50px);overflow:auto;white-space:nowrap;align-items:center;border-bottom:1px solid var(--line)}
+nav button{padding:17px 0 15px;border-bottom:3px solid transparent;font-size:16px;color:var(--slate);font-weight:550}
+nav button.active{color:var(--teal);border-color:var(--teal);font-weight:700}
+section{padding:30px 0 21px;min-height:570px}h1,h2{font:normal 46px/1.08 Georgia,"Times New Roman",serif;margin:12px 0 17px;letter-spacing:-1.05px}
+h2{font-size:32px;letter-spacing:-.5px;margin-top:6px}h3{font-weight:650;font-size:20px;line-height:1.25;margin:0 0 12px}
+p{margin:0 0 16px}.lead{color:var(--slate);font-size:19px;max-width:1020px;line-height:1.42;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}.aside{background:var(--soft);padding:24px 28px;border-top:3px solid var(--teal);min-width:0}
+aside p{margin-top:10px;font-size:17px}.softline{color:var(--slate);font-size:15px}.muted{color:var(--slate)}.green{color:var(--teal)}.rust{color:var(--rust)}
+code,.mono,pre{font-family:Consolas,"Courier New",monospace}.mono{font-size:15px}pre{font-size:15px;white-space:pre-wrap;word-break:break-word;padding:14px 18px;background:var(--soft);margin:10px 0 17px}code{font-size:.95em;overflow-wrap:anywhere}
+footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 0 21px;border-top:1px solid var(--line);font-size:14px;color:var(--slate)}footer button{font-weight:600;color:var(--teal);font-size:16px}
+table{border-collapse:collapse;width:100%;text-align:left}td,th{padding:11px 12px;border-bottom:1px solid var(--line);font-size:17px}
+th{color:var(--slate);font-size:14px;font-weight:650;background:var(--soft);border-top:1px solid var(--line)}
+.num{text-align:right}.compact td{font-size:16px;padding-top:7.5px;padding-bottom:7.5px}.compact th{padding-top:8px;padding-bottom:8px}
+tr.hi td{background:var(--light);color:var(--teal);font-weight:650}
+.event{display:grid;grid-template-columns:55px minmax(240px,1fr) 130px;width:100%;text-align:left;padding:12px 15px;align-items:center;border-bottom:1px solid var(--line);font-size:17px;gap:7px}
+.event.selected{color:var(--teal);background:var(--light);font-weight:650;border-left:4px solid var(--teal);padding-left:11px}.event time{font:15px Consolas,monospace;text-align:right}
+.rule{border-top:1px solid var(--line);margin:22px 0 15px}
+.banner{border-left:4px solid var(--teal);padding:16px 20px;background:var(--light);margin:22px 0 8px;font-size:18px;line-height:1.42}
+.banner.warn{background:var(--bad);border-color:var(--rust)}.mono.full{font-size:14px;word-break:break-all}
+.segment{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.segment button{color:var(--slate);font-weight:580;border:1px solid var(--line);padding:7px 15px;border-radius:3px;font-size:15px}
+.segment .active{background:var(--ink);border-color:var(--ink);color:white}.row{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}.row h1{margin-bottom:14px}
+q{font:23px/1.35 Georgia,serif}.quote{font:21px/1.3 Georgia,serif;margin:8px 0 18px}.basis{padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.badge{display:inline-block;padding:2px 11px;background:var(--light);color:var(--teal);font-size:14px;font-weight:680;border-radius:2px}.badge.no{background:var(--bad);color:var(--rust)}
+.well{line-height:1.42;color:var(--slate);font-size:16px;margin-top:13px}.stage{font-weight:600;font-size:17px}
+dialog{border:1px solid var(--line);border-top:5px solid var(--teal);padding:29px 34px;width:min(850px,92vw);max-height:85vh;color:var(--ink)}
+dialog::backdrop{background:#0a293e85}dialog h3{margin-bottom:8px}dialog p{margin:4px 0 16px}dialog pre{font-size:15px}
+.bar{height:10px;margin-top:5px;background:#d9e8e7}.bar>i{height:100%;display:block;background:var(--teal)}
+td.at{cursor:pointer}td.at:hover{background:var(--light)}.cell{display:inline-block;width:45px;font-size:14px;text-align:center;margin:0 2px;font-weight:680;padding:2px 4px;color:var(--teal);background:var(--light)}.cell.fail{color:var(--rust);background:var(--bad)}
+.center{text-align:center}.plot{width:100%;height:auto}.plot text{font:14px "Segoe UI",Arial;fill:var(--slate)}.scroll{overflow:auto}.paper{border-top:2px solid var(--ink);padding-top:15px}.monoLabel{font-size:14px;letter-spacing:.6px}.plot g[data-index]{cursor:pointer}.btnlink{font-size:16px;color:var(--teal);font-weight:600}
+@media(min-width:1500px){section{padding-top:38px;min-height:625px}.lead{font-size:20px}.event{font-size:19px}.grid{gap:52px}}
+@media(max-width:1080px){.grid{grid-template-columns:1fr!important;gap:22px}.lead{font-size:17px}h1{font-size:38px}header small{display:none}nav{gap:25px}td,th{font-size:15px}section{min-height:auto}.scroll table{min-width:670px}}
+@media(max-width:600px){body{font-size:16px}header{height:70px;gap:9px}.logo{font-size:21px}.logo i b{width:4px}.logo i{gap:2px}.launch{font-size:13px;padding:8px 10px}header .soft{display:none}section{padding-top:23px}h1{font-size:32px}h2{font-size:27px}.event{font-size:14px;grid-template-columns:22px minmax(0,1fr) 92px;padding:11px 6px}.event time{font-size:12px}.event.selected{padding-left:2px}.aside{padding:19px}footer{flex-wrap:wrap}.segment button{padding:6px 9px}.row{gap:5px}nav button{padding-top:12px;padding-bottom:11px}code{font-size:14px}.quote{font-size:19px}.compact td{font-size:15px}dialog{padding:20px}}
+@media(min-width:1450px) and (max-height:940px){section{padding-top:25px;min-height:580px}.lead{margin-bottom:20px;max-width:1180px}.event{font-size:18px;padding-top:10px;padding-bottom:10px}header{height:75px}.banner{padding-top:12px;padding-bottom:12px}}
+</style></head>
+<body>
+<header><div class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>RepliScope</div><small>Figure 2a &nbsp; / &nbsp; Recorded run</small>
+<a class="push launch" href="fig2a/RepliScope-Fig2a.pdf">English report ↗</a>
+<button type="button" class="soft" onclick="instructions()">Inspect prompt</button></header>
+<main><nav aria-label="Evidence chapters"></nav><section id="main" aria-live="polite"></section></main>
+<footer><span>Recorded study &nbsp; / &nbsp; Wu, Wang &amp; Evans (2019) &nbsp; · &nbsp; Article panel only</span>
+<button id="next" onclick="go((tab+1)%titles.length)"></button></footer>
+<dialog id="detail" aria-labelledby="dlgTitle"><div class="row"><h2 id="dlgTitle"></h2><button class="soft" onclick="document.querySelector('dialog').close()">Close ×</button></div><div id="dlgBody"></div></dialog>
+<script type="application/json" id="study">@@DATA@@</script>
+<script>
+const D=JSON.parse(document.querySelector('#study').textContent),$=s=>document.querySelector(s)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const titles=['Run log','Source audit','Locked program','Point errors','Controls','Hidden tests','Limits']
+const arms=['static','first','reviewed'],families={stat:'Citation statistic',order:'Order of operations',population:'Article eligibility',coverage:'Interval level'}
+let tab=0,idx=0,stage=2,met='disruption',chosen=4,variant=0,expose=false
+const n=x=>x.toLocaleString('en-US'),pad=i=>String(i).padStart(2,'0')
+function dlg(title,content){$('#dlgTitle').textContent=title;$('#dlgBody').innerHTML=content;$('#detail').showModal();$('#detail').scrollTop=0}
+function instructions(){let q=D.request;dlg('The actual audit request','<small>System instruction</small><pre>'+esc(q.system)+'</pre><small>Audit instruction</small><pre>'+esc(q.instruction)+'</pre><small>Task sent with the materials</small><pre>'+esc(JSON.stringify(q.question,null,2))+'</pre><p>The original caption, stripped notebook and data profile accompany this request. The workbook, user commentary and test keys are absent. The workbook was available in earlier developer work.</p><small>Complete request SHA-256</small><p class="mono full">'+q.hash+'</p>')}
+function title(s,d=''){return '<small>0'+(tab+1)+' &nbsp; / &nbsp; '+titles[tab]+'</small><h1>'+s+'</h1>'+(d?'<p class="lead">'+d+'</p>':'')}
+function segment(options,sel,handler){return '<div class="segment">'+options.map((v,i)=>'<button class="'+(sel===i?'active':'')+'" aria-pressed="'+(sel===i)+'" onclick="'+handler+'('+i+')">'+v+'</button>').join('')+'</div>'}
+function badge(s,good){return '<span class="badge '+(good?'':'no')+'">'+esc(s)+'</span>'}
+function go(t){tab=t;draw();window.scrollTo(0,0)}
+function draw(){
+$('nav').innerHTML=titles.map((x,i)=>'<button onclick="go('+i+')" class="'+(tab===i?'active':'')+'" aria-pressed="'+(tab===i)+'">'+x+'</button>').join('')
+$('#main').innerHTML=[log,source,program,points,control,tests,limits][tab]()
+$('#next').textContent=(tab===titles.length-1?'Return to log':titles[tab+1])+' →'
+let a=$('nav .active');$('nav').scrollLeft=Math.max(0,a.offsetLeft-$('nav').offsetLeft-20)
+}
+function setIndex(i){idx=i;draw()}
+function log(){
+let timeline=D.events.filter(x=>['intake','discovered','reviewed','resolved','locked','computed','benchmark_access','compared','diagnosed'].includes(x.key))
+let active=timeline[idx]
+return title('When did the agent see the reference values?','The model read the caption, notebook code and input profile. The estimates were saved before the comparison workbook opened.')+
+'<div class="grid" style="grid-template-columns:1.08fr 1fr"><div class="paper"><div class="row" style="margin:0 14px 12px"><small>Selected events</small><small>17 Dec 2026 &nbsp; / &nbsp; UTC</small></div>'+
+timeline.map((x,i)=>'<button onclick="setIndex('+i+')" class="event '+(idx===i?'selected':'')+'"><span class="mono">'+pad(i+1)+'</span><span>'+x.title+'</span><time>'+x.time+'</time></button>').join('')+
+'</div><aside class="aside"><div class="row"><small>'+D.model+'</small>'+badge(idx>=6?'Reference open':'Reference closed',idx<6)+'</div><h2 style="margin-top:20px">'+active.title+'</h2><p>'+esc(active.text)+'</p>'+
+(idx===0?'<div class="quote">“'+esc(D.question)+'”</div>':'<div class="basis"><small>Recorded artifact</small><br><code>'+esc(active.file||'s4.xlsx / a_main')+'</code></div>')+
+'<div class="rule"></div><small>Event SHA-256</small><p class="mono full">'+active.hash+'</p><button class="soft" onclick="instructions()">Read the audit instruction ↗</button></aside></div>'}
+function showStage(i){stage=i;draw()}
+function source(){
+const f=D.stages[stage]
+return title('A label changed after source review.','The initial model response described the difference in words but marked the two sources as agreeing. Follow the same evidence through three recorded decisions.')+
+'<div class="grid" style="grid-template-columns:1.1fr 1fr"><div class="paper"><small>Article &nbsp; / &nbsp; P05 · p. 380</small><div class="quote">“'+esc(D.article)+'…”</div>'+
+Object.entries(D.source).map(([k,v])=>'<div class="basis"><small>'+k+' &nbsp; · &nbsp; '+({'C12L03':'Central value','C12L06':'Interval','C13L09':'Plotted array'})[k]+'</small><br><code>'+esc(v)+'</code></div>').join('')+
+'<p class="well">Notebook cells and source lines are numbered from one. Markdown cells count toward this index.</p></div><div>'+
+segment(['Initial audit','Referee','Resolution'],stage,'showStage')+
+'<aside class="aside" style="margin-top:14px"><div class="row"><small>Recorded status</small>'+badge(f.status.toUpperCase(),f.status==='conflict')+'</div><p class="stage">'+esc(f.subject)+'</p><p>'+esc(f.paper)+'</p><p>'+esc(f.consequence)+'</p><div class="basis mono">'+esc(f.evidence.join(' · '))+'</div><button class="btnlink" onclick="rawStage()">View full finding ↗</button></aside></div></div>'}
+function rawStage(){dlg('Recorded model output','<pre>'+esc(JSON.stringify(D.stages[stage],null,2))+'</pre><p>Model output is retained verbatim in the evidence folder. The status field is scored separately from the explanation.</p>')}
+function flip(){expose=!expose;draw()}
+function program(){
+let rows=D.plan.series.map((s,i)=>{const err=D.points.summary[i];return '<tr><td class="green"><b>'+err.id+'</b></td><td>'+esc(s.role)+'</td><td><code>'+esc(s.expr)+'</code></td><td class="num">'+(expose?'<b>'+err.mae.toFixed(3)+'</b>':'—')+'</td></tr>'}).join('')
+return title('What was fixed before scoring?','The model wrote all five expressions from the source materials. The executor validated the syntax and sealed the grouping rules, formulas and seed before computing any error.')+
+'<div class="row" style="margin-bottom:16px"><small>Seed &nbsp; '+D.seed+' &nbsp; / &nbsp; '+n(D.samples)+' displayed articles</small><button class="soft" onclick="flip()">'+(expose?'Hide comparison values':'Reveal recorded errors')+'</button></div>'+
+'<div class="scroll"><table><thead><tr><th>ID</th><th>Role</th><th>Expression in the sealed program</th><th class="num">MAE</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+'<div class="banner">'+(expose?'With the full reference population held fixed, ranking each group mean gives an error of '+D.points.summary[3].mae.toFixed(3)+' percentile points. Averaging article ranks gives '+D.points.summary[4].mae.toFixed(3)+'. The sampled primary estimate stays fixed.':'The stored plan includes every alternative. The comparison workbook becomes available only after all estimates are sealed.')+'</div>'+
+'<div class="row well"><span>Program SHA-256 &nbsp; <span class="mono">'+D.digest.slice(0,24)+'…</span></span><button class="btnlink" onclick="dlg(\'Model-authored plan\',\'<pre>\'+esc(JSON.stringify(D.plan,null,2))+\'</pre>\')">Read all decisions ↗</button></div>'}
+function metric(i){met=i?'citations':'disruption';draw()}
+function selectRow(i){chosen=i;draw()}
+function chart(rows){
+const m=Math.min(...rows.flatMap(q=>[q.source,q.estimate])),M=Math.max(...rows.flatMap(q=>[q.source,q.estimate])),u=(M-m)*.12
+const X=i=>58+i*52,Y=v=>221-(v-m+u)/(M-m+2*u)*192
+let out='<svg class="plot" viewBox="0 0 572 274" role="img" aria-label="'+esc(met)+' over ten team sizes">'
+for(let j=0;j<5;j++){let a=m+(M-m)*j/4,y=Y(a);out+='<path d="M50 '+y+'H540" stroke="#d3dfe1"/><text x="40" y="'+(y+5)+'" text-anchor="end">'+a.toFixed(1)+'</text>'}
+out+='<path fill="none" stroke="'+(met==='citations'?'#a83e18':'#006857')+'" stroke-width="3" d="M'+rows.map((r,i)=>X(i)+','+Y(r.estimate)).join(' L')+'"/>'
+rows.forEach((r,i)=>{let x=X(i),y=Y(r.estimate);out+='<g data-index="'+r.team+'" onclick="selectRow('+r.team+')"><rect x="'+(x-19)+'" y="20" width="38" height="220" fill="'+(r.team===chosen?'#006857':'#fff')+'" fill-opacity="'+(r.team===chosen?'.1':'0')+'"/><circle cx="'+x+'" cy="'+Y(r.source)+'" r="6" stroke="#102e42" stroke-width="1.7" fill="white"/><circle cx="'+x+'" cy="'+y+'" r="3.1" fill="'+(met==='citations'?'#a83e18':'#006857')+'"/><text x="'+x+'" y="242" text-anchor="middle">'+r.team+'</text></g>'})
+return out+'<text x="300" y="269" text-anchor="middle">Authors per article</text></svg>'}
+function points(){
+let rows=D.points.points.filter(x=>x.metric===met&&x.role==='primary'),r=rows[chosen-1],d=D.diagnostic.points[chosen-1]
+let note=met==='disruption'?'With 200 new draws, the middle 95% ranged from '+d.p025.toFixed(2)+' to '+d.p975.toFixed(2)+'. The source lies '+(d.inside?'inside':'outside')+' that range.':'The smallest groups do not follow a steady increase. The count falls from two to three authors.'
+return '<div class="row"><div>'+title('How far apart are the curves?')+'</div>'+segment(['Disruption','Citations'],met==='citations'?1:0,'metric')+'</div>'+
+'<div class="grid" style="margin-top:15px"><div><h3>'+(met==='disruption'?'Disruption percentile':'Citations per article')+'</h3><span class="softline">○ &nbsp; Publisher points &nbsp;&nbsp;&nbsp; ● &nbsp; Recomputed curve</span>'+chart(rows)+'<div class="banner" style="margin-top:8px"><b>'+chosen+' author'+(chosen===1?'':'s')+' &nbsp; · &nbsp; '+n(r.n)+' articles</b><br>'+note+'</div></div>'+
+'<div class="scroll"><table class="compact"><thead><tr><th>Authors</th><th class="num">Source</th><th class="num">Recomputed</th><th class="num">Error</th></tr></thead><tbody>'+rows.map(a=>'<tr class="'+(a.team===chosen?'hi':'')+'" onclick="selectRow('+a.team+')"><td class="at"><button>'+a.team+'</button></td><td class="num">'+a.source.toFixed(3)+'</td><td class="num">'+a.estimate.toFixed(3)+'</td><td class="num">'+(a.delta>0?'+':'')+a.delta.toFixed(3)+'</td></tr>').join('')+'</tbody></table><p class="well">Select a team size to inspect its difference. Error is the estimate minus the source value.</p></div></div>'}
+function control(){
+return title('The rule program tied the agent.','The no-LLM comparator traces the notebook’s active reductions and checks literal wording. All three approaches used the same inputs and numerical engine.')+
+'<div class="scroll"><table><thead><tr><th>Approach</th><th class="num">Calls</th><th class="num">Tokens</th><th class="num">Citation MAE</th><th class="num">Disruption MAE</th><th>Citation status</th></tr></thead><tbody>'+
+D.controls.map((q,i)=>'<tr><td><button class="btnlink" onclick="arm('+i+')">'+q.title+' ↗</button></td><td class="num">'+q.calls+'</td><td class="num">'+n(q.tokens)+'</td><td class="num">'+q.mae.citations.toFixed(3)+'</td><td class="num">'+q.mae.disruption.toFixed(3)+'</td><td>'+badge(q.flag.status,q.flag.status==='conflict')+'</td></tr>').join('')+
+'</tbody></table></div><div class="grid" style="margin-top:32px"><div class="paper"><h3>Same numerical accuracy</h3><p>All 20 primary points match across approaches. The model contributed alternative interpretations, a source audit and a diagnostic. The rules also found the citation mismatch.</p></div>'+
+'<div class="paper"><h3>Why the status matters</h3><p>The one-call explanation identifies the difference, yet its label says “agrees.” A downstream filter would lose that warning. Inspect each approach above.</p></div></div><p class="well">The full run includes writing and diagnostics. The controls compare point estimates. Token bills cover different amounts of work.</p>'}
+function arm(i){dlg(D.controls[i].title,'<pre>'+esc(JSON.stringify(D.controls[i].flag,null,2))+'</pre>')}
+function setVariant(k){variant=k;draw()}
+function evidence(pair,positive){
+let r=D.tests[variant].rows.find(x=>Number(x.pair)===pair&&x.arm==='reviewed'&&(x.different==='True')===positive)
+dlg('Pair '+pad(pair)+' · '+(positive?'Discrepant':'Consistent'),'<small>'+families[r.family]+' &nbsp; / &nbsp; '+r.case+'</small><p class="well">Required evidence &nbsp; '+esc(r.anchor)+'</p><h3>Reviewed result &nbsp; '+badge(r.exact==='True'?'Pass':'Fail',r.exact==='True')+'</h3><p>'+esc(r.issues||'No structured conflict was reported.')+'</p><pre>'+esc(JSON.stringify(r.findings,null,2))+'</pre>')}
+function tests(){
+let k=D.tests[variant],j=k.summary
+let rows=Array.from({length:10},(_,i)=>{let t=k.rows.filter(r=>Number(r.pair)===i+1);return '<tr><td class="mono">'+pad(i+1)+'</td><td>'+families[t[0].family]+(i>=8?' · paraphrase':'')+'</td>'+arms.map(arm=>'<td class="center">'+t.filter(r=>r.arm===arm).map(r=>'<span class="cell '+(r.exact==='True'?'':'fail')+'">'+(r.different==='True'?'D':'C')+(r.exact==='True'?' +':' −')+'</span>').join('')+'</td>').join('')+'<td class="num"><button class="btnlink" onclick="evidence('+(i+1)+',false)">C ↗</button> &nbsp; <button class="btnlink" onclick="evidence('+(i+1)+',true)">D ↗</button></td></tr>'}).join('')
+return '<div class="row"><div>'+title('Does review reduce false alarms?')+'</div>'+segment(['Main batch','Wording repeat'],variant,'setVariant')+'</div>'+
+'<div class="grid" style="grid-template-columns:2.45fr 1fr;gap:28px;margin-top:13px"><div class="scroll"><table class="compact"><thead><tr><th>Pair</th><th>Tested rule</th><th class="center">Rules</th><th class="center">First pass</th><th class="center">Reviewed</th><th class="num">Inspect</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+'<p class="well">C = consistent. D = discrepant. A plus marks an exact pass. Select C or D to inspect the reviewed findings.</p></div><aside class="aside"><small>Exact passes &nbsp; / &nbsp; 20</small>'+
+arms.map((a,i)=>'<div style="margin:17px 0 22px"><div class="row"><b>'+['Rule program','First pass','Reviewed'][i]+'</b><b>'+j[a].all.exact+' / 20</b></div><div class="bar"><i style="width:'+j[a].all.exact*5+'%"></i></div></div>').join('')+
+'<p>False alarms fell from <b>'+j.first.all.false_alarm+'</b> to <b>'+j.reviewed.all.false_alarm+'</b> across ten clean cases. Both interval mismatches were missed after review.</p><p class="softline">'+(variant?'One sentence about the reference was clarified. The same cases were used again.':'Ten synthetic pairs. The answer key was withheld from the model.')+'</p></aside></div>'}
+function limits(){
+return title('What still needs human review?','The agent’s findings are hypotheses a reader can check. Numerical agreement does not establish the authors’ intent or the causal effect of a larger team.')+
+'<div class="grid"><div class="paper"><small>Original documents</small><h2>One clear conflict</h2><p>The caption and notebook disagree about the citation statistic. The phrase “average disruption percentile” permits more than one reading. We treat the operation order as ambiguous.</p><p>On the first integrated run, the editor claimed a rise from seven to eight authors. The recorded values fell from 40.24 to 38.99. The published trend now comes directly from the table.</p></div>'+
+'<div class="paper"><small>Synthetic documents</small><h2>A missed calculation</h2><p>In both interval challenges the text called for 95% coverage. The bounds were the 5th and 95th percentiles, spanning 90%. The reviewer marked them as agreeing.</p><div class="banner warn">In another real-source run the model misstated the default for NumPy sampling. The executor drew with replacement. The audit text was wrong.</div></div></div>'+
+'<div class="rule"></div><p class="softline">The developers had inspected the publisher data in a pilot. This is a source-guided reproduction. The data contain precomputed scores and cover only research articles in this panel.</p><div class="row"><a class="launch" href="RepliScope-Experiments.pdf">Evaluation PDF ↗</a><code class="mono">python verify_all.py --data cache</code></div>'}
+document.addEventListener('keydown',e=>{if($('#detail').open||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')go((tab+1)%titles.length);if(e.key==='ArrowLeft')go((tab+titles.length-1)%titles.length)})
+draw()
+</script></body></html>

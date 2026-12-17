@@ -1,0 +1,43 @@
+{
+  "group": "teamsize",
+  "start": 1,
+  "stop": 10,
+  "bootstrap": null,
+  "filter": "True",
+  "series": [
+    {
+      "metric": "disruption",
+      "role": "primary",
+      "label": "Static translation",
+      "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+      "basis": [
+        "C09L09",
+        "C12L02",
+        "C10L01",
+        "C12L08"
+      ]
+    },
+    {
+      "metric": "citations",
+      "role": "primary",
+      "label": "Static translation",
+      "expr": "np.mean(impact)",
+      "basis": [
+        "C09L08",
+        "C12L03"
+      ]
+    },
+    {
+      "metric": "citations",
+      "role": "alternative",
+      "label": "Explicit caption aggregation",
+      "expr": "np.median(impact)",
+      "basis": [
+        "P05"
+      ]
+    }
+  ],
+  "decisions": [
+    "Static translation of point estimates. No interval estimation."
+  ]
+}

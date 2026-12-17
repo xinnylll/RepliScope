@@ -1,0 +1,102 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data Source and Population Definition",
+      "paper": "Uses research articles in W. Points summarize team sizes from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Filters for `1<=ts<=10`.",
+      "evidence": [
+        "P69",
+        "C71L03",
+        "C71L04",
+        "C77L06",
+        "C77L07"
+      ],
+      "consequence": "The plotted x-axis corresponds to integer team sizes 1 through 10."
+    },
+    {
+      "status": "agrees",
+      "subject": "Inclusion Criteria (Impact Threshold)",
+      "paper": "Articles enter the plotted groups if and only if they received at least 8 citations.",
+      "code": "Filters data with condition `imp >= 8` inside the loop over W.",
+      "evidence": [
+        "P70",
+        "C77L07"
+      ],
+      "consequence": "Only articles with impact >= 8 are included in the calculation of means/medians for each team size."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption Reference Sample",
+      "paper": "Reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "Creates `DisruptionPaper` by sampling 10,000 items from the full `disruption` array (`list(disruption)`) before filtering by team size or impact.",
+      "evidence": [
+        "P73",
+        "C76L01",
+        "C78L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a fixed background distribution of 10,000 random articles from the entire dataset W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green Line Statistic (Mean Disruption Percentile)",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "Calculates `ydisPaper` as `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` for each team size group.",
+      "evidence": [
+        "P72",
+        "C80L02"
+      ],
+      "consequence": "The y-value for the green line represents the average percentile rank of disruption scores relative to the reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Red Line Statistic (Median Impact)",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "Calculates `yimpPaper` as `np.median(v)` where `v` contains impact values for the group.",
+      "evidence": [
+        "P71",
+        "C80L03"
+      ],
+      "consequence": "The y-value for the red line represents the median number of citations for articles in that team size group."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap Confidence Intervals Methodology",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function: `n=50` (draws), `m=int(len(data)/10)` (size), `np.random.choice(data,m)` (with replacement), percentiles 5 and 95 used for bounds.",
+      "evidence": [
+        "P74",
+        "P75",
+        "C79L08",
+        "C79L12",
+        "C79L14",
+        "C79L17",
+        "C79L19",
+        "C79L20"
+      ],
+      "consequence": "Confidence intervals are generated via bootstrap resampling with specific parameters matching the text description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Plotting Configuration",
+      "paper": "Fig. 2a displays these quantities. Red line for median citation, Green line for mean disruption percentile.",
+      "code": "Plots `xdisPaper` vs `ydisPaper` in green (`#117733`) on host axis. Plots `ximpPaper` vs `yimpPaper` in dark red/purple (`#882255`) on twin axis (`par1`).",
+      "evidence": [
+        "P69",
+        "P71",
+        "P72",
+        "C81L08",
+        "C81L09"
+      ],
+      "consequence": "Visual output matches the described color coding and dual-axis structure."
+    }
+  ],
+  "recipe": "1. Load dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference sample `RefSample` of 10,000 random 'disruption' values from the entire dataset W.\n3. Filter W to keep only rows where `1 <= teamsize <= 10` AND `impact >= 8`.\n4. Group the filtered data by `teamsize`.\n5. For each team size group:\n   a. Calculate the **Median Impact**: Compute the median of the 'impact' column.\n   b. Calculate the **Mean Disruption Percentile**: For each article in the group, compute its percentile rank within `RefSample` using `scipy.stats.percentileofscore`. Take the mean of these ranks.\n   c. Calculate **95% CI for Median Impact**: Perform 50 bootstrap iterations. In each iteration, draw `floor(N_group / 10)` samples with replacement from the group's impacts. Compute the median of the draw. The CI is the 5th and 95th percentiles of these 50 medians.\n   d. Calculate **95% CI for Mean Disruption Percentile**: Perform 50 bootstrap iterations. In each iteration, draw `floor(N_group / 10)` samples with replacement from the group's disruption percentile ranks. Compute the mean of the draw. The CI is the 5th and 95th percentiles of these 50 means.\n6. Plot Team Size (1-10) on X-axis. Plot Mean Disruption Percentile (Green) and Median Impact (Red) on Y-axes (dual axes). Add shading for CIs.",
+  "limits": [
+    "The code uses `random.sample` for the reference set creation (C78L01), which implies a specific random seed dependency not explicitly controlled in the snippet, potentially leading to slight variations in percentile ranks across runs.",
+    "The bootstrap implementation uses `np.random.choice` without setting a global seed, meaning confidence intervals will vary between executions.",
+    "The paper states 'central bootstrapped 95% intervals'. The code calculates percentiles 5 and 95 of the bootstrap distribution (C79L20), which correctly implements central intervals.",
+    "The code filters `imp >= 8` after loading the full array but before grouping. This matches the paper's 'enter... if and only if' logic.",
+    "The variable `referenceAge` and `referencePopularity` are loaded and unpacked (C76L01) but not used in the Figure 2a calculations, consistent with the paper focusing only on impact and disruption."
+  ]
+}

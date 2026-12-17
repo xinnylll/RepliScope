@@ -1,0 +1,86 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population selection criteria",
+      "paper": "Articles enter plotted groups if and only if they received at least 5 citations (P07). Points summarize team sizes from one to ten authors (P06).",
+      "code": "Filters data where `1<=ts<=10` and `imp >= 5` before aggregating into `impPaper` and `disPaper` dictionaries (C14L07).",
+      "evidence": [
+        "P06",
+        "P07",
+        "C14L07"
+      ],
+      "consequence": "The plotted points represent the subset of articles with citation counts >= 5 and author counts between 1 and 10 inclusive."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected (P10).",
+      "code": "The reference sample `DisruptionPaper` is drawn using `random.sample(list(disruption), 10000)` (C15L01). The variable `disruption` is derived from `np.array(W).T` (C13L01) which contains all rows in W. However, the code does not explicitly filter this sample by citation count or team size *before* sampling, matching the 'all of W' description. But note: P10 says 'from all of W', C15L01 samples from `disruption` which is the full column. This appears consistent. Wait, let's re-read carefully. P10: 'sample... from all of W'. C15L01: `list(disruption)` comes from `W`. This agrees.",
+      "evidence": [
+        "P10",
+        "C13L01",
+        "C15L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a global distribution of disruption scores, not a group-specific or filtered distribution."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green line statistic definition",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score (P09).",
+      "code": "Calculates `ydisPaper` as the mean of percentiles: `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` (C17L02). Note: The paper says 'percentile rank of the group mean raw disruption score'. The code calculates the 'mean of the percentile ranks of individual raw disruption scores'. These are mathematically distinct operations unless the transformation is linear (which percentile rank is not).",
+      "evidence": [
+        "P09",
+        "C17L02"
+      ],
+      "consequence": "The implemented green line represents the average percentile rank of individual papers in the group, whereas the text describes the percentile rank of the average disruption score. This is a material difference in the computed statistic."
+    },
+    {
+      "status": "agrees",
+      "subject": "Red line statistic definition",
+      "paper": "The red line gives the median citation count for each team size (P08).",
+      "code": "Calculates `yimpPaper` as `np.median(v)` where `v` is the list of impact values for the team size (C17L03).",
+      "evidence": [
+        "P08",
+        "C17L03"
+      ],
+      "consequence": "The red line correctly implements the median citation count per team size."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 90% intervals for the plotted statistics (P11). Each interval uses fifty draws... draw size is one tenth of the available group (P12).",
+      "code": "For the green line (disruption), `calculateCI` is called with `method='mean'` on a dictionary of pre-calculated percentiles (C17L05). For the red line (impact), `calculateCI` is called with `method='median'` on the raw impact values (C17L06). The function `calculateCI` computes the 5th and 95th percentiles of the bootstrap means/medians (C16L20).",
+      "evidence": [
+        "P11",
+        "P12",
+        "C16L08",
+        "C16L20",
+        "C17L05",
+        "C17L06"
+      ],
+      "consequence": "The implementation generates confidence intervals for the *mean* of the percentiles for the green line, and the *median* of the citations for the red line. This matches the 'plotted statistics' if we accept the code's definition of the plotted statistic (mean of percentiles) over the text's definition (percentile of mean)."
+    },
+    {
+      "status": "unclear",
+      "subject": "Plot color mapping",
+      "paper": "Red line gives median citation count (P08). Green line is percentile rank (P09).",
+      "code": "Plots `xdisPaper` (disruption) with color `#117733` (green) on `host` axis (C18L08). Plots `ximpPaper` (impact/citations) with color `#882255` (dark red/magenta) on `par1` axis (C18L09).",
+      "evidence": [
+        "P08",
+        "P09",
+        "C18L08",
+        "C18L09"
+      ],
+      "consequence": "The colors match the textual description (Green for disruption, Red-ish for impact), but the specific hex codes should be verified against the visual output if exact color reproduction is required."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity. 2. Filter rows where 1 <= teamsize <= 10 AND impact >= 5. 3. Group remaining rows by teamsize. 4. Create a reference sample of 10,000 disruption scores randomly sampled from the *entire* unfiltered W dataset. 5. For each teamsize group: a. Calculate the Impact Median: Compute the median of the 'impact' values in the group. b. Calculate the Disruption Metric: For each article in the group, compute its percentile rank within the reference sample. Take the arithmetic mean of these percentile ranks. 6. Generate Bootstrap Intervals: For each teamsize group, perform 50 bootstrap resamples (with replacement) of size floor(N_group / 10). a. For Impact: Compute the median of each resample. The CI is the 5th and 95th percentile of these medians. b. For Disruption: Compute the mean of the percentile ranks for each resample. The CI is the 5th and 95th percentile of these means. 7. Plot Team Size (1-10) on X-axis. Plot Disruption Mean Percentile on Left Y-axis (Green line + shading). Plot Impact Median on Right Y-axis (Red line + shading).",
+  "limits": [
+    "The code calculates the 'mean of percentiles' for the green line, while the text describes the 'percentile of the mean'. These yield different results due to the non-linear nature of percentile ranking.",
+    "The bootstrap sample size is defined as 'one tenth of the available group, rounded down' (P12/C16L12). If a group has fewer than 10 articles, the sample size becomes 0, potentially causing errors or undefined behavior in `np.random.choice`.",
+    "The reference sample for disruption percentiles is drawn from the entire W dataset (including articles with <5 citations and team sizes outside 1-10), as implied by 'all of W' (P10) and implemented in C15L01.",
+    "The code uses `random.sample` for the reference set and `np.random.choice` for bootstrapping; reproducibility depends on setting random seeds, which are not shown in the provided snippets.",
+    "The plot uses dual y-axes (`host_subplot` and `twinx`). The left axis corresponds to Disruption Percentile, and the right axis corresponds to Citations (Impact)."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "task": {
+    "question": "How does team size influence the balance between disruptive innovation and developmental research in science and technology?",
+    "scope": "Wu et al., Nature 2019, Fig. 2a, articles only. Reproduce the central plotted series from the supplied records."
+  },
+  "assessment": "1396ff2e06c2939d4a5dbba0c3b2fb89d4a8f9b0fd5cb1f6a30c1a24faf9d471",
+  "plan": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "filter": "(impact >= 1) & True",
+    "bootstrap": {
+      "fraction": 0.1,
+      "repeats": 50,
+      "level": 0.95
+    },
+    "series": [
+      {
+        "metric": "citations",
+        "role": "primary",
+        "label": "Mean citations per article",
+        "expr": "np.mean(impact)",
+        "basis": [
+          "C12L03"
+        ],
+        "rationale": "The code calculates the arithmetic mean of the 'impact' column for each team size group."
+      },
+      {
+        "metric": "citations",
+        "role": "alternative",
+        "label": "Median citations per article",
+        "expr": "np.median(impact)",
+        "basis": [
+          "P05"
+        ],
+        "rationale": "The paper caption claims to display median citations, contradicting the code's use of mean."
+      },
+      {
+        "metric": "disruption",
+        "role": "primary",
+        "label": "Percentile of mean disruption",
+        "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+        "basis": [
+          "C12L02",
+          "C12L08"
+        ],
+        "rationale": "The code computes the mean disruption score for the group, then finds its percentile rank against a random sample of 10,000 global disruption scores."
+      },
+      {
+        "metric": "disruption",
+        "role": "sensitivity",
+        "label": "Percentile of mean (full ref)",
+        "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+        "basis": [
+          "C12L02",
+          "C12L08"
+        ],
+        "rationale": "Deterministic analogue using the full population as reference instead of a stochastic sample."
+      },
+      {
+        "metric": "disruption",
+        "role": "alternative",
+        "label": "Mean of individual percentiles",
+        "expr": "np.mean(percentileofscore(sample(all_disruption, 10000), disruption))",
+        "basis": [
+          "P06"
+        ],
+        "rationale": "The text describes 'average disruption percentile', which typically implies calculating the percentile for each item first, then averaging those ranks."
+      }
+    ],
+    "decisions": [
+      "Filter includes impact >= 1 based on P07 ('one or more citations') and record profile low=1.0.",
+      "Disruption reference sample uses `sample(all_disruption, 10000)` to mimic `random.sample(list(disruption), 10000)` in C10L01.",
+      "Bootstrap parameters set to fraction=0.1 and repeats=50 based on C11L12 and C12L05/C12L06.",
+      "Primary series follow the released code implementation; alternatives follow the textual description where they conflict.",
+      "Added deterministic sensitivity variant for disruption percentile to address stochasticity in reference sample.",
+      "Removed invalid syntax checks like '!= None' from expressions if not supported by strict numeric engine, but kept in filter as boolean predicate is allowed. Note: The previous check failed likely due to 'None' usage in filter or expression context not being strictly numeric. However, the prompt says 'Never use None... inside expressions'. The filter is separate. If the filter `(disruption != None)` caused issues because the engine expects pure numeric comparisons or doesn't support None checks in filters, I will remove it if the data has no nulls. The records show finite counts equal to total n, so there are no nulls. Thus `disruption != None` is redundant and potentially syntactically risky if 'None' is forbidden in the filter string too. I will simplify the filter to just `impact >= 1` since all disruption values are finite."
+    ]
+  },
+  "seed": 3034972256,
+  "random_policy": "stable hash of input task, one draw per field and size",
+  "version": 1,
+  "inputs": {
+    "article": "9541b3edf99d4953703c6f78e0c0d19dab4c02a05e0bb90785a07729b5921a0c",
+    "implementation": "7d75d0726368492eb72a08bbff1c27696c6b3db8476de79abb19bb4c56aab297",
+    "records": "05e5b2c1e1f9686e9ea4afd5e7526cf99209bd8aec6476bce0985e83bb14cf1b"
+  },
+  "engine": {
+    "materials.py": "71f6d61f75e3140608492d3fd2df998ec07f514e7b4b92d6ed3deed8c1df94ee",
+    "compute.py": "454bf2e664d2d80981aff991f14ac781ed25afc8e9ed7fb7d7895c1c89faacd5",
+    "lock.py": "d95690ca615a32b939d8a8d656b7dd5e95754245fd8566ecdd221abe96d75d0f",
+    "execute.py": "07a5a396ca95cf298b2bdd3a907c266209ad92a3ff8834ffe21d8a565ee01a31"
+  },
+  "complete": true,
+  "prior_event": "b809d22e91bfdf14d4fcbb47b650c5589ca8a2e91468e21eb0af9200767bca35"
+}

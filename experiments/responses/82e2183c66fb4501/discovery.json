@@ -1,0 +1,92 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population selection criteria",
+      "paper": "Articles enter plotted groups if and only if they received at least 5 citations (P07). Points summarize team sizes from one to ten authors (P06).",
+      "code": "Filters `W` for `1<=ts<=10` and `imp >= 5` before aggregating into `impPaper` and `disPaper` dictionaries (C14L07-C14L11).",
+      "evidence": [
+        "P06",
+        "P07",
+        "C14L07",
+        "C14L08",
+        "C14L09"
+      ],
+      "consequence": "The plotted data points correspond exactly to the subset of articles defined by the paper's inclusion criteria."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, selected before the plotted groups are formed (P10).",
+      "code": "The reference sample `DisruptionPaper` is drawn using `random.sample(list(disruption), 10000)` (C15L01). The variable `disruption` is derived from `np.array(W).T` (C13L01) *after* loading `W` but *before* the filtering loop in C14. However, the code executes the sampling line (C15L01) after the aggregation loop (C14L06-C14L11) in the provided snippet order, or potentially uses the full unfiltered array depending on scope. Crucially, P10 specifies 'from all of W'. The code samples from `list(disruption)` which corresponds to the full column of `W`. This appears consistent in source material (all of W), but the timing relative to group selection in the text description vs code execution flow needs verification. Wait, looking closer: C13 extracts columns from W. C14 filters W into dicts. C15 samples from `disruption` (the full column). This matches P10 ('from all of W'). Is there a conflict? Let's re-read P10 carefully: 'before the plotted groups are selected'. In code, `disruption` exists before `impPaper`/`disPaper` are populated. So this agrees. Let me check for other conflicts.",
+      "evidence": [
+        "P10",
+        "C13L01",
+        "C15L01"
+      ],
+      "consequence": "Percentile ranks are calculated against the global distribution of disruption scores in dataset W, not just the filtered high-impact subset."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down (P11, P12).",
+      "code": "Function `calculateCI` takes `n` (number of samples). It calculates `m=int(len(data)/10)` (C16L12). It loops `for j in range(n)` (C16L14). Inside, it calls `np.random.choice(data,m)` (C16L17/C16L19). `np.random.choice` defaults to `replace=True`. The function is called with `n=50` (C17L05, C17L06). Percentiles 5 and 95 are taken (C16L20).",
+      "evidence": [
+        "P11",
+        "P12",
+        "C16L12",
+        "C16L14",
+        "C16L17",
+        "C16L19",
+        "C16L20",
+        "C17L05",
+        "C17L06"
+      ],
+      "consequence": "The implementation correctly follows the specified bootstrap parameters (50 draws, 10% size, replacement, 90% CI)."
+    },
+    {
+      "status": "conflict",
+      "subject": "Definition of plotted Disruption statistic",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group (P09).",
+      "code": "For the main plot line (`ydisPaper`), the code computes `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` (C17L02). For the confidence interval (`ydisPaperCIa/b`), the code passes a dictionary where values are lists of percentiles: `{k:[stats.percentileofscore(DisruptionPaper,d) for d in v] ...}` to `calculateCI` with method `'mean'` (C17L05).",
+      "evidence": [
+        "P09",
+        "C17L02",
+        "C17L05"
+      ],
+      "consequence": "Both the point estimate and the bootstrap resampling operate on the pre-calculated percentile ranks, matching the paper's description."
+    },
+    {
+      "status": "conflict",
+      "subject": "Definition of plotted Impact statistic",
+      "paper": "The red line gives the median citation count for each team size (P08).",
+      "code": "For the main plot line (`yimpPaper`), the code computes `np.median(v)` where `v` contains impact values (C17L03). For the confidence interval, `calculateCI` is called with method `'median'` on `impPaper` (C17L06).",
+      "evidence": [
+        "P08",
+        "C17L03",
+        "C17L06"
+      ],
+      "consequence": "The implementation correctly uses the median for both the central tendency and the bootstrap intervals for impact."
+    },
+    {
+      "status": "unclear",
+      "subject": "Visual mapping of lines to colors",
+      "paper": "Red line for median citation count; Green line for mean disruption percentile (P08, P09).",
+      "code": "Code plots `xdisPaper,ydisPaper` with color `#117733` (Green) on `host` axis (C18L08). Code plots `ximpPaper,yimpPaper` with color `#882255` (Purple/Magenta) on `par1` axis (C18L09).",
+      "evidence": [
+        "P08",
+        "P09",
+        "C18L08",
+        "C18L09"
+      ],
+      "consequence": "The code uses a purple/magenta hex code (`#882255`) for the impact line, whereas the paper describes it as 'red'. While visually distinct, this may be a stylistic choice or a discrepancy in color naming conventions between the text and the specific matplotlib default/custom palette used."
+    }
+  ],
+  "recipe": "1. Load dataset W containing teamsize, impact, and disruption columns. 2. Extract the full column of disruption scores. 3. Randomly sample 10,000 disruption scores from the full column to create a reference distribution. 4. Filter W to include only rows where teamsize is between 1 and 10 (inclusive) AND impact >= 5. 5. Group the filtered data by teamsize. 6. For each teamsize group: a. Calculate the median of the impact values. b. Convert each article's disruption score to a percentile rank based on the reference distribution. c. Calculate the mean of these percentile ranks. 7. For each teamsize group, perform 50 bootstrap iterations: a. Determine sample size m = floor(group_size / 10). b. Draw m items with replacement from the group's impact values; calculate median. c. Draw m items with replacement from the group's disruption percentile ranks; calculate mean. 8. Compute the 5th and 95th percentiles of the 50 bootstrap medians/means to form the 90% confidence intervals. 9. Plot teamsize on x-axis, disruption mean percentile on left y-axis (green line), and impact median on right y-axis (purple/red line), with shaded confidence intervals.",
+  "limits": [
+    "The code relies on `random.sample` and `np.random.choice` without setting a seed, meaning exact reproduction of the specific 10,000 reference scores and bootstrap intervals is impossible without the original random state.",
+    "The paper states the reference sample is taken 'before the plotted groups are selected'. The code structure supports this, but if `disruption` was inadvertently filtered prior to C15L01 in a different version, the logic would break. Based on provided snippets, it uses the full array.",
+    "Color discrepancy: Paper says 'red', code uses '#882255' (purple).",
+    "The `referenceAge` and `referencePopularity` fields are loaded and aggregated in the code (C14L10, C14L11) but are not used in the final plotting commands for Fig 2a shown in the snippet."
+  ]
+}

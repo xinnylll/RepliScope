@@ -1,0 +1,23 @@
+# Local inputs and request bodies are private to the machine.
+cache/
+**/private/
+**/inbox/
+.env
+.env.*
+*.key
+*.pem
+*.pkl
+*.np[yz]
+*.ipynb
+*.xlsx
+*.zip
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+local/
+scratch/
+*.log
+!experiments/responses/activity.log
+!experiments/wording_responses/activity.log
+

@@ -1,0 +1,93 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population and filtering criteria",
+      "paper": "Fig. 2a uses research articles in W with team sizes from one to ten authors. Articles with fewer than six citations are excluded.",
+      "code": "The code iterates through W, selecting rows where `1<=ts<=10` and `imp >= 6`. These values are appended to dictionaries keyed by team size.",
+      "evidence": [
+        "P07",
+        "P08",
+        "C15L06",
+        "C15L07",
+        "C15L08",
+        "C15L09"
+      ],
+      "consequence": "The plotted points represent the subset of articles meeting these specific citation and team size thresholds."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact (Red Line) calculation",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "The code calculates `yimpPaper` as the mean of the impact values (`imp`) stored in `impPaper` for each team size.",
+      "evidence": [
+        "P09",
+        "C18L03"
+      ],
+      "consequence": "The y-axis value for Impact corresponds directly to the arithmetic mean of citations for the filtered group."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption (Green Line) reference sample source",
+      "paper": "The percentile rank is calculated against a shared random sample of 10,000 raw disruption scores drawn from **all rows** of W.",
+      "code": "The code creates `DisruptionPaper` using `random.sample(list(disruption), 10000)`. The variable `disruption` is derived from `np.array(W).T`, which contains all rows of W before any filtering for team size or impact occurs.",
+      "evidence": [
+        "P11",
+        "C14L01",
+        "C16L01"
+      ],
+      "consequence": "The implementation correctly uses the unfiltered population for the reference distribution, matching the paper's description that every row is eligible for the reference regardless of curve eligibility."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption (Green Line) statistic",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "The code first calculates the mean disruption score for each team size (`ydisPaper` via `np.mean(v)`). It then converts these means to percentiles using `stats.percentileofscore(DisruptionPaper, i)`.",
+      "evidence": [
+        "P10",
+        "C18L02",
+        "C18L08"
+      ],
+      "consequence": "The plotted disruption value represents the percentile position of the group's average disruption relative to the global reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap Confidence Intervals parameters",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Draw size is one tenth of the available group, rounded down.",
+      "code": "The function `calculateCI` performs `n=50` iterations. Inside, it sets `m=int(len(data)/10)`. It samples `np.random.choice(data, m)` and computes the mean. The final CI bounds are taken at the 5th and 95th percentiles of the bootstrap means.",
+      "evidence": [
+        "P12",
+        "P13",
+        "C17L08",
+        "C17L10",
+        "C17L12",
+        "C17L14",
+        "C17L17",
+        "C17L20",
+        "C18L05",
+        "C18L06"
+      ],
+      "consequence": "The error bars/shading reflect the variability of the mean estimate under the specified bootstrap procedure."
+    },
+    {
+      "status": "unclear",
+      "subject": "Confidence Interval transformation for Disruption",
+      "paper": "The paper states shading denotes intervals for the plotted statistics. For disruption, the plotted statistic is a percentile rank.",
+      "code": "The code calculates CIs for the *mean* disruption scores (`ydisPaperCIa/b` from `calculateCI`). It then applies `stats.percentileofscore` to these CI bounds (`C18L09`, `C18L10`) to plot them on the same scale as the main line.",
+      "evidence": [
+        "P12",
+        "C18L05",
+        "C18L09",
+        "C18L10"
+      ],
+      "consequence": "The shaded region for disruption represents the percentile ranks of the bootstrap confidence interval of the mean, not a direct bootstrap of the percentile rank itself. This matches the visual output but requires careful interpretation of what 'interval for the plotted statistic' implies when the statistic is non-linearly transformed."
+    }
+  ],
+  "recipe": "1. Load table W. 2. Filter rows where team size is 1-10 and impact >= 6. 3. Group remaining rows by team size. 4. Create a reference list of 10,000 random disruption scores from the *unfiltered* W. 5. For each team size: a. Calculate mean impact. b. Calculate mean disruption. c. Convert mean disruption to percentile rank against the reference list. d. Perform 50 bootstrap resamples (size = floor(N/10)) of the group's data to calculate 5th and 95th percentiles of the mean for both impact and disruption. e. Convert disruption CI bounds to percentile ranks against the reference list. 6. Plot mean impact vs team size (right axis) and mean disruption percentile vs team size (left axis) with corresponding shaded regions.",
+  "limits": [
+    "The code uses `np.random.choice` without a fixed seed, so exact reproduction of the bootstrap intervals and the 10,000-sample reference set will vary between runs unless seeds are manually controlled.",
+    "The `referenceAge` and `referencePopularity` columns are loaded and aggregated in the code (`depPaper`, `popPaper`) but are not used in the plotting logic for Fig 2a.",
+    "The paper mentions 'central bootstrapped 90% intervals'. The code implements this by taking the 5th and 95th percentiles of the bootstrap distribution, which is standard for a central 90% interval.",
+    "The definition of 'raw disruption score' relies on the column `disruption` in W being the correct pre-normalized metric; the code does not perform any additional normalization on this field before sampling or averaging."
+  ]
+}

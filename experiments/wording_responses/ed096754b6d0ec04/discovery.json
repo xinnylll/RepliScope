@@ -1,0 +1,60 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Article inclusion criteria for plotted groups",
+      "paper": "Articles enter the plotted groups if and only if they received at least 3 citations.",
+      "code": "The code filters articles using `if 1<=ts<=10 and imp >= 4`, requiring an impact (citation count) of at least 4.",
+      "evidence": [
+        "P09",
+        "C16L07"
+      ],
+      "consequence": "The implemented population excludes articles with exactly 3 citations, resulting in a smaller sample size per team size group compared to the documented procedure."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible regardless of curve eligibility.",
+      "code": "The code generates `DisruptionPaper` by sampling 10,000 values from the full `disruption` array (`list(disruption)`), which corresponds to all rows in W before any filtering.",
+      "evidence": [
+        "P12",
+        "C17L01"
+      ],
+      "consequence": "The percentile ranks are calculated against the global distribution of disruption scores as described."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "The function `calculateCI` iterates `n=50` times. Inside, it calculates `m=int(len(data)/10)` and samples `np.random.choice(data,m)`.",
+      "evidence": [
+        "P14",
+        "C18L08",
+        "C18L12",
+        "C18L17",
+        "C18L19"
+      ],
+      "consequence": "The confidence intervals are constructed using the specified bootstrap resampling method."
+    },
+    {
+      "status": "agrees",
+      "subject": "Plotted statistics for Impact and Disruption",
+      "paper": "The red line gives the median citation count. The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "Impact series `yimpPaper` is computed using `np.median(v)`. Disruption series `xdisPaper`/`ydisPaper` is computed using `np.mean(v)` and then converted to percentiles via `stats.percentileofscore`.",
+      "evidence": [
+        "P10",
+        "P11",
+        "C19L02",
+        "C19L03",
+        "C19L08"
+      ],
+      "consequence": "The central lines represent the correct summary statistics (median for impact, mean for disruption) as defined in the text."
+    }
+  ],
+  "recipe": "1. Load table W containing teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference list of 10,000 random samples from the 'disruption' column of the entire table W.\n3. Filter W to include only rows where teamsize is between 1 and 10 AND impact >= 4 (Note: Paper says impact >= 3).\n4. Group filtered data by teamsize.\n5. For each group, calculate the mean 'disruption' and the median 'impact'.\n6. Convert the mean 'disruption' for each group into a percentile rank relative to the reference list from step 2.\n7. Calculate 95% bootstrapped confidence intervals for these statistics using 50 iterations, where each iteration samples 10% of the group's data (rounded down) with replacement.\n8. Plot the median impact vs teamsize (right axis) and the disruption percentile vs teamsize (left axis) with shading for the CIs.",
+  "limits": [
+    "The implementation requires impact >= 4, whereas the paper specifies impact >= 3. This discrepancy means the reproduced plot will be based on a strictly subsetted population compared to the published figure.",
+    "The code does not explicitly handle cases where a team size group has fewer than 10 articles; `int(len(data)/10)` would result in a sample size of 0, potentially causing errors or empty distributions in the bootstrap calculation.",
+    "The paper mentions 'Research articles in W', but the code operates on the entire loaded pickle file without explicit type filtering other than the numeric thresholds."
+  ]
+}

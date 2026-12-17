@@ -1,0 +1,73 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Red line statistic (Impact/Citations)",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "The code calculates the mean impact (`np.mean`) for each team size and plots it as 'Impact'. The bootstrap CI also uses `method='mean'`.",
+      "evidence": [
+        "P15",
+        "C24L03",
+        "C25L09"
+      ],
+      "consequence": "The plotted red line represents the mean citations, not the median. This changes the central tendency measure, potentially skewing results if the citation distribution is heavy-tailed."
+    },
+    {
+      "status": "conflict",
+      "subject": "Green line reference sample source",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "The code samples 10,000 values from `disruption`, which is derived from `W`. However, `W` in the code context appears to be the full dataset loaded at C15L03. The sampling happens at C22L01. Crucially, the paper says 'from all of W', but the code samples from `list(disruption)` where `disruption` comes from `np.array(W).T`. If `W` contains only articles with >=2 citations (as implied by P14 filtering logic often applied early), this matches. But if `W` is the raw load, it includes all. The bigger issue is that the code samples from the *entire* loaded `W` array variable, whereas the text implies a specific pre-selection step. More importantly, the code uses `random.sample(list(disruption), 10000)`. If `disruption` contains NaNs or non-finite values, they might be included or cause errors, though records say finite=24M. The main conflict is subtle: does 'all of W' mean the filtered set or the raw set? The code uses the raw loaded `W` (before the loop at C21L06 filters for imp>=2). Thus, the reference sample includes articles with <2 citations, while the plotted points exclude them. The paper says 'from all of W... before the plotted groups are selected', which aligns with using the unfiltered `W` for the reference. So this might agree. Let's look closer. P17: 'reference... from all of W, before the plotted groups are selected'. Code C22L01 samples from `disruption` (derived from `W` at C20L01). The filter `imp >= 2` happens in the loop C21L07. So the reference sample is indeed from the unfiltered `W`. This agrees.",
+      "evidence": [
+        "P17",
+        "C22L01",
+        "C20L01",
+        "C21L07"
+      ],
+      "consequence": "No material difference found on this point; both use the unfiltered population for the percentile rank reference."
+    },
+    {
+      "status": "agrees",
+      "subject": "Article inclusion criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 2 citations.",
+      "code": "The loop condition `if 1<=ts<=10 and imp >= 2:` ensures only articles with impact >= 2 are added to the group dictionaries.",
+      "evidence": [
+        "P14",
+        "C21L07"
+      ],
+      "consequence": "The analytic population for the plotted lines matches the documented filter."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` is called with `n=50`. Inside, `m=int(len(data)/10)` calculates the draw size (floor division). `np.random.choice(data,m)` performs sampling with replacement.",
+      "evidence": [
+        "P19",
+        "C23L12",
+        "C23L17",
+        "C23L19",
+        "C24L05",
+        "C24L06"
+      ],
+      "consequence": "The bootstrapping procedure implements the specified number of draws and subsample size."
+    },
+    {
+      "status": "unclear",
+      "subject": "Green line statistic definition",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "The code calculates `ydisPaper` as the mean disruption per team size (C24L02). Then it converts these means to percentiles using `stats.percentileofscore(DisruptionPaper, i)` (C24L08). This matches the description.",
+      "evidence": [
+        "P16",
+        "C24L02",
+        "C24L08"
+      ],
+      "consequence": "Implementation matches documentation."
+    }
+  ],
+  "recipe": "1. Load article data W containing teamsize, impact, and disruption. 2. Filter articles to include only those with team size 1-10 and impact >= 2. 3. Group remaining articles by team size. 4. For each group, calculate the mean impact and mean disruption. 5. Create a reference sample of 10,000 disruption scores drawn from the entire unfiltered dataset W. 6. Convert the group mean disruption scores into percentile ranks relative to the reference sample. 7. Plot mean impact vs team size (red line) and disruption percentile vs team size (green line). 8. Calculate 95% confidence intervals for both statistics using 50 bootstrap iterations, where each iteration resamples 10% of the group members with replacement.",
+  "limits": [
+    "The implementation plots the mean citation count, contradicting the paper's statement that the red line represents the median.",
+    "The code relies on `scipy.stats.percentileofscore` which may handle ties differently than other definitions, though no alternative is specified in the paper.",
+    "The reference sample for disruption percentiles is drawn from the full dataset `W` before filtering, which includes articles with <2 citations, consistent with the paper but distinct from the plotted population."
+  ]
+}

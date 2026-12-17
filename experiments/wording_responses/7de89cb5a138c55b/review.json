@@ -1,0 +1,76 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population filter (team size and citations)",
+      "paper": "P70, P71",
+      "code": "C78L06, C78L07",
+      "evidence": [
+        "P70",
+        "P71",
+        "C78L06",
+        "C78L07"
+      ],
+      "consequence": "The plotted curves represent the subset of articles with 1-10 authors and >=10 citations."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact statistic definition",
+      "paper": "P72",
+      "code": "C81L03",
+      "evidence": [
+        "P72",
+        "C81L03"
+      ],
+      "consequence": "The red curve displays the median citation count per team size group."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption reference sample source",
+      "paper": "P74",
+      "code": "C77L01, C79L01",
+      "evidence": [
+        "P74",
+        "C77L01",
+        "C79L01"
+      ],
+      "consequence": "The code uses the unfiltered global distribution of disruption scores as the reference for percentile ranks. The paper states that every row is eligible for the reference sample regardless of curve eligibility, which matches the code's use of `disruption` extracted from all rows of W before filtering."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption statistic definition",
+      "paper": "P73",
+      "code": "C81L02",
+      "evidence": [
+        "P73",
+        "C81L02"
+      ],
+      "consequence": "The green curve displays the average percentile rank of disruption scores relative to the global reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "P75, P76",
+      "code": "C80L08, C80L12, C80L17, C80L19, C81L05, C81L06",
+      "evidence": [
+        "P75",
+        "P76",
+        "C80L08",
+        "C80L12",
+        "C80L17",
+        "C80L19",
+        "C81L05",
+        "C81L06"
+      ],
+      "consequence": "The confidence intervals are generated using 50 bootstrap samples of size floor(N/10)."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the 'disruption' column from the entire dataset W to form a global pool.\n3. Randomly sample 10,000 values from this global pool to create `DisruptionPaper`.\n4. Filter W to keep only rows where 1 <= teamsize <= 10 AND impact >= 10.\n5. Group the filtered data by teamsize.\n6. For each teamsize group:\n   a. Calculate Impact Statistic: Compute the median of the 'impact' values.\n   b. Calculate Disruption Statistic: For each article in the group, compute its percentile rank against `DisruptionPaper` using `scipy.stats.percentileofscore`. Take the mean of these ranks.\n7. Generate Confidence Intervals:\n   a. For Impact: Perform 50 bootstrap iterations. In each iteration, sample floor(N_group/10) items with replacement from the group's impact values. Compute the median of the sample. The CI is the 2.5th and 97.5th percentiles of these 50 medians.\n   b. For Disruption: Perform 50 bootstrap iterations. In each iteration, sample floor(N_group/10) items with replacement from the group's *pre-calculated* percentile ranks. Compute the mean of the sample. The CI is the 2.5th and 97.5th percentiles of these 50 means.\n8. Plot Median Impact vs Team Size (right axis) and Mean Disruption Percentile vs Team Size (left axis) with shaded CIs.",
+  "limits": [
+    "The implementation relies on `scipy.stats.percentileofscore`, which defaults to 'rank' method (average rank for ties). The paper does not specify tie-breaking behavior for the reference sample.",
+    "The bootstrap procedure for the Disruption CI operates on the pre-computed percentile ranks of the original group members, rather than re-sampling raw disruption scores and re-ranking them against the reference sample. This assumes the reference distribution is fixed and the mapping from score to percentile is deterministic.",
+    "The code uses `int(len(data)/10)` for bootstrap size, which truncates towards zero (floor for positive numbers), consistent with 'rounded down'.",
+    "The specific random seed for `random.sample` and `np.random.choice` is not set in the provided snippet, meaning exact reproduction of the specific 10,000 reference scores and bootstrap intervals requires the same RNG state or seed."
+  ],
+  "corrections": []
+}

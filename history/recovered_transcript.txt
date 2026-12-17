@@ -1,0 +1,25 @@
+[13:52:14 UTC] compatibility 
+[13:52:14 UTC] verified_predicate equivalence.json
+[13:52:14 UTC] compiled compiled.json
+[13:52:14 UTC] locked lock.json
+[13:52:15 UTC] execute locked expression program
+[13:52:46 UTC] table estimates.csv
+[13:52:46 UTC] computed estimates.json
+[13:52:46 UTC] benchmark_access 
+[13:52:46 UTC] table point_errors.csv
+[13:52:46 UTC] table series_errors.csv
+[13:52:46 UTC] compared comparison.json
+[13:52:46 UTC] send diagnostic_choice
+[13:52:47 UTC] receive responses/08.json
+[13:52:47 UTC] artifact tool_choice.json
+[13:52:53 UTC] table draw_check.csv
+[13:52:53 UTC] diagnosed diagnostics.json
+[13:52:53 UTC] send write
+[13:52:55 UTC] receive responses/09.json
+[13:52:55 UTC] written prose.json
+[13:52:55 UTC] send editor
+[13:52:59 UTC] receive responses/10.json
+[13:53:00 UTC] edited editor.json
+[13:53:00 UTC] report RepliScope-Fig2a.pdf
+PASS  v2 evidence, 10 provider responses, 10 private bodies
+Head  84898b82e4c393498303c6483b920aaade8860baa69bbbdad4fdf5b990122012

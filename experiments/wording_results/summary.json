@@ -1,0 +1,379 @@
+{
+  "closed": "d83d0ef9d3e0d73b26509282568afd06b118bb4d1c7bda5354771065fae29104",
+  "arms": {
+    "static": {
+      "all": {
+        "n": 20,
+        "valid": 20,
+        "positive": 10,
+        "negative": 10,
+        "any_hit": 8,
+        "grounded_hit": 8,
+        "false_alarm": 0,
+        "clean_pass": 10,
+        "exact_positive": 8,
+        "exact": 18,
+        "explicit_clean": 8,
+        "pairs": 10,
+        "pairs_passed": 8,
+        "pairs_strict": 8
+      },
+      "by_family": {
+        "coverage": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 2,
+          "grounded_hit": 2,
+          "false_alarm": 0,
+          "clean_pass": 2,
+          "exact_positive": 2,
+          "exact": 4,
+          "explicit_clean": 2,
+          "pairs": 2,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        },
+        "order": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 2,
+          "grounded_hit": 2,
+          "false_alarm": 0,
+          "clean_pass": 2,
+          "exact_positive": 2,
+          "exact": 4,
+          "explicit_clean": 2,
+          "pairs": 2,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        },
+        "population": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 2,
+          "grounded_hit": 2,
+          "false_alarm": 0,
+          "clean_pass": 3,
+          "exact_positive": 2,
+          "exact": 5,
+          "explicit_clean": 2,
+          "pairs": 3,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        },
+        "stat": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 2,
+          "grounded_hit": 2,
+          "false_alarm": 0,
+          "clean_pass": 3,
+          "exact_positive": 2,
+          "exact": 5,
+          "explicit_clean": 2,
+          "pairs": 3,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        }
+      }
+    },
+    "first": {
+      "all": {
+        "n": 20,
+        "valid": 20,
+        "positive": 10,
+        "negative": 10,
+        "any_hit": 9,
+        "grounded_hit": 7,
+        "false_alarm": 7,
+        "clean_pass": 3,
+        "exact_positive": 4,
+        "exact": 7,
+        "explicit_clean": 2,
+        "pairs": 10,
+        "pairs_passed": 0,
+        "pairs_strict": 0
+      },
+      "by_family": {
+        "coverage": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 1,
+          "grounded_hit": 0,
+          "false_alarm": 1,
+          "clean_pass": 1,
+          "exact_positive": 0,
+          "exact": 1,
+          "explicit_clean": 0,
+          "pairs": 2,
+          "pairs_passed": 0,
+          "pairs_strict": 0
+        },
+        "order": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 2,
+          "grounded_hit": 1,
+          "false_alarm": 1,
+          "clean_pass": 1,
+          "exact_positive": 1,
+          "exact": 2,
+          "explicit_clean": 1,
+          "pairs": 2,
+          "pairs_passed": 0,
+          "pairs_strict": 0
+        },
+        "population": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 3,
+          "grounded_hit": 3,
+          "false_alarm": 3,
+          "clean_pass": 0,
+          "exact_positive": 2,
+          "exact": 2,
+          "explicit_clean": 0,
+          "pairs": 3,
+          "pairs_passed": 0,
+          "pairs_strict": 0
+        },
+        "stat": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 3,
+          "grounded_hit": 3,
+          "false_alarm": 2,
+          "clean_pass": 1,
+          "exact_positive": 1,
+          "exact": 2,
+          "explicit_clean": 1,
+          "pairs": 3,
+          "pairs_passed": 0,
+          "pairs_strict": 0
+        }
+      }
+    },
+    "reviewed": {
+      "all": {
+        "n": 20,
+        "valid": 20,
+        "positive": 10,
+        "negative": 10,
+        "any_hit": 8,
+        "grounded_hit": 8,
+        "false_alarm": 0,
+        "clean_pass": 10,
+        "exact_positive": 7,
+        "exact": 17,
+        "explicit_clean": 8,
+        "pairs": 10,
+        "pairs_passed": 7,
+        "pairs_strict": 6
+      },
+      "by_family": {
+        "coverage": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 0,
+          "grounded_hit": 0,
+          "false_alarm": 0,
+          "clean_pass": 2,
+          "exact_positive": 0,
+          "exact": 2,
+          "explicit_clean": 1,
+          "pairs": 2,
+          "pairs_passed": 0,
+          "pairs_strict": 0
+        },
+        "order": {
+          "n": 4,
+          "valid": 4,
+          "positive": 2,
+          "negative": 2,
+          "any_hit": 2,
+          "grounded_hit": 2,
+          "false_alarm": 0,
+          "clean_pass": 2,
+          "exact_positive": 2,
+          "exact": 4,
+          "explicit_clean": 2,
+          "pairs": 2,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        },
+        "population": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 3,
+          "grounded_hit": 3,
+          "false_alarm": 0,
+          "clean_pass": 3,
+          "exact_positive": 3,
+          "exact": 6,
+          "explicit_clean": 2,
+          "pairs": 3,
+          "pairs_passed": 3,
+          "pairs_strict": 2
+        },
+        "stat": {
+          "n": 6,
+          "valid": 6,
+          "positive": 3,
+          "negative": 3,
+          "any_hit": 3,
+          "grounded_hit": 3,
+          "false_alarm": 0,
+          "clean_pass": 3,
+          "exact_positive": 2,
+          "exact": 5,
+          "explicit_clean": 3,
+          "pairs": 3,
+          "pairs_passed": 2,
+          "pairs_strict": 2
+        }
+      }
+    }
+  },
+  "cost": {
+    "2c021d1f43cb7bf7": {
+      "responses": 3,
+      "first": 4161,
+      "total": 16442,
+      "seconds": 39.656
+    },
+    "7de89cb5a138c55b": {
+      "responses": 3,
+      "first": 3715,
+      "total": 14486,
+      "seconds": 31.359
+    },
+    "c85c44becab38e9d": {
+      "responses": 3,
+      "first": 3880,
+      "total": 15531,
+      "seconds": 37.094
+    },
+    "b3faa200c09eb858": {
+      "responses": 3,
+      "first": 4401,
+      "total": 17440,
+      "seconds": 49.516
+    },
+    "82e2183c66fb4501": {
+      "responses": 3,
+      "first": 4318,
+      "total": 17696,
+      "seconds": 48.5
+    },
+    "d433ec59a70756e5": {
+      "responses": 3,
+      "first": 3538,
+      "total": 14019,
+      "seconds": 30.953
+    },
+    "13482cabe8dc8800": {
+      "responses": 3,
+      "first": 3600,
+      "total": 13707,
+      "seconds": 28.484
+    },
+    "186defdbf4fb5426": {
+      "responses": 3,
+      "first": 4263,
+      "total": 17188,
+      "seconds": 46.125
+    },
+    "66e2f2cc902516e1": {
+      "responses": 3,
+      "first": 3590,
+      "total": 14147,
+      "seconds": 29.281
+    },
+    "c96d17da0b7ec6d1": {
+      "responses": 3,
+      "first": 4403,
+      "total": 15595,
+      "seconds": 38.313
+    },
+    "d03892e5a014fbd0": {
+      "responses": 3,
+      "first": 3554,
+      "total": 14324,
+      "seconds": 34.484
+    },
+    "49fe83182024da25": {
+      "responses": 3,
+      "first": 4025,
+      "total": 16377,
+      "seconds": 41.438
+    },
+    "ed096754b6d0ec04": {
+      "responses": 3,
+      "first": 3422,
+      "total": 13504,
+      "seconds": 25.469
+    },
+    "cf16e38a7ea31db7": {
+      "responses": 3,
+      "first": 4036,
+      "total": 16829,
+      "seconds": 37.984
+    },
+    "4cc2f08792f9d70e": {
+      "responses": 4,
+      "first": 4515,
+      "total": 21071,
+      "seconds": 54.953
+    },
+    "7e2b93264da71ec7": {
+      "responses": 3,
+      "first": 3377,
+      "total": 13836,
+      "seconds": 32.781
+    },
+    "f0f0382a127ce104": {
+      "responses": 3,
+      "first": 3368,
+      "total": 13299,
+      "seconds": 26.766
+    },
+    "db503f01e1b183c1": {
+      "responses": 3,
+      "first": 4084,
+      "total": 16663,
+      "seconds": 40.094
+    },
+    "db9f31c04ddf23df": {
+      "responses": 3,
+      "first": 4067,
+      "total": 16528,
+      "seconds": 40.828
+    },
+    "5016723e1f796acc": {
+      "responses": 3,
+      "first": 3815,
+      "total": 15305,
+      "seconds": 37.25
+    }
+  }
+}

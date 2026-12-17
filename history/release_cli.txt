@@ -1,0 +1,54 @@
+[13:59:10 UTC] start 
+[13:59:10 UTC] intake job.json
+[13:59:10 UTC] send select
+[13:59:12 UTC] receive responses/01.json
+[13:59:12 UTC] read article
+[13:59:12 UTC] read implementation
+[13:59:12 UTC] read records
+[13:59:12 UTC] send audit
+[13:59:22 UTC] receive responses/02.json
+[13:59:22 UTC] structure_error audit
+[13:59:22 UTC] send audit
+[13:59:30 UTC] receive responses/03.json
+[13:59:30 UTC] structure_error audit
+[13:59:30 UTC] send audit
+[13:59:47 UTC] receive responses/04.json
+[13:59:47 UTC] discovered discovery.json
+[13:59:47 UTC] artifact dependencies.json
+[13:59:47 UTC] send referee
+[14:00:03 UTC] receive responses/05.json
+[14:00:03 UTC] reviewed review.json
+[14:00:03 UTC] send resolution
+[14:00:16 UTC] receive responses/06.json
+[14:00:16 UTC] structure_error resolution
+[14:00:16 UTC] send resolution
+[14:00:29 UTC] receive responses/07.json
+[14:00:29 UTC] resolved assessment.json
+[14:00:29 UTC] send program
+[14:00:36 UTC] receive responses/08.json
+[14:00:36 UTC] proposed proposal.json
+[14:00:36 UTC] validated validated.json
+[14:00:36 UTC] locked lock.json
+[14:00:36 UTC] execute locked expression program
+[14:01:33 UTC] table estimates.csv
+[14:01:33 UTC] computed estimates.json
+[14:01:33 UTC] benchmark_access 
+[14:01:33 UTC] table point_errors.csv
+[14:01:33 UTC] table series_errors.csv
+[14:01:33 UTC] compared comparison.json
+[14:01:33 UTC] send diagnostic_choice
+[14:01:34 UTC] receive responses/09.json
+[14:01:34 UTC] artifact tool_choice.json
+[14:01:39 UTC] table draw_check.csv
+[14:01:39 UTC] diagnosed diagnostics.json
+[14:01:39 UTC] send write
+[14:01:42 UTC] receive responses/10.json
+[14:01:42 UTC] written prose.json
+[14:01:42 UTC] send editor
+[14:01:49 UTC] receive responses/11.json
+[14:01:49 UTC] send editor
+[14:01:54 UTC] receive responses/12.json
+[14:01:54 UTC] edited editor.json
+PASS  12 provider receipts, 12 private bodies, plan and errors
+Head  3f925b97a7f1f4613509b95290127f73392283aad454847877463c234c460b43
+Table-checked report: runs\release\report\RepliScope-Fig2a.pdf

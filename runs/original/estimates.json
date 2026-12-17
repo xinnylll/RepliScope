@@ -1,0 +1,508 @@
+{
+  "input_rows": 24174022,
+  "passed_filter": 23573988,
+  "display_rows": 23573988,
+  "outside_display": 600034,
+  "points": [
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 86.41,
+      "low": 86.24,
+      "high": 86.7
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 86.53702722699599,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 53.4,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 22.027353314033792,
+      "low": 21.58352025821019,
+      "high": 22.571516937554
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 7.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 81.33,
+      "low": 80.99,
+      "high": 81.79
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 81.39994660383779,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 49.120000000000005,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 23.887550548867978,
+      "low": 23.688561752396943,
+      "high": 24.169492910040656
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 77.17,
+      "low": 76.47,
+      "high": 77.86
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 77.38064025920055,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 49.44,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 22.556108402465725,
+      "low": 22.364597847658747,
+      "high": 22.782012287526886
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 58.68,
+      "low": 56.65,
+      "high": 61.56
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 58.79396486029507,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 49.81,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 22.65989688698118,
+      "low": 22.518241945507565,
+      "high": 22.8592930015832
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 47.43,
+      "low": 46.2,
+      "high": 48.74
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 47.93155230850704,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 49.835,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 23.12648287570394,
+      "low": 22.834662264274918,
+      "high": 23.362380494776264
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 42.47,
+      "low": 41.71,
+      "high": 43.160000000000004
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 42.737058814623396,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 49.5,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 24.03498046359824,
+      "low": 23.759022904249182,
+      "high": 24.332042515862334
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 40.24,
+      "low": 39.22,
+      "high": 41.31
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 40.25051354714577,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 49.34,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 25.48602927218468,
+      "low": 25.06693101554294,
+      "high": 25.917382946124864
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 11.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 8,
+      "n": 667156,
+      "estimate": 38.99,
+      "low": 37.910000000000004,
+      "high": 40.24
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 8,
+      "n": 667156,
+      "estimate": 39.025686333866986,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 8,
+      "n": 667156,
+      "estimate": 49.17,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 8,
+      "n": 667156,
+      "estimate": 27.006743550234127,
+      "low": 26.480734467511056,
+      "high": 27.39016413100502
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 8,
+      "n": 667156,
+      "estimate": 11.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 9,
+      "n": 417604,
+      "estimate": 37.45,
+      "low": 35.88,
+      "high": 39.13
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 9,
+      "n": 417604,
+      "estimate": 37.62504642380155,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 9,
+      "n": 417604,
+      "estimate": 48.67,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 9,
+      "n": 417604,
+      "estimate": 28.65591086292277,
+      "low": 28.116957016283525,
+      "high": 29.222539511494254
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 9,
+      "n": 417604,
+      "estimate": 12.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 10,
+      "n": 280999,
+      "estimate": 36.410000000000004,
+      "low": 35.21,
+      "high": 38.19
+    },
+    {
+      "id": "S2",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "team": 10,
+      "n": 280999,
+      "estimate": 36.834975164662296,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "alternative",
+      "team": 10,
+      "n": 280999,
+      "estimate": 48.370000000000005,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S4",
+      "metric": "citations",
+      "role": "primary",
+      "team": 10,
+      "n": 280999,
+      "estimate": 30.23113605386496,
+      "low": 29.254588241574435,
+      "high": 31.0311923911883
+    },
+    {
+      "id": "S5",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 10,
+      "n": 280999,
+      "estimate": 12.0,
+      "low": null,
+      "high": null
+    }
+  ]
+}

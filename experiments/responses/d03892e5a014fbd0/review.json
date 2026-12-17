@@ -1,0 +1,75 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Red line statistic definition (Impact)",
+      "paper": "The red line takes the middle citation count after sorting the articles in each group. When two counts occupy the middle, it averages the two (i.e., median) (P72).",
+      "code": "Calculates the mean of the impact values: `np.mean(v)` where `v` is the list of impacts for a team size (C81L03). The CI calculation also uses `method='mean'` (C81L06).",
+      "evidence": [
+        "P72",
+        "C81L03",
+        "C81L06"
+      ],
+      "consequence": "The implemented 'Impact' series displays the arithmetic mean of citations, whereas the text describes the median. These statistics differ significantly in skewed distributions like citation counts."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green line statistic definition (Disruption)",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group (P73).",
+      "code": "Calculates the mean of percentile scores: `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])` (C81L02).",
+      "evidence": [
+        "P73",
+        "C81L02"
+      ],
+      "consequence": "Both sources define the central Disruption value as the average of the percentile ranks of individual articles."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample for ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected (P74).",
+      "code": "Creates `DisruptionPaper` by sampling 10,000 items from the full `disruption` array derived from `W`: `random.sample(list(disruption),10000)` (C79L01). This occurs before filtering by team size/impact in the aggregation loop logic context (though technically C77 extracts all, C79 samples all, C78 filters for plotting).",
+      "evidence": [
+        "P74",
+        "C77L01",
+        "C79L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a fixed random subsample of the entire dataset's disruption scores, not just the filtered subset."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down (P75, P76).",
+      "code": "Uses `n=50` iterations (C81L05, C81L06). Calculates draw size `m=int(len(data)/10)` (C80L12). Computes 2.5th and 97.5th percentiles of the bootstrap means/medians (C80L20).",
+      "evidence": [
+        "P75",
+        "P76",
+        "C80L12",
+        "C80L20",
+        "C81L05",
+        "C81L06"
+      ],
+      "consequence": "The confidence intervals are generated via non-parametric bootstrap with 50 resamples of size N/10, consistent with the text description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Analytic population selection criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 10 citations (P71). Points summarize team sizes from one to ten authors (P70).",
+      "code": "Filters for `1<=ts<=10` and `imp >= 10` before aggregating data into `impPaper` and `disPaper` dictionaries (C78L07).",
+      "evidence": [
+        "P70",
+        "P71",
+        "C78L07"
+      ],
+      "consequence": "The plotted points represent the subset of articles with citation counts >= 10 and author counts between 1 and 10 inclusive."
+    }
+  ],
+  "recipe": "To reproduce the figure: 1. Load table W containing teamsize, impact, and disruption. 2. Create a reference distribution `RefDist` by randomly sampling 10,000 disruption scores from the entire W. 3. Filter W to keep rows where 1 <= teamsize <= 10 AND impact >= 10. 4. Group the filtered data by teamsize. 5. For each group: a. Calculate Impact Statistic: Compute the **median** of the impact values (per paper P72) or **mean** (per code C81L03). b. Calculate Disruption Statistic: For each article in the group, compute its percentile rank relative to `RefDist`. Take the **mean** of these ranks. c. Calculate CIs: Perform 50 bootstrap resamples of size floor(N_group/10) from the group's values. Compute the statistic (median for impact, mean of ranks for disruption) for each resample. The CI bounds are the 2.5th and 97.5th percentiles of these 50 resampled statistics. 6. Plot Impact on right axis (red) and Disruption on left axis (green) against Team Size.",
+  "limits": [
+    "The implementation calculates the mean for the Impact series (C81L03), while the paper explicitly defines it as the median (P72). This is a material difference affecting the plotted values.",
+    "The code uses `np.random.choice` for bootstrapping without specifying a seed, making exact reproduction of the shaded intervals impossible without knowing the random state.",
+    "The paper states the reference sample is 'from all of W'. The code samples from `disruption` which is extracted from `W` (C77L01) before the filter `imp>=10` is applied to the plotting groups (C78L07), so this matches the 'before plotted groups are selected' condition.",
+    "The code plots `yimpPaper` (mean impact) but labels the axis 'Citations' (C82L20). If the user intends to replicate the *paper's* figure, they must switch the calculation to median.",
+    "The `calculateCI` function applies the same method ('mean') to both impact and disruption CIs in the calls (C81L05, C81L06), but the internal logic supports 'median'. Since the main plot uses mean for impact, the CI likely reflects the uncertainty of the mean, not the median described in the text."
+  ],
+  "corrections": []
+}

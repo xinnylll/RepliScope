@@ -1,0 +1,6 @@
+{
+  "finding": "Disruption scores generally decline as team size increases, though a slight rise occurs between four and five authors. Citation counts remain relatively stable across group sizes.",
+  "methods": "The code calculates the percentile of the mean disruption score, whereas the text describes averaging individual percentiles. The code also uses means for citations despite the caption specifying medians.",
+  "uncertainty": "Reference draw uncertainty affects disruption estimates, with one point falling outside the interval. Subsampling methods alter confidence interval widths compared to standard bootstrapping.",
+  "scope": "This dataset cannot establish causal mechanisms or intent behind metric choices. It is limited to articles with at least one citation and team sizes up to ten."
+}

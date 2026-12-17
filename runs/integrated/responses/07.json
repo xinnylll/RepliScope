@@ -1,0 +1,20 @@
+{
+  "request": "c70a862491128e2a63909814a0d688e8db397b7e8c5f8594e5ca47695ae58989",
+  "id": "chatcmpl-5601f008-29b3-9e56-930a-d932f7d4fe21",
+  "model": "qwen3.8-flash",
+  "usage": {
+    "prompt_tokens": 3905,
+    "completion_tokens": 154,
+    "total_tokens": 4059,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 3905
+    },
+    "completion_tokens_details": {
+      "text_tokens": 154
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 2.656,
+  "text": "{\n\"finding\": \"Citation counts rise with team size, while disruption scores fall. The relationship is monotonic for both metrics across the observed range of one to ten authors.\",\n\"methods\": \"The code calculates group means for citations and ranks these means against a random sample for disruption. This approach aligns closely with reported values, whereas averaging individual percentiles yields divergent results.\",\n\"uncertainty\": \"Reference sampling introduces minor variability in disruption rankings. One data point falls outside the confidence interval, indicating that stochastic selection affects precision but not the overall trend direction.\",\n\"scope\": \"This analysis covers articles with at least one citation and valid disruption scores. It does not address larger teams or establish causal links between collaboration size and innovation type.\"\n}"
+}

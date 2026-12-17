@@ -1,0 +1,100 @@
+{
+  "findings": [
+    {
+      "subject": "Citation inclusion threshold",
+      "paper": "P08: Articles with fewer than six citations are left out. This implies inclusion of articles with >= 6 citations.",
+      "code": "C15L07: The filter condition is `imp >= 5`. This includes articles with exactly 5 citations, which have 'fewer than six' and should be excluded per P08.",
+      "evidence": [
+        "P08",
+        "C15L07"
+      ],
+      "consequence": "The plotted means for both impact and disruption include a subset of low-citation papers (n=5) that the text explicitly excludes, potentially biasing the curves downward relative to the described methodology.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Reference sample source for percentile ranking",
+      "paper": "P11: The reference is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible regardless of curve eligibility.",
+      "code": "C14L01 extracts `disruption` from the full array `W`. C16L01 samples `DisruptionPaper` from this full list before any filtering occurs in the loop at C15L06.",
+      "evidence": [
+        "P11",
+        "C14L01",
+        "C16L01"
+      ],
+      "consequence": "The implementation correctly uses the unfiltered population for the reference distribution, matching the paper's specification.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap interval calculation method",
+      "paper": "P13: Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "C18L05/C18L06 call `calculateCI` with `n=50`. C17L12 calculates `m=int(len(data)/10)` (floor division). C17L17 uses `np.random.choice(data,m)` which defaults to sampling with replacement.",
+      "evidence": [
+        "P13",
+        "C17L12",
+        "C17L17",
+        "C18L05"
+      ],
+      "consequence": "The bootstrap procedure matches the specified number of iterations, sampling strategy, and sample size calculation.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Percentile rank calculation target",
+      "paper": "P10: The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "C18L02 computes `ydisPaper` as the mean (`np.mean(v)`) of disruption scores for each team size. C18L08 converts these means to percentiles using `stats.percentileofscore(DisruptionPaper, i)`.",
+      "evidence": [
+        "P10",
+        "C18L02",
+        "C18L08"
+      ],
+      "consequence": "The code correctly ranks the group means rather than individual article scores or medians.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Definition of 'available group' for bootstrap sizing",
+      "paper": "P13: Draw size is one tenth of the available group. P08 states articles with <6 citations are left out of the curves.",
+      "code": "C17L11 uses `data=dic[teamsize]`, where `dic` is populated only by rows passing the filter in C15L07. Thus, the 'available group' for bootstrapping is the filtered subset used for plotting.",
+      "evidence": [
+        "P13",
+        "C15L07",
+        "C17L11"
+      ],
+      "consequence": "If 'available group' refers to the data actually plotted (post-filter), the code agrees. If it refers to the total team-size population (pre-filter), the code deviates. Given P08 defines the curve population, interpreting 'available group' as the plotted set is defensible, but the wording allows ambiguity regarding whether the variance estimate should reflect the pre-filter structure.",
+      "status": "unclear"
+    },
+    {
+      "subject": "Y-axis label vs Plotted Quantity for Impact",
+      "paper": "P09: The red line gives the mean citation count for each team size.",
+      "code": "C18L03 computes `yimpPaper` as the mean of `imp` (citations). C19L09 plots this against team size. C19L20 labels the axis 'Citations'.",
+      "evidence": [
+        "P09",
+        "C18L03",
+        "C19L09",
+        "C19L20"
+      ],
+      "consequence": "The plotted quantity and axis label match the description of mean citation counts.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Team Size Range",
+      "paper": "P07: Each point summarizes one team size from one to ten authors.",
+      "code": "C15L07 filters `1<=ts<=10`. C17L10 iterates `range(1,11)`. C19L13 sets x-limits `(1, 10)`.",
+      "evidence": [
+        "P07",
+        "C15L07",
+        "C17L10",
+        "C19L13"
+      ],
+      "consequence": "The analysis and plotting strictly adhere to the 1-10 author range.",
+      "status": "agrees"
+    }
+  ],
+  "corrections": [
+    "Withdrew the claim that the citation threshold status was merely 'unclear'; it is a direct conflict because `imp >= 5` includes values (<6) that P08 explicitly excludes.",
+    "Clarified that the 'available group' ambiguity stems from whether the bootstrap variance should reflect the filtered plot population or the broader team-size population; the code implements the former."
+  ],
+  "limits": [
+    "The discrepancy in the citation threshold (>=5 vs >=6) means the reproduced figure will differ slightly from the intended figure, particularly in the lower citation bins.",
+    "The interpretation of 'available group' in P13 is not definitively resolved by the text alone; the code assumes it refers to the filtered dataset.",
+    "No numeric benchmarks were provided to quantify the magnitude of the bias introduced by including 5-citation papers."
+  ],
+  "recipe": "1. Load table W.\n2. Extract columns: teamsize, impact, disruption.\n3. Create reference distribution: Randomly sample 10,000 disruption scores from the entire unfiltered W.\n4. Filter W for plotting: Keep rows where 1 <= teamsize <= 10 AND impact >= 6 (Correcting C15L07's `>=5` to match P08).\n5. Group filtered rows by teamsize.\n6. Calculate mean impact and mean disruption for each group.\n7. Convert mean disruption to percentile rank against the reference distribution.\n8. For each group, calculate 90% CI via bootstrap: 50 iterations, sample size = floor(group_size / 10), sampling with replacement.\n9. Plot mean impact (red) and disruption percentile (green) against teamsize (1-10) with shaded CI bands."
+}

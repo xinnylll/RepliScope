@@ -1,0 +1,308 @@
+{
+  "input_rows": 24174022,
+  "passed_filter": 24174022,
+  "display_rows": 23573988,
+  "outside_display": 600034,
+  "points": [
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 86.41,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 22.027353314033792,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 1,
+      "n": 3171060,
+      "estimate": 7.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 81.33,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 23.887550548867978,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 2,
+      "n": 5526830,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 77.17,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 22.556108402465725,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 3,
+      "n": 4817086,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 58.68,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 22.65989688698118,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 4,
+      "n": 3556098,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 47.43,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 23.12648287570394,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 5,
+      "n": 2435049,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 42.47,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 24.03498046359824,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 6,
+      "n": 1664329,
+      "estimate": 10.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 40.24,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 25.48602927218468,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 7,
+      "n": 1037777,
+      "estimate": 11.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 8,
+      "n": 667156,
+      "estimate": 38.99,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 8,
+      "n": 667156,
+      "estimate": 27.006743550234127,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 8,
+      "n": 667156,
+      "estimate": 11.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 9,
+      "n": 417604,
+      "estimate": 37.45,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 9,
+      "n": 417604,
+      "estimate": 28.65591086292277,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 9,
+      "n": 417604,
+      "estimate": 12.0,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S1",
+      "metric": "disruption",
+      "role": "primary",
+      "team": 10,
+      "n": 280999,
+      "estimate": 36.410000000000004,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "primary",
+      "team": 10,
+      "n": 280999,
+      "estimate": 30.23113605386496,
+      "low": null,
+      "high": null
+    },
+    {
+      "id": "S3",
+      "metric": "citations",
+      "role": "alternative",
+      "team": 10,
+      "n": 280999,
+      "estimate": 12.0,
+      "low": null,
+      "high": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "issues": [
+    "The draft's 'finding' section incorrectly states that citation counts remain stable. The primary data (S1) shows a clear monotonic increase in mean citations from team size 1 to 10.",
+    "The draft's 'uncertainty' section conflates the diagnostic with general confidence intervals and fails to explicitly state that the diagnostic resamples only a reference distribution, not the full dataset or model parameters.",
+    "The draft's 'methods' section is vague about which interpretation is better supported by the code vs text conflict; it should clarify that the code implements percentile-of-mean while the text describes mean-of-percentiles."
+  ],
+  "revised": {
+    "finding": "Disruption scores generally decline as team size increases, though a slight rise occurs between four and five authors. Mean citations consistently rise with team size, contradicting claims of stability.",
+    "methods": "Code calculates the percentile of the mean disruption score, whereas text describes averaging individual percentiles. Code uses means for citations despite caption specifying medians, creating definitional conflicts.",
+    "uncertainty": "Diagnostic resamples only a reference distribution, establishing finite draw uncertainty but not inferential significance. One point falls outside this empirical range, indicating sampling variability without causal attribution.",
+    "scope": "Dataset cannot establish causal mechanisms or intent behind metric choices. Analysis is limited to articles with at least one citation and team sizes up to ten, excluding larger collaborations."
+  }
+}

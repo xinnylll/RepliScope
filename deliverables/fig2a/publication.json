@@ -1,0 +1,196 @@
+{
+  "parent_event": "6077c77bb29477e458ec6df8cc8c3e0878143cdb90e4126fd143bb593c1a818c",
+  "plan": "74b73bbd32407d2ffd1272a8879daf62e4e92011b37892aba3116d827a4c5491",
+  "adjacent_changes": {
+    "disruption": [
+      {
+        "from": 1,
+        "to": 2,
+        "signed_change": -5.079999999999998,
+        "direction": "down"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "signed_change": -4.159999999999997,
+        "direction": "down"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "signed_change": -18.490000000000002,
+        "direction": "down"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "signed_change": -11.25,
+        "direction": "down"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "signed_change": -4.960000000000001,
+        "direction": "down"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "signed_change": -2.229999999999997,
+        "direction": "down"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "signed_change": -1.25,
+        "direction": "down"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "signed_change": -1.5399999999999991,
+        "direction": "down"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "signed_change": -1.0399999999999991,
+        "direction": "down"
+      }
+    ],
+    "citations": [
+      {
+        "from": 1,
+        "to": 2,
+        "signed_change": 1.8601972348341853,
+        "direction": "up"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "signed_change": -1.331442146402253,
+        "direction": "down"
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "signed_change": 0.10378848451545508,
+        "direction": "up"
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "signed_change": 0.466585988722759,
+        "direction": "up"
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "signed_change": 0.9084975878943027,
+        "direction": "up"
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "signed_change": 1.4510488085864388,
+        "direction": "up"
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "signed_change": 1.5207142780494465,
+        "direction": "up"
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "signed_change": 1.6491673126886432,
+        "direction": "up"
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "signed_change": 1.5752251909421915,
+        "direction": "up"
+      }
+    ]
+  },
+  "flagged_by_model": [
+    [
+      "P05",
+      "C12L03",
+      "C12L06",
+      "C13L09"
+    ],
+    [
+      "P06",
+      "C12L02",
+      "C12L08"
+    ]
+  ],
+  "errors": [
+    {
+      "id": "S1",
+      "metric": "citations",
+      "role": "primary",
+      "points": 10,
+      "first": 22.027353314033792,
+      "last": 30.23113605386496,
+      "mae": 0.038139216474121086,
+      "max_abs": 0.0584733760762397,
+      "worst_team": 10,
+      "exact_1e_8": 0
+    },
+    {
+      "id": "S2",
+      "metric": "citations",
+      "role": "alternative",
+      "points": 10,
+      "first": 7.0,
+      "last": 12.0,
+      "mae": 14.705358439559859,
+      "max_abs": 18.2896094299412,
+      "worst_team": 10,
+      "exact_1e_8": 0
+    },
+    {
+      "id": "S3",
+      "metric": "disruption",
+      "role": "primary",
+      "points": 10,
+      "first": 86.41,
+      "last": 36.410000000000004,
+      "mae": 0.37099999999999794,
+      "max_abs": 0.9799999999999969,
+      "worst_team": 4,
+      "exact_1e_8": 0
+    },
+    {
+      "id": "S4",
+      "metric": "disruption",
+      "role": "sensitivity",
+      "points": 10,
+      "first": 86.53702722699599,
+      "last": 36.834975164662296,
+      "mae": 0.3332293913689625,
+      "max_abs": 1.093964860295067,
+      "worst_team": 4,
+      "exact_1e_8": 0
+    },
+    {
+      "id": "S5",
+      "metric": "disruption",
+      "role": "alternative",
+      "points": 10,
+      "first": 52.83901109749118,
+      "last": 47.530231650269165,
+      "mae": 14.570304668232396,
+      "max_abs": 33.41098890250882,
+      "worst_team": 1,
+      "exact_1e_8": 0
+    }
+  ],
+  "pdf_sha256": "cfff20c40953e5be2da7076c063700dd4dcb3fcb18d7914f2071219fd190c510",
+  "renderer": "9dbb227328470342993dda91f554ffb48e0269edf6cec3d835065cce79056631",
+  "edition": "derived table checks"
+}

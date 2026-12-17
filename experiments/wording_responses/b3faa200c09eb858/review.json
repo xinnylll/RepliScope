@@ -1,0 +1,101 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Citation threshold for inclusion in curves",
+      "paper": "Articles with fewer than six citations are left out of both curves (P08).",
+      "code": "The code filters for `imp >= 5` (C15L07), which includes articles with exactly 5 citations.",
+      "evidence": [
+        "P08",
+        "C15L07"
+      ],
+      "consequence": "The implemented population includes a subset of low-citation papers (specifically those with 5 citations) that should be excluded according to the text, potentially biasing mean citation counts and disruption percentiles downward."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample source for percentile ranking",
+      "paper": "The reference is a random sample of 10,000 raw disruption scores drawn from all rows of W (P11).",
+      "code": "The code draws the reference sample from `disruption`, which is derived from `np.array(W).T` (C14L01, C16L01). This uses the full dataset before filtering.",
+      "evidence": [
+        "P11",
+        "C14L01",
+        "C16L01"
+      ],
+      "consequence": "The implementation correctly matches the paper's specification that every row is eligible for the reference sample regardless of its eligibility for the curves."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Intervals use fifty draws with replacement. Each draw size is one tenth of the available group, rounded down (P13).",
+      "code": "The function `calculateCI` takes `n=50` (C18L05, C18L06). Inside, `m=int(len(data)/10)` calculates the sample size (C17L12). `np.random.choice(data,m)` performs sampling with replacement (default behavior) (C17L17).",
+      "evidence": [
+        "P13",
+        "C17L12",
+        "C17L17",
+        "C18L05"
+      ],
+      "consequence": "The bootstrap procedure correctly implements the specified resampling strategy."
+    },
+    {
+      "status": "agrees",
+      "subject": "Percentile rank calculation target",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score (P10).",
+      "code": "The code first calculates the mean disruption score for each team size (`ydisPaper=np.mean(v)` in C18L02). Then it converts these means to percentiles against the reference distribution (`stats.percentileofscore(DisruptionPaper,i)` in C18L08).",
+      "evidence": [
+        "P10",
+        "C18L02",
+        "C18L08"
+      ],
+      "consequence": "The implementation matches the description of ranking the *mean* score rather than individual scores."
+    },
+    {
+      "status": "unclear",
+      "subject": "Definition of 'available group' for bootstrap",
+      "paper": "Draw size is one tenth of the available group (P13).",
+      "code": "The 'available group' corresponds to `dic[teamsize]` where `dic` is `disPaper` or `impPaper`. These dictionaries are populated only with rows passing the filter `1<=ts<=10 and imp >= 5` (C15L07-C15L11). Thus, the bootstrap is performed on the filtered subset.",
+      "evidence": [
+        "P13",
+        "C15L07",
+        "C17L11"
+      ],
+      "consequence": "If 'available group' in the paper implies the total number of articles of that team size (before citation filtering), the code underestimates the variance by bootstrapping a smaller, biased subset. If 'available group' means the plotted points, it agrees. Given P08 says 'left out of both curves', the plotted statistics are based on the filtered set. Standard interpretation would be bootstrapping the data used to compute the statistic. This likely agrees, but the wording 'available group' could be ambiguous regarding whether it refers to the pre-filter or post-filter population."
+    },
+    {
+      "status": "agrees",
+      "subject": "Y-axis label vs Plotted Quantity for Impact",
+      "paper": "The red line gives the mean citation count (P09).",
+      "code": "The code plots `yimpPaper` which is the mean of `imp` (citations) (C18L03, C19L09). The axis label is 'Citations' (C19L20).",
+      "evidence": [
+        "P09",
+        "C18L03",
+        "C19L09",
+        "C19L20"
+      ],
+      "consequence": "Agreement confirmed."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team Size Range",
+      "paper": "Each point summarizes one team size from one to ten authors (P07).",
+      "code": "The loop iterates `for ts, ... in W` and checks `if 1<=ts<=10` (C15L06-C15L07). The plotting x-limits are set to `(1, 10)` (C19L13). The CI calculation loops `for teamsize in range(1,11)` (C17L10).",
+      "evidence": [
+        "P07",
+        "C15L07",
+        "C17L10",
+        "C19L13"
+      ],
+      "consequence": "Agreement confirmed."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Filter rows where 1 <= teamsize <= 10 AND impact >= 5 (Note: Paper says <6 excluded, so >=6 included; Code uses >=5).\n3. Group remaining rows by teamsize.\n4. For each group, calculate the mean impact (citations) and mean disruption.\n5. Create a reference distribution by randomly sampling 10,000 disruption scores from the ENTIRE unfiltered table W.\n6. Convert the group mean disruption scores into percentile ranks relative to the reference distribution.\n7. Calculate 90% confidence intervals for the mean impact and mean disruption for each group using bootstrap: 50 iterations, sampling with replacement, sample size = floor(group_size / 10).\n8. Plot mean impact (red) and disruption percentile (green) against teamsize (1-10) with shaded CI bands.",
+  "limits": [
+    "The code includes articles with exactly 5 citations (`imp >= 5`), whereas the text specifies excluding articles with fewer than 6 citations (implying `imp >= 6`). This introduces a discrepancy in the analytic population.",
+    "The bootstrap sample size is calculated based on the filtered group size (`len(dic[teamsize])`), not the total team size population. If the text implies bootstrapping the original population structure, this is a deviation, though standard practice supports bootstrapping the observed data.",
+    "The reference sample for percentiles is drawn from all rows of W, including those filtered out for the curves, which aligns with the text's specification that every row is eligible for the reference.",
+    "The code does not explicitly handle missing values or non-finite numbers in the filtering step, relying on the input data quality described in records (finite counts match total N)."
+  ],
+  "corrections": [
+    "Change the filter condition in C15L07 from `imp >= 5` to `imp >= 6` to strictly adhere to the paper's exclusion of articles with fewer than six citations.",
+    "Clarify in documentation whether 'available group' for bootstrap sizing refers to the filtered subset (as implemented) or the total team-size population (potential ambiguity in P13)."
+  ]
+}

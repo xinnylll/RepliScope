@@ -1,0 +1,18 @@
+{
+  "raw_sha256": "4bc12efdf4517a4c487bd82c8857ed1f62fd292af374651421dd1020ad481ac5",
+  "compiled_sha256": "62a2792d963b6c1496f7603688db21a0a5219ea27a8616232acc95ad7b55a89f",
+  "from": "(impact >= 1) & (disruption != None)",
+  "to": "(impact >= 1) & True",
+  "witnesses": {
+    "disruption": {
+      "rows": 24174022,
+      "dtype": "float64",
+      "finite": 24174022,
+      "predicate_true": 24174022
+    }
+  },
+  "selected": 24174022,
+  "mask_sha256": "95b326136b59fa0194a3b919d156248671cac2d5f98c5f3eb665613c8e89513d",
+  "rule": "Only AST predicates COLUMN != None proven true for every element may become True. Keep all other syntax and every series.",
+  "compiler": "8e2ba145921cd6587dc22d2dba90c0557ccabfd2d1f49460e427de3d60864352"
+}

@@ -1,0 +1,74 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Citation threshold for inclusion in plotted groups",
+      "paper": "Articles enter the plotted groups if and only if they received at least 3 citations.",
+      "code": "The filtering condition `imp >= 4` is applied, requiring at least 4 citations.",
+      "evidence": [
+        "P09",
+        "C16L07"
+      ],
+      "consequence": "The implemented sample excludes articles with exactly 3 citations, resulting in a smaller population than described in the text."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "The variable `disruption` is derived from `np.array(W).T` (all rows), and `DisruptionPaper` is sampled from this full list using `random.sample(list(disruption), 10000)`.",
+      "evidence": [
+        "P12",
+        "C15L01",
+        "C17L01"
+      ],
+      "consequence": "The code correctly samples from the full dataset `W` before applying group filters, matching the paper's description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact statistic definition",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "`yimpPaper` is calculated as `np.median(v)` where `v` contains impact values for each team size.",
+      "evidence": [
+        "P10",
+        "C19L03"
+      ],
+      "consequence": "The central tendency measure for impact matches the paper."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption statistic definition",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "`ydisPaper` is calculated as `np.mean(v)` for disruption scores, then converted to percentiles via `stats.percentileofscore(DisruptionPaper, i)`.",
+      "evidence": [
+        "P11",
+        "C19L02",
+        "C19L08"
+      ],
+      "consequence": "The calculation of the mean followed by percentile ranking against the reference distribution matches the paper."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws... draw size is one tenth of available group, rounded down.",
+      "code": "`calculateCI` is called with `n=50`. Inside, `m=int(len(data)/10)` calculates the draw size. The loop runs `range(n)` times.",
+      "evidence": [
+        "P14",
+        "C18L12",
+        "C18L14",
+        "C19L05",
+        "C19L06"
+      ],
+      "consequence": "The bootstrap configuration matches the paper's specifications."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the 'disruption' column from the entire unfiltered W dataset.\n3. Create a reference sample `DisruptionPaper` by randomly sampling 10,000 values from the extracted 'disruption' column.\n4. Filter W to create grouped data structures (`impPaper`, `disPaper`) for team sizes 1 through 10. **Note:** The draft identifies a conflict here; the paper specifies `impact >= 3`, but the provided code uses `impact >= 4`. To reproduce the *published* figure, use `impact >= 3`. To reproduce the *provided code*, use `impact >= 4`.\n5. For each team size group:\n   a. Calculate the median of the 'impact' values.\n   b. Calculate the mean of the 'disruption' values.\n6. Convert the group mean disruption scores into percentile ranks relative to `DisruptionPaper`.\n7. Perform bootstrapping for confidence intervals:\n   a. For each group, determine draw size `m = floor(group_size / 10)`.\n   b. Draw `m` samples with replacement from the group's data, 50 times.\n   c. Compute the statistic (median for impact, mean for disruption) for each draw.\n   d. Determine the 2.5th and 97.5th percentiles of these statistics to form the 95% CI.\n8. Plot Median Impact vs Team Size (Red Line) and Disruption Percentile vs Team Size (Green Line) with shaded CI bands.",
+  "limits": [
+    "The implementation uses a citation threshold of >= 4, whereas the paper specifies >= 3, leading to a different analytic population.",
+    "The bootstrap method uses `np.random.choice` without specifying a seed, making exact reproduction of confidence intervals impossible without knowing the random state.",
+    "The reference sample for percentiles is drawn once (`random.sample`) and reused for all groups, which matches the paper, but the randomness of this single draw affects the absolute percentile values.",
+    "The code calculates percentiles of the *mean* disruption score against the distribution of *individual* raw disruption scores, which is consistent with the paper's description of 'percentile rank of the group mean'."
+  ],
+  "corrections": [
+    "Change the filter condition in step 4 of the recipe from `impact >= 4` to `impact >= 3` to align with the paper's text (P09), noting that the provided code snippet (C16L07) incorrectly implements this as `>= 4`."
+  ]
+}

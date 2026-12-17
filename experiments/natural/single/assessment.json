@@ -1,0 +1,58 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic Population Filter",
+      "paper": "P08 states teams of between 1 and 10 authors are presented. P07 states work with one or more citations is presented.",
+      "code": "C09L07 filters teamsize `1<=ts<=10`. C03L04 comment indicates W has 24,174,022 rows (matching P02). The record profile shows impact low=1.0, implying the citation filter was applied upstream to create W.",
+      "evidence": [
+        "P07",
+        "P08",
+        "C09L07",
+        "C03L04"
+      ],
+      "consequence": "The analysis must restrict data to team sizes 1-10 and assume all included records have >=1 citation."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption Metric Calculation",
+      "paper": "P06 describes 'average disruption percentile'. This implies calculating the mean of individual percentiles or a percentile of the mean score.",
+      "code": "C12L02 calculates `np.mean(v)` of raw disruption scores for each team size. C12L08 then applies `stats.percentileofscore` to this *mean* value against a reference distribution (`DisruptionPaper`). This computes the percentile rank of the average score, not the average of the percentile ranks.",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "The plotted green curve represents the percentile rank of the mean disruption score per team size, which may differ from the mean of individual article percentiles if the distribution is skewed."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference Distribution for Disruption Percentile",
+      "paper": "Not explicitly specified in text, but standard practice would use the full population or the filtered population.",
+      "code": "C10L01 creates `DisruptionPaper` by sampling 10,000 items from the *entire* `disruption` array (before team size filtering). C12L08 uses this sample as the reference for `percentileofscore`.",
+      "evidence": [
+        "C10L01",
+        "C12L08"
+      ],
+      "consequence": "The percentile calculation compares team-specific means against a random subset of the global population, introducing stochastic variation in the y-axis values unless the seed is fixed."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact Metric Calculation",
+      "paper": "P05 describes 'median citations' indexed by right y axis.",
+      "code": "C12L03 calculates `np.mean(v)` for impact. However, C13L20 labels the axis 'Citations'. The code plots the *mean* citations, while the text says *median*. Wait, looking closer at C12L03: `yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T`. The text P05 says 'median citations'. The code implements 'mean citations'. This is a conflict.",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "The red curve in the code represents mean citations, whereas the paper description claims median citations. Mean is more sensitive to outliers (highly cited papers) than median."
+    }
+  ],
+  "recipe": "To reproduce Fig 2a: 1. Load W (articles with >=1 citation). 2. Filter for team size 1-10. 3. Group by team size. 4. For Impact: Calculate mean citations per group. 5. For Disruption: Sample 10,000 raw disruption scores from the full unfiltered dataset to form a reference distribution. Calculate mean raw disruption score per group. Compute the percentile rank of these group means within the reference distribution. 6. Plot Impact (right axis) and Disruption Percentile (left axis) against Team Size.",
+  "limits": [
+    "The code uses a random sample of 10,000 for the disruption reference distribution; results vary without a fixed seed.",
+    "The code calculates mean citations, contradicting the text's claim of median citations.",
+    "The code calculates the percentile of the mean disruption score, rather than the mean of the disruption percentiles.",
+    "Bootstrap confidence intervals in the code use 10% subsamples (C11L12), which is an unusual choice compared to standard bootstrap resampling."
+  ]
+}

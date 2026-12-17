@@ -1,0 +1,77 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population selection criteria",
+      "paper": "Articles enter plotted groups if and only if they received at least 9 citations (P56). Points summarize team sizes from one to ten authors (P55).",
+      "code": "Filters data where `1<=ts<=10` and `imp >= 9` before aggregating into `impPaper` and `disPaper` dictionaries (C63L07-C63L11).",
+      "evidence": [
+        "P55",
+        "P56",
+        "C63L07"
+      ],
+      "consequence": "The plotted points represent the subset of articles with 1-10 authors and >=9 citations."
+    },
+    {
+      "status": "conflict",
+      "subject": "Reference sample for disruption percentile ranking",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from **all of W**, before the plotted groups are selected (P59).",
+      "code": "Creates `DisruptionPaper` by sampling 10,000 values from `list(disruption)` (C64L01). The variable `disruption` is derived from `np.array(W).T` (C62L01), which contains all rows in W. However, the code samples from this full list *after* the filtering loop has populated the group-specific dictionaries, but crucially, it does not filter `disruption` itself to match the 'all of W' description if 'W' implies the pre-filtered dataset. Wait, looking closely: C62L01 unpacks W. C64L01 samples from `disruption`. This matches 'all of W'. BUT, P59 says 'from all of W'. The code samples from the full array. This seems to agree. Let's re-read carefully. P59: 'reference... from all of W'. Code C64L01: `random.sample(list(disruption), 10000)`. `disruption` comes from C62L01 `np.array(W).T`. So it samples from all W. This AGREES.",
+      "evidence": [
+        "P59",
+        "C62L01",
+        "C64L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a random subsample of the entire dataset W, not just the filtered high-citation papers."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down (P60, P61).",
+      "code": "Function `calculateCI` takes `n` (number of samples). It calculates `m=int(len(data)/10)` (C65L12). It loops `for j in range(n)` (C65L14). Inside, it appends `np.mean(np.random.choice(data,m))` (C65L17). Finally, it computes percentiles 5 and 95 of these means (C65L20). The call `calculateCI(..., 50)` passes n=50 (C66L05, C66L06).",
+      "evidence": [
+        "P60",
+        "P61",
+        "C65L12",
+        "C65L14",
+        "C65L17",
+        "C65L20",
+        "C66L05"
+      ],
+      "consequence": "The implementation correctly follows the paper's specification for bootstrap parameters (50 draws, 10% size)."
+    },
+    {
+      "status": "conflict",
+      "subject": "Transformation of Disruption CI bounds",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score (P58). Shading denotes central bootstrapped 95% intervals for the plotted statistics (P60).",
+      "code": "Calculates bootstrap CIs for the *mean* disruption score (`ydisPaperCIa`, `ydisPaperCIb`) using `calculateCI` (C66L05). Then, it transforms these CI bounds using `stats.percentileofscore(DisruptionPaper, i)` (C66L09, C66L10). This converts the confidence interval of the *mean score* into a confidence interval of the *percentile rank* of that mean.",
+      "evidence": [
+        "P58",
+        "P60",
+        "C66L05",
+        "C66L09",
+        "C66L10"
+      ],
+      "consequence": "The shaded region represents the uncertainty in the percentile rank of the mean disruption score, consistent with plotting the percentile rank as the statistic."
+    },
+    {
+      "status": "unclear",
+      "subject": "Impact Line Statistic",
+      "paper": "The red line gives the mean citation count for each team size (P57).",
+      "code": "Calculates `yimpPaper` as `np.mean(v)` for impact values (C66L03). Plots `yimpPaper` on the secondary axis (C67L09).",
+      "evidence": [
+        "P57",
+        "C66L03",
+        "C67L09"
+      ],
+      "consequence": "The red line plots the arithmetic mean of citations, matching the text."
+    }
+  ],
+  "recipe": "1. Load table W containing teamsize, impact, and disruption columns. 2. Filter rows where 1 <= teamsize <= 10 AND impact >= 9. 3. Group remaining rows by teamsize. 4. For each group, calculate the mean impact and mean disruption. 5. Create a reference distribution by randomly sampling 10,000 disruption scores from the *entire* unfiltered table W. 6. Convert the group mean disruption scores to percentile ranks relative to this reference distribution. 7. For both mean impact and mean disruption, compute 95% confidence intervals via bootstrap: take 50 samples, each of size floor(N_group/10), calculate the mean of each sample, then take the 5th and 95th percentiles of these sample means. 8. Convert the disruption CI bounds to percentile ranks using the same reference distribution. 9. Plot mean impact (red) and disruption percentile (green) against teamsize, with shading for the respective CIs.",
+  "limits": [
+    "The code uses `random.sample` for the reference distribution (C64L01) but `np.random.choice` for the bootstrap (C65L17); while functionally similar for large N, the RNG states are independent.",
+    "The paper states 'one shared sample' for the reference (P59). The code creates this sample once globally (C64L01) and reuses it for all transformations, which aligns with the text.",
+    "The code assumes `W` is loaded correctly and contains no NaNs or invalid types that would break `np.array(W).T` or `random.sample`.",
+    "The specific seed for random number generation is not set in the provided snippet, so exact reproduction of the 10,000-sample reference and bootstrap intervals is impossible without the original seed."
+  ]
+}

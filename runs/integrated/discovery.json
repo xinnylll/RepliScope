@@ -1,0 +1,59 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption metric calculation (mean vs. percentile)",
+      "paper": "The paper states that the green curves represent the 'average disruption percentile' (P06). This implies calculating a percentile rank for each individual article's disruption score relative to the population, then averaging those ranks.",
+      "code": "The code calculates the arithmetic mean of raw disruption scores for each team size (`np.mean(v)` in C12L02), and then applies `stats.percentileofscore` to this single mean value per team size (C12L08). This computes the percentile rank of the *mean* disruption score, not the average of individual percentiles.",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "The plotted y-values for disruption will differ significantly from the described method if the distribution of disruption scores is skewed or non-normal. The code plots the position of the group mean within the global distribution, whereas the text describes the average position of individuals."
+    },
+    {
+      "status": "unclear",
+      "subject": "Reference population for Disruption Percentile",
+      "paper": "The text refers to 'disruption percentile' without explicitly defining the reference set used for ranking (e.g., all articles, same year, same field).",
+      "code": "The code uses `DisruptionPaper`, which is defined as a random sample of 10,000 values from the full `disruption` array (C10L01). The percentile calculation compares the team-specific means against this specific random subsample (C12L08).",
+      "evidence": [
+        "P06",
+        "C10L01",
+        "C12L08"
+      ],
+      "consequence": "The resulting percentile values depend on the specific random seed used for the 10,000-sample subset. If the paper intended a deterministic percentile based on the full dataset or a different reference class, the code introduces stochasticity and potential bias due to sampling error."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team size range filtering",
+      "paper": "The figure caption notes that teams of between 1 and 10 authors are presented (P08).",
+      "code": "The aggregation loop explicitly filters for team sizes where `1 <= ts <= 10` (C09L07). The plotting x-axis limits are also set to 1-10 (C13L13).",
+      "evidence": [
+        "P08",
+        "C09L07",
+        "C13L13"
+      ],
+      "consequence": "The analysis correctly restricts the visualized data to the specified small-team range."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact metric definition",
+      "paper": "The paper describes red curves as 'median citations' (P05). However, the record metadata defines 'impact' as 'received citation count' (records.notes).",
+      "code": "The code calculates the mean impact (`np.mean(v)` in C12L03) for the central line, but the plot label says 'Citations'. Wait, looking closer at P05: 'median citations... increase with team size'. Looking at C12L03: `yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T`. The code uses **mean** citations, while the text specifies **median** citations.",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "There is a discrepancy in the central tendency measure for Impact. The code plots the mean citation count, whereas the text claims to plot the median. Given citation distributions are typically heavy-tailed, the mean will be higher than the median, potentially altering the slope and magnitude of the red curve."
+    }
+  ],
+  "recipe": "To reproduce the exact output of the provided code: 1. Load the W dataframe containing teamsize, impact, and disruption columns. 2. Filter rows to keep only those with teamsize between 1 and 10 inclusive. 3. Group by teamsize. 4. For Impact: Calculate the arithmetic mean of the 'impact' column for each group. 5. For Disruption: Create a random sample of 10,000 'disruption' values from the entire unfiltered dataset. Calculate the arithmetic mean of 'disruption' for each teamsize group. Compute the percentile rank of these group means against the 10,000-value sample using scipy.stats.percentileofscore. 6. Plot Mean Impact vs Team Size (right axis) and Disruption Percentile vs Team Size (left axis).",
+  "limits": [
+    "The code uses a random sample of 10,000 for the disruption percentile reference, making the results non-deterministic across runs unless a seed is fixed.",
+    "The code calculates the mean of raw disruption scores before converting to percentile, contradicting the text's description of 'average disruption percentile'.",
+    "The code calculates the mean of citations for the impact curve, contradicting the text's description of 'median citations'.",
+    "The implementation does not include the bootstrapped confidence intervals shown in the paper (grey zones), although it defines a function `calculateCI` (C11L08), this function is called for CI bounds (C12L05-C12L06) but the main lines use simple means/medians? No, C12L02/L03 use np.mean. The CI functions are used for the fill_between, but the central line logic differs from text.",
+    "The 'referenceAge' and 'referencePopularity' variables are loaded and aggregated (C09L10-C09L11) but never plotted or used in the final Figure 2a generation steps shown."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "findings": [
+    {
+      "subject": "Disruption metric calculation",
+      "paper": "The paper describes plotting the 'average disruption percentile' (P06).",
+      "code": "The code calculates the mean of raw disruption scores for each team size (`np.mean` in C12L02), then converts these means to percentiles using a reference distribution (`stats.percentileofscore` in C12L08).",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08"
+      ],
+      "consequence": "The plotted green curve represents the percentile rank of the mean disruption score per team size, consistent with the text's description of 'average disruption'.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Impact metric calculation",
+      "paper": "The paper states that 'median citations' are plotted (P05).",
+      "code": "The code calculates the mean of impact (citation) values for each team size (`np.mean` in C12L03) and plots these means.",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "There is a discrepancy between the textual claim of 'median' and the implementation of 'mean' for the red citation curve.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Team size filtering",
+      "paper": "The caption notes that teams of 1-10 authors account for ~98% of articles (P08).",
+      "code": "The loop explicitly filters data to include only team sizes where `1 <= ts <= 10` (C09L07).",
+      "evidence": [
+        "P08",
+        "C09L07"
+      ],
+      "consequence": "The plot displays trends only for small teams (1-10 authors), excluding larger teams despite their presence in the dataset.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Confidence Interval Methodology",
+      "paper": "The paper mentions 'Bootstrapped 95% confidence intervals' (P09).",
+      "code": "The function `calculateCI` performs bootstrapping by taking 10% subsamples (`m=int(len(data)/10)` in C11L12) and computing the statistic (mean or median) over 50 iterations (`n=50` passed in C12L05/C12L06).",
+      "evidence": [
+        "P09",
+        "C11L12",
+        "C12L05",
+        "C12L06"
+      ],
+      "consequence": "The specific bootstrap parameters (10% sample size, 50 iterations) are implementation details not specified in the text, though the general method matches.",
+      "status": "unclear"
+    }
+  ],
+  "corrections": [
+    "Withdrew the review note claiming the code uses `np.median` for disruption; the code actually uses `np.mean` (C12L02).",
+    "Withdrew the review note stating there was no conflict for Impact; the code uses `np.mean` (C12L03) while the paper specifies 'median' (P05)."
+  ],
+  "limits": [
+    "The impact series in the code is calculated as the mean, contradicting the paper's text which claims it is the median. This affects the interpretation of the red curve's central tendency.",
+    "The disruption percentile normalization relies on a random sample of 10,000 values (C10L01) without a fixed seed visible in the snippet, introducing potential stochastic variation in the y-axis scaling if re-run.",
+    "The analysis is restricted to team sizes 1-10, so trends for larger teams are not visualized in Fig. 2a."
+  ],
+  "recipe": "1. Load article data W containing teamsize, impact, and disruption. 2. Filter rows to keep only those with team size between 1 and 10 inclusive (C09L07). 3. Group data by team size. 4. For each group, calculate the **mean** of the disruption scores (C12L02) and the **mean** of the impact scores (C12L03). 5. Generate a reference distribution by randomly sampling 10,000 disruption values from the full dataset (C10L01). 6. Convert the mean disruption values to percentiles relative to this reference distribution (C12L08). 7. Plot the resulting disruption percentiles (green, left axis) and impact means (red, right axis) against team size. 8. Compute 95% confidence intervals via bootstrap: for each team size, take 10% subsamples, compute the mean, repeat 50 times, and take the 2.5th and 97.5th percentiles of the results (C11L08-C11L21)."
+}

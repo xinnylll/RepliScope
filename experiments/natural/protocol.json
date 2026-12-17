@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-17T13:36:07.873+00:00",
+  "agent": "8500707340a16688517ac9422e421db26214e2b93047994e783598be9d381348",
+  "model": "qwen3.8-flash",
+  "scripts": {
+    "baseline.py": "d3774e1d4deda9271e00e8fbe73f2a9493c79b1fa02d94d64c4fd15b10271231",
+    "controls.py": "5fa871d43617569b2c2517de0867414872de978256ef18ca40c73fcf6806a851"
+  },
+  "full_run": "6077c77bb29477e458ec6df8cc8c3e0878143cdb90e4126fd143bb593c1a818c",
+  "one_call": "870ae1f86bb9cd089d46cb6f2cf29f4f31598283b2be45e6cdb5796b353bdea1",
+  "input": "Same task, three documents including a profile, no target points. No run memories.",
+  "arms": [
+    "static translator plus literal rules",
+    "one combined model response",
+    "first complete unattended agent"
+  ],
+  "primary": "Report MAE per series and highest absolute error vs a_main, no mixing units. A failed attempt has no numerical score.",
+  "audit": "One uncontested issue from human reading of original documents. Require explicit conflict and both direct lines. Count claims about underdetermined wording separately.",
+  "exposure": "The full arm predates this protocol and guided development. The other two are prospective. Do not claim a clean held-out test.",
+  "cost": "All model receipts. Compare point estimates only. The full run includes the written report and diagnostics.",
+  "rules": "Same executor and seed from question. One combined generation, no semantic retry. Baselines need valid primary curves, sensitivity optional. No changes after comparison."
+}

@@ -1,0 +1,6 @@
+{
+  "finding": "Citation counts rise with team size, while disruption scores fall sharply after four authors. The curves show a nonmonotonic pattern where disruption peaks at small teams before declining.",
+  "methods": "The code calculates the mean citation count and the percentile of the mean disruption score. This implementation aligns with the plotted data better than the text's description of median citations and average individual percentiles.",
+  "uncertainty": "Bootstrap intervals indicate that most source values fall within the expected range for finite samples. One disruption value lies outside its interval, suggesting sampling variability rather than a systematic error in the calculation method.",
+  "scope": "This analysis covers only articles with at least one citation and team sizes up to ten. It cannot determine causal mechanisms or generalize to uncited works and larger collaborative groups."
+}

@@ -1,0 +1,105 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data Source and Population",
+      "paper": "Uses research articles in W. Each point summarizes one team size from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Iterates through `W`, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P55",
+        "C57L03",
+        "C63L06",
+        "C63L07"
+      ],
+      "consequence": "The plotted points correspond to the mean statistics of articles with team sizes 1-10."
+    },
+    {
+      "status": "agrees",
+      "subject": "Inclusion Criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 9 citations.",
+      "code": "Filter condition `imp >= 9` is applied inside the loop before appending data to group dictionaries.",
+      "evidence": [
+        "P56",
+        "C63L07",
+        "C63L08",
+        "C63L09"
+      ],
+      "consequence": "Only high-impact articles contribute to the means and confidence intervals."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact Metric (Red Line)",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "Calculates `np.mean(v)` for `impPaper` (citations) grouped by team size. Plotted on secondary axis (`par1`) with color `#882255` (red/purple).",
+      "evidence": [
+        "P57",
+        "C66L03",
+        "C67L09",
+        "C67L20"
+      ],
+      "consequence": "The right y-axis represents raw citation counts."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption Reference Sample",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "Creates `DisruptionPaper` using `random.sample(list(disruption), 10000)`. The variable `disruption` is derived from `np.array(W).T` (line C62L01), which contains all rows of W. However, the code does not explicitly filter this sample based on citation count or team size, matching the 'all rows' description. Note: The paper says 'drawn from all rows', code uses `list(disruption)` which is all rows. This appears to agree, but let's check the percentile calculation source.",
+      "evidence": [
+        "P59",
+        "C62L01",
+        "C64L01"
+      ],
+      "consequence": "Percentile ranks are calculated against a global distribution of disruption scores, not just the filtered subset."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption Metric (Green Line)",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "Calculates `np.mean(v)` for `disPaper` (raw disruption scores) grouped by team size. Then converts these means to percentiles using `stats.percentileofscore(DisruptionPaper, i)`.",
+      "evidence": [
+        "P58",
+        "C66L02",
+        "C66L08"
+      ],
+      "consequence": "The left y-axis represents the percentile rank of the mean disruption score relative to the global sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Confidence Intervals Method",
+      "paper": "Shading denotes central bootstrapped 95% intervals... Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "Function `calculateCI` performs bootstrap. `m=int(len(data)/10)` (one tenth, rounded down). Loop `for j in range(n)` where `n=50` (passed as argument). Calculates 5th and 95th percentiles of the bootstrap means (`np.percentile(ms,5)` and `95`).",
+      "evidence": [
+        "P60",
+        "P61",
+        "C65L08",
+        "C65L12",
+        "C65L14",
+        "C65L20",
+        "C66L05",
+        "C66L06"
+      ],
+      "consequence": "Error bars represent the 95% CI of the mean, estimated via 50 bootstrap samples of size N/10."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption Confidence Interval Calculation",
+      "paper": "Implies the green line (percentile rank) has shading denoting bootstrapped intervals for the *plotted statistic* (the percentile rank).",
+      "code": "For Disruption, the code calculates CIs for the *mean raw disruption score* (`ydisPaperCIa/b` from `calculateCI(disPaper,'mean',50)`). It then converts these CI bounds to percentiles using `stats.percentileofscore`. This is mathematically equivalent to bootstrapping the percentile if the transformation is monotonic, which it is. However, strictly speaking, the paper says 'intervals for the plotted statistics'. The code bootstraps the mean, then transforms. This is a standard approach. Let's look closer. Is there a difference? The paper says 'bootstrapped 95% intervals for the plotted statistics'. The plotted statistic is the percentile rank. The code bootstraps the mean, gets CI of mean, then maps to percentile. Since `percentileofscore` is a monotonic function, the CI of the transformed variable is the transform of the CI of the variable. So this agrees.",
+      "evidence": [
+        "P60",
+        "C66L05",
+        "C66L09",
+        "C66L10"
+      ],
+      "consequence": "The shaded region for disruption corresponds to the uncertainty in the mean disruption score, expressed as a percentile range."
+    }
+  ],
+  "recipe": "1. Load dataset W containing teamsize, impact (citations), and disruption scores. 2. Filter rows where teamsize is between 1 and 10 inclusive AND impact >= 9. 3. Group remaining rows by teamsize. 4. For Impact: Calculate the mean citation count for each group. Perform 50 bootstrap resamples (size = floor(N_group/10)) to calculate the 5th and 95th percentiles of the mean. 5. For Disruption: Create a reference sample of 10,000 disruption scores from ALL rows in W (unfiltered). Calculate the mean raw disruption score for each group. Convert these means to percentile ranks relative to the reference sample. Perform 50 bootstrap resamples on the raw disruption scores within each group to get CIs of the mean, then convert these CI bounds to percentile ranks. 6. Plot Mean Impact vs Team Size (right axis) and Disruption Percentile vs Team Size (left axis) with corresponding shaded regions.",
+  "limits": [
+    "The implementation uses `random.sample` for the reference set, which may vary between runs unless seeded, affecting the exact percentile values slightly.",
+    "The bootstrap method uses `np.random.choice` without replacement specified (default is with replacement), consistent with 'with replacement' in text.",
+    "The code calculates the reference sample `DisruptionPaper` once globally, whereas the paper describes it as 'one shared random sample', implying consistency across the figure generation.",
+    "The paper states 'Every row is eligible for the reference sample regardless of its eligibility for the curves'. The code implements this by sampling from `disruption` (derived from full W) rather than the filtered `disPaper` lists.",
+    "Team sizes > 10 are excluded from the plot but included in the reference sample for disruption percentiles."
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption Statistic Calculation Method",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "Calculates `ydisPaper` by taking the mean of `stats.percentileofscore(DisruptionPaper, d)` for each article `d` in the group. This computes the mean of individual ranks, not the rank of the mean.",
+      "evidence": [
+        "P09",
+        "C17L02"
+      ],
+      "consequence": "The plotted values represent the average percentile position of individual articles within the reference sample, rather than the percentile position of the group's average disruption score. These are mathematically distinct operations."
+    },
+    {
+      "status": "agrees",
+      "subject": "Data Source and Population",
+      "paper": "Uses research articles in W. Each point summarizes one team size from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Iterates through `W`, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P06",
+        "C08L03",
+        "C08L04",
+        "C14L06",
+        "C14L07"
+      ],
+      "consequence": "The plotted x-axis represents team sizes 1 through 10 derived from the full dataset W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Article Eligibility Filter",
+      "paper": "Articles enter the plotted groups if and only if they received at least 5 citations.",
+      "code": "Filter condition `imp >= 5` is applied inside the loop before appending to group dictionaries.",
+      "evidence": [
+        "P07",
+        "C14L07",
+        "C14L08",
+        "C14L09"
+      ],
+      "consequence": "Only articles with impact (citations) >= 5 contribute to the median impact and mean disruption curves."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference Sample for Disruption Ranking",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "Creates `DisruptionPaper` by sampling 10,000 items from `list(disruption)`. The variable `disruption` is extracted from `np.array(W).T` (all rows of W), so it includes ineligible rows.",
+      "evidence": [
+        "P10",
+        "C13L01",
+        "C15L01"
+      ],
+      "consequence": "The implementation matches the paper's description that the reference sample comes from 'all rows of W' and is independent of curve eligibility."
+    },
+    {
+      "status": "agrees",
+      "subject": "Impact Statistic (Red Line)",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "Calculates `yimpPaper` using `np.median(v)` where `v` is the list of impacts for a given team size. Plotted on `par1` (right axis) with color `#882255`.",
+      "evidence": [
+        "P08",
+        "C17L03",
+        "C18L09"
+      ],
+      "consequence": "The right y-axis displays the median citations for eligible articles grouped by team size."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap Confidence Intervals",
+      "paper": "Shading denotes central bootstrapped 90% intervals. Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function: `n=50`, `m=int(len(data)/10)`. Uses `np.random.choice` (with replacement). Calculates 5th and 95th percentiles of the bootstrap distribution.",
+      "evidence": [
+        "P11",
+        "P12",
+        "C16L08",
+        "C16L12",
+        "C16L14",
+        "C16L17",
+        "C16L19",
+        "C16L20",
+        "C17L05",
+        "C17L06"
+      ],
+      "consequence": "The shaded regions represent 90% confidence intervals derived from 50 bootstrap samples of size N/10."
+    }
+  ],
+  "recipe": "1. Load dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference sample `RefSample` of 10,000 values randomly drawn from the entire `disruption` column of W (unfiltered).\n3. Filter W to keep only rows where `1 <= teamsize <= 10` AND `impact >= 5`.\n4. Group the filtered data by `teamsize`.\n5. For each team size group:\n   a. Calculate Median Impact: Compute the median of the `impact` values in the group.\n   b. Calculate Mean Disruption Percentile: For each article in the group, compute its percentile rank within `RefSample` using `scipy.stats.percentileofscore`. Take the mean of these ranks. (Note: Paper describes 'percentile rank of the group mean', but code implements 'mean of percentile ranks'. Follow code for reproduction).\n6. Calculate 90% Bootstrap CIs for both statistics:\n   a. Draw 50 samples with replacement from the group's data, each of size floor(N_group / 10).\n   b. Compute the statistic (median impact or mean disruption percentile) for each sample.\n   c. Determine the lower bound as the 5th percentile and upper bound as the 95th percentile of the 50 computed statistics.\n7. Plot Team Size (1-10) on X-axis. Plot Mean Disruption Percentile on Left Y-axis (Green line + shading). Plot Median Impact on Right Y-axis (Red/Purple line + shading).",
+  "limits": [
+    "The code uses `random.sample` for the reference set without a fixed seed, leading to non-deterministic results across runs.",
+    "The bootstrap CI calculation uses `np.random.choice` without a fixed seed, leading to non-deterministic shading boundaries.",
+    "The paper states 'Research articles in W', implying W contains only research articles. The code assumes the loaded pickle `W` corresponds exactly to this definition.",
+    "There is a discrepancy between the paper's text ('percentile rank of the group mean') and the code's implementation ('mean of percentile ranks'). The recipe follows the code."
+  ],
+  "corrections": [
+    "Draft finding 'Disruption Statistic (Green Line)' incorrectly marked status as 'agrees'. It should be 'conflict' because P09 specifies 'percentile rank of the group mean' while C17L02 calculates 'mean of percentile ranks'.",
+    "Draft finding 'Reference Sample for Disruption Ranking' incorrectly marked status as 'conflict'. It should be 'agrees' because the code correctly samples from the unfiltered `disruption` array (derived from all W rows) as described in P10."
+  ]
+}

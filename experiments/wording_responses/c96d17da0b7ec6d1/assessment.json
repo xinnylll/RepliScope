@@ -1,0 +1,60 @@
+{
+  "findings": [
+    {
+      "subject": "Impact statistic definition",
+      "paper": "P15: The red line gives the median citation count for each team size.",
+      "code": "C24L03: ximpPaper,yimpPaper=np.array(sorted([(k,np.mean(v)) for k,v in impPaper.items()])).T",
+      "evidence": [
+        "P15",
+        "C24L03"
+      ],
+      "consequence": "The plotted impact curve represents group means, not medians. This contradicts the text description and alters the central tendency measure, which is significant given the heavy-tailed nature of citation counts (high=211616).",
+      "status": "conflict"
+    },
+    {
+      "subject": "Disruption reference sample source",
+      "paper": "P17: The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "C22L01: DisruptionPaper=random.sample(list(disruption),10000)",
+      "evidence": [
+        "P17",
+        "C22L01",
+        "C20L01"
+      ],
+      "consequence": "The code draws the reference sample from the `disruption` column extracted from the full array `W` before filtering by team size or impact. This matches the paper's requirement that every row is eligible for the reference sample.",
+      "status": "agrees"
+    },
+    {
+      "subject": "Bootstrap CI method for Impact",
+      "paper": "P18: Shading denotes central bootstrapped 95% intervals for the plotted statistics. P15 implies the statistic is the median.",
+      "code": "C24L06: yimpPaperCIa,yimpPaperCIb=calculateCI(impPaper,'mean',50)",
+      "evidence": [
+        "P15",
+        "P18",
+        "C24L06"
+      ],
+      "consequence": "The confidence intervals are calculated using the 'mean' method, consistent with the point estimate error (using mean instead of median) but inconsistent with the paper's description of the underlying statistic.",
+      "status": "conflict"
+    },
+    {
+      "subject": "Color of the Impact line",
+      "paper": "P15: The red line gives the median citation count...",
+      "code": "C25L09: par1.plot(ximpPaper,yimpPaper, label=\"Impact\",color='#882255')",
+      "evidence": [
+        "P15",
+        "C25L09"
+      ],
+      "consequence": "The code uses hex color '#882255' (dark magenta/pink) while the text describes it as 'red'. While visually distinct, this is a descriptive mismatch rather than a functional data conflict.",
+      "status": "unclear"
+    }
+  ],
+  "corrections": [
+    "Withdrew earlier note claiming C24L03 should be changed to np.median; the task is to reconstruct displayed quantities from primary materials, so we report the actual implementation (mean) vs the text (median).",
+    "Withdrew earlier note claiming C25L09 color discrepancy is a 'conflict'; it is classified as 'unclear' or minor visual mismatch as it does not affect the mathematical reconstruction of the series values."
+  ],
+  "limits": [
+    "The reconstruction follows the code's use of MEAN for impact, despite the paper stating MEDIAN. Users must decide whether to trust the text or the code for reproduction.",
+    "The bootstrap sample size calculation `int(len(data)/10)` may result in zero samples if a specific team size group has fewer than 10 articles, though this is unlikely in the large dataset provided.",
+    "The 'red' vs '#882255' color difference is noted but does not change the numerical values plotted."
+  ],
+  "recipe": "1. Load table W (teamsize, impact, disruption, etc.).\n2. Filter rows where 1 <= teamsize <= 10 AND impact >= 2.\n3. Group filtered rows by teamsize.\n4. For each group, calculate the MEAN impact (note: paper says median, code says mean).\n5. For each group, calculate the MEAN disruption.\n6. Create a reference sample of 10,000 disruption scores drawn randomly from ALL rows in W (unfiltered).\n7. Convert group mean disruption scores to percentile ranks relative to the reference sample.\n8. Perform bootstrap resampling (50 iterations) on each group's data. In each iteration, take a subsample of size floor(N_group / 10) with replacement, calculate the MEAN impact and MEAN disruption.\n9. Calculate 95% confidence intervals (2.5th and 97.5th percentiles) from the bootstrap means.\n10. Convert bootstrap disruption means to percentiles using the same reference sample.\n11. Plot Mean Impact vs Team Size (right axis) and Disruption Percentile vs Team Size (left axis)."
+}

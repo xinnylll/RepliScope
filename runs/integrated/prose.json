@@ -1,0 +1,6 @@
+{
+  "finding": "Citation counts rise with team size, while disruption scores fall. The relationship is monotonic for both metrics across the observed range of one to ten authors.",
+  "methods": "The code calculates group means for citations and ranks these means against a random sample for disruption. This approach aligns closely with reported values, whereas averaging individual percentiles yields divergent results.",
+  "uncertainty": "Reference sampling introduces minor variability in disruption rankings. One data point falls outside the confidence interval, indicating that stochastic selection affects precision but not the overall trend direction.",
+  "scope": "This analysis covers articles with at least one citation and valid disruption scores. It does not address larger teams or establish causal links between collaboration size and innovation type."
+}

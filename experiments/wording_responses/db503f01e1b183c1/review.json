@@ -1,0 +1,94 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data source and population definition",
+      "paper": "Uses research articles in W. Points summarize team sizes from one to ten authors.",
+      "code": "Loads `W` (24,174,022 rows). Iterates through `W`, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P69",
+        "C71L03",
+        "C71L04",
+        "C77L06",
+        "C77L07"
+      ],
+      "consequence": "The plotted x-axis corresponds to integer team sizes 1-10 derived from the full dataset W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Inclusion criteria for plotted groups",
+      "paper": "Articles enter plotted groups if and only if they received at least 8 citations.",
+      "code": "Filter condition `imp >= 8` is applied inside the loop before appending data to group dictionaries (`impPaper`, `disPaper`).",
+      "evidence": [
+        "P70",
+        "C77L07",
+        "C77L08",
+        "C77L09"
+      ],
+      "consequence": "Only articles with impact >= 8 contribute to the means/medians and confidence intervals shown in Fig 2a."
+    },
+    {
+      "status": "agrees",
+      "subject": "Red line statistic (Impact)",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "`yimpPaper` is calculated as `np.median(v)` where `v` contains impacts of eligible papers. Plotted on `par1` (right axis) with color `#882255` (dark red/purple).",
+      "evidence": [
+        "P71",
+        "C80L03",
+        "C81L09"
+      ],
+      "consequence": "The right y-axis displays the median citations per team size bin."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green line statistic (Disruption)",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "`ydisPaper` is calculated as `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])`. Plotted on `host` (left axis) with color `#117733` (green).",
+      "evidence": [
+        "P72",
+        "C80L02",
+        "C81L08"
+      ],
+      "consequence": "The left y-axis displays the mean disruption percentile rank per team size bin."
+    },
+    {
+      "status": "agrees",
+      "subject": "Reference sample for ranking",
+      "paper": "Ranking reference is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible regardless of curve eligibility.",
+      "code": "`DisruptionPaper=random.sample(list(disruption),10000)`. The variable `disruption` comes from `np.array(W).T`, which includes all rows of W, not just those filtered by `imp>=8` or `1<=ts<=10`.",
+      "evidence": [
+        "P73",
+        "C76L01",
+        "C78L01"
+      ],
+      "consequence": "Percentile ranks are computed against a global background distribution of disruption scores, independent of the specific team-size/citation filters used for the curves."
+    },
+    {
+      "status": "agrees",
+      "subject": "Confidence interval method",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function: `n=50` (passed in calls C80L05/C80L06). `m=int(len(data)/10)` (one tenth, rounded down via int cast). `np.random.choice(data,m)` (draws with replacement). Percentiles 5 and 95 are taken (`[np.percentile(ms,5),np.percentile(ms,95)]`).",
+      "evidence": [
+        "P74",
+        "P75",
+        "C79L08",
+        "C79L12",
+        "C79L14",
+        "C79L17",
+        "C79L19",
+        "C79L20",
+        "C80L05",
+        "C80L06"
+      ],
+      "consequence": "The shaded regions represent the 5th and 95th percentiles of the bootstrap distribution of the statistic (mean for disruption, median for impact) using 50 samples of size N/10."
+    }
+  ],
+  "recipe": "1. Load table W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference list `DisruptionPaper` by randomly sampling 10,000 values from the entire 'disruption' column of W.\n3. Initialize empty lists/dicts for grouping by team size (1 to 10).\n4. Iterate through each row in W:\n   a. If teamsize is between 1 and 10 AND impact >= 8:\n      i. Append impact to the group's impact list.\n      ii. Calculate the percentile rank of the row's disruption score relative to `DisruptionPaper` using `scipy.stats.percentileofscore`. Append this rank to the group's disruption-rank list.\n5. For each team size group (1-10):\n   a. Compute the median of the impact list (for the red line).\n   b. Compute the mean of the disruption-rank list (for the green line).\n6. Compute Confidence Intervals (CI) for both statistics using bootstrap:\n   a. Set number of draws n=50.\n   b. Determine sample size m = floor(group_size / 10).\n   c. Repeat 50 times: draw m items with replacement from the group's data; compute the statistic (median for impact, mean for disruption ranks); store result.\n   d. CI bounds are the 5th and 95th percentiles of these 50 stored results.\n7. Plot: Left Y-axis for Disruption Mean Percentile (green line + gray shading); Right Y-axis for Impact Median Citations (red line + gray shading); X-axis for Team Size 1-10.",
+  "limits": [
+    "The code calculates `referenceAge` and `referencePopularity` aggregates (`depPaper`, `popPaper`) but does not plot them or use them in the final figure generation steps shown.",
+    "The bootstrap implementation uses `np.random.choice` without setting a seed, meaning exact reproduction of the shaded intervals requires matching the random state or accepting stochastic variation.",
+    "The paper states 'central bootstrapped 95% intervals'. The code implements this by taking the 5th and 95th percentiles of the bootstrap distribution. This assumes the distribution of the statistic is symmetric enough that the 5-95 range captures the central 90% mass, which is standard but technically distinct from a bias-corrected accelerated (BCa) interval if skewness were significant.",
+    "The filter `imp >= 8` applies to the *received* citations. The record notes indicate `impact` is the received citation count. No adjustment for age or other covariates is visible in the plotting logic for Fig 2a."
+  ],
+  "corrections": []
+}

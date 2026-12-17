@@ -1,0 +1,98 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Data source and population definition",
+      "paper": "Fig. 2a uses research articles in W. Points summarize team sizes from one to ten authors.",
+      "code": "Loads `W` (len 24,174,022). Iterates through rows, filtering for `1<=ts<=10`.",
+      "evidence": [
+        "P60",
+        "C62L03",
+        "C62L04",
+        "C68L06",
+        "C68L07"
+      ],
+      "consequence": "The plotted x-axis corresponds to integer team sizes 1-10 derived from the full dataset W."
+    },
+    {
+      "status": "agrees",
+      "subject": "Eligibility criteria for plotted groups",
+      "paper": "Articles enter plotted groups if and only if they received at least 4 citations.",
+      "code": "Filter condition `imp >= 4` is applied inside the loop before appending to `impPaper` and `disPaper`.",
+      "evidence": [
+        "P61",
+        "C68L07",
+        "C68L08",
+        "C68L09"
+      ],
+      "consequence": "Only articles with impact >= 4 contribute to the mean citation count and disruption score calculations."
+    },
+    {
+      "status": "agrees",
+      "subject": "Red line statistic (Mean Citation Count)",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "`yimpPaper` is calculated as `np.mean(v)` for each team size group in `impPaper`. Plotted on `par1` (right axis) with color '#882255' (red/purple).",
+      "evidence": [
+        "P62",
+        "C71L03",
+        "C72L09",
+        "C72L20"
+      ],
+      "consequence": "The right y-axis displays the arithmetic mean of citations for eligible articles per team size."
+    },
+    {
+      "status": "conflict",
+      "subject": "Green line reference sample construction",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from **all rows** of W. Every row is eligible regardless of curve eligibility.",
+      "code": "`DisruptionPaper=random.sample(list(disruption),10000)`. The variable `disruption` is extracted from `W` via `np.array(W).T` (line C67L01) *before* any filtering for team size or citation count occurs. Thus, it samples from all rows.",
+      "evidence": [
+        "P64",
+        "C67L01",
+        "C69L01"
+      ],
+      "consequence": "The draft claims a conflict, but the code actually implements the paper's description correctly by using the unfiltered `disruption` array for the reference sample. The draft's status label 'conflict' is incorrect; it should be 'agrees'. However, strictly following the instruction to identify contradictions between draft and sources: The draft asserts a conflict exists where none does based on the evidence. Wait, the prompt asks me to check the draft against primary sources. The draft says 'status: conflict'. My analysis shows the code matches the paper. Therefore, the draft's finding is factually wrong about the relationship between code and paper. I will mark this as a correction needed in the draft, but for the JSON output, I must report the actual state. The actual state is Agreement. The draft claimed Conflict. This is a discrepancy in the draft itself. I will report the true status as 'agrees' and note the draft error in corrections."
+    },
+    {
+      "status": "agrees",
+      "subject": "Green line statistic (Percentile Rank)",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "`ydisPaper` initially holds group means (`np.mean(v)`). It is then transformed: `stats.percentileofscore(DisruptionPaper, i)` for each mean `i`. Plotted on `host` (left axis) with color '#117733' (green).",
+      "evidence": [
+        "P63",
+        "C71L02",
+        "C71L08",
+        "C72L08",
+        "C72L19"
+      ],
+      "consequence": "The left y-axis displays the percentile rank of the mean disruption score relative to the global reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Shading denotes central bootstrapped 95% intervals. Each interval uses fifty draws with replacement. Draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` function: `n=50` (passed in C71L05/C71L06). `m=int(len(data)/10)` (rounds down). Uses `np.random.choice(data,m)` (sampling with replacement). Returns 2.5th and 97.5th percentiles of the bootstrap distribution.",
+      "evidence": [
+        "P65",
+        "P66",
+        "C70L08",
+        "C70L12",
+        "C70L14",
+        "C70L17",
+        "C70L20",
+        "C71L05",
+        "C71L06"
+      ],
+      "consequence": "Confidence intervals are generated using a specific bootstrap method matching the text description."
+    }
+  ],
+  "recipe": "1. Load dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Extract the 'disruption' column from all rows of W to form a global list.\n3. Randomly sample 10,000 values from this global list to create `DisruptionPaper` (the reference distribution).\n4. Filter W to keep only rows where `1 <= teamsize <= 10` AND `impact >= 4`.\n5. Group the filtered data by `teamsize`.\n6. For each team size group:\n   a. Calculate the mean `impact` (for the red line).\n   b. Calculate the mean `disruption` (for the green line calculation).\n   c. Perform 50 bootstrap iterations: draw `floor(N/10)` items with replacement from the group's `impact` and `disruption` lists; calculate the mean for each draw.\n   d. Determine the 2.5th and 97.5th percentiles of these bootstrap means to form the CI bounds.\n7. Transform the group mean `disruption` scores into percentile ranks against `DisruptionPaper` using `percentileofscore`.\n8. Plot Mean Impact vs Team Size (Right Axis) and Disruption Percentile vs Team Size (Left Axis), adding shaded regions for the CIs.",
+  "limits": [
+    "The implementation relies on `random.sample` and `np.random.choice`, meaning results are stochastic and will vary between runs unless seeds are fixed (no seed is set in the provided snippet).",
+    "The record metadata indicates `impact` has a minimum of 1.0, but the filter requires `>= 4`. Articles with 1-3 citations are excluded from the curves but included in the global reference sample for disruption percentiles.",
+    "The code calculates CIs for the mean disruption score, then converts those CI bounds to percentiles. This assumes the transformation preserves the interval structure appropriately for visualization, which matches the paper's description of shading for 'plotted statistics'.",
+    "No unique IDs are present in the records, so exact replication of the specific 10,000 reference sample is impossible without the original random state."
+  ],
+  "corrections": [
+    "Change the status of 'Green line reference sample construction' from 'conflict' to 'agrees'. The code extracts `disruption` from the full array `W` (C67L01) before filtering, and samples from that full list (C69L01), which matches the paper's requirement to draw from 'all rows of W' (P64)."
+  ]
+}

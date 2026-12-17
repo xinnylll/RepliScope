@@ -1,0 +1,29 @@
+[13:48:26 UTC] start 
+[13:48:29 UTC] intake job.json
+[13:48:29 UTC] send select
+[13:48:30 UTC] receive responses/01.json
+[13:48:30 UTC] read article
+[13:48:30 UTC] read implementation
+[13:48:30 UTC] read records
+[13:48:30 UTC] send audit
+[13:48:43 UTC] receive responses/02.json
+[13:48:43 UTC] discovered discovery.json
+[13:48:43 UTC] artifact dependencies.json
+[13:48:43 UTC] send referee
+[13:48:54 UTC] receive responses/03.json
+[13:48:54 UTC] reviewed review.json
+[13:48:54 UTC] send resolution
+[13:49:05 UTC] receive responses/04.json
+[13:49:05 UTC] resolved assessment.json
+[13:49:05 UTC] send program
+[13:49:12 UTC] receive responses/05.json
+[13:49:12 UTC] proposed proposal.json
+[13:49:12 UTC] preflight_failure 
+[13:49:12 UTC] send preflight_revision
+[13:49:18 UTC] receive responses/06.json
+[13:49:18 UTC] prelock_revision revision_1.json
+[13:49:18 UTC] preflight_failure 
+[13:49:18 UTC] send preflight_revision
+[13:49:27 UTC] receive responses/07.json
+[13:49:27 UTC] prelock_revision revision_2.json
+[13:49:27 UTC] preflight_failure 

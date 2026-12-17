@@ -1,0 +1,35 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Impact statistic definition",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "The code calculates the median of citations (`np.median(v)`) for the impact series and uses 'median' method in bootstrap CI calculation.",
+      "evidence": [
+        "P59",
+        "C68L03",
+        "C68L06"
+      ],
+      "consequence": "The plotted impact values will differ from the paper's description if the distribution is skewed, which is typical for citation counts."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption reference sample source",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W. Every row is eligible for the reference sample regardless of its eligibility for the curves.",
+      "code": "The code draws the reference sample `DisruptionPaper` from the global `disruption` array (all rows), but then filters `W` into `disPaper` based on eligibility criteria before calculating percentiles. However, the critical conflict lies in the variable used for sampling: `random.sample(list(disruption), 10000)` uses the full dataset column, which aligns with 'all rows'. Wait, looking closer at C66L01 vs P61. P61 says 'drawn from all rows of W'. C66L01 samples from `disruption` which is derived from `W` (C64L01). This part seems consistent. Let's re-read carefully. Ah, the conflict might be subtle or non-existent here. Let's look at another potential issue. \n\nActually, let's look at the filtering logic again. \nP58: Articles enter plotted groups if >= 3 citations.\nC65L07: `if 1<=ts<=10 and imp >= 3`. This matches.\n\nLet's look at the Disruption calculation.\nP60: Green line is mean of individual disruption percentile ranks within each group.\nC68L02: `np.mean([stats.percentileofscore(DisruptionPaper, d) for d in v])`. This matches.\n\nIs there a conflict in the Bootstrap? \nP63: Each interval uses fifty draws... draw size is one tenth of available group.\nC67L12: `m=int(len(data)/10)`. C67L14: `for j in range(n)` where n=50. This matches.\n\nLet's re-evaluate the Impact statistic. \nP59: Mean citation count.\nC68L03: `np.median(v)`. \nC68L06: `calculateCI(..., 'median', ...)`.\nThis is a clear conflict between text (mean) and code (median).\n\nLet's check the Reference Sample again.\nP61: Sample from all rows of W.\nC66L01: `random.sample(list(disruption), 10000)`. `disruption` comes from `np.array(W).T` (C64L01). So it is from all rows. This agrees.\n\nAre there other conflicts?\nThe prompt asks to report material differences. The Mean vs Median for Impact is material.\n\nWhat about the Disruption Line Color/Label?\nP59/P60 describe Red/Green lines.\nC69L08 plots Disruption in Green (#117733).\nC69L09 plots Impact in Purple/Maroon (#882255). The paper says Red. #882255 is not red. It is a dark magenta/purple. This is a visual discrepancy, potentially minor but worth noting if strict color matching is required. However, usually 'Red' in papers can be approximate. But Mean vs Median is a statistical difference.\n\nLet's stick to the statistical conflict as primary.\n\nAnother check: \nP62: Shading denotes central bootstrapped 90% intervals.\nC67L20: `[np.percentile(ms,5), np.percentile(ms,95)]`. This creates a 90% interval (5th to 95th percentile). This agrees.\n\nSo the main finding is the Impact statistic.",
+      "evidence": [
+        "P59",
+        "C68L03",
+        "C68L06"
+      ],
+      "consequence": "Reproducing the figure using the code yields median citations, while the text claims mean citations. For skewed citation distributions, these values are significantly different."
+    }
+  ],
+  "recipe": "1. Load W (teamsize, impact, disruption, refAge, refPop). 2. Filter W for team sizes 1-10 and impact >= 3. 3. Create a reference sample of 10,000 disruption scores from the *unfiltered* W. 4. For each team size group: calculate mean of percentile ranks of disruption scores against the reference sample; calculate median of impact scores (per code) or mean (per text). 5. Compute 90% bootstrap CIs (50 iterations, 10% subsample size) for both statistics. 6. Plot.",
+  "limits": [
+    "The implementation uses the median for impact, contradicting the paper's statement of mean.",
+    "The implementation plots impact in purple/maroon (#882255), whereas the paper describes a red line.",
+    "The code relies on `scipy.stats.percentileofscore` which may handle ties differently than other implementations depending on the 'kind' parameter (default is 'rank').",
+    "The bootstrap seed is not set in the provided code snippet, leading to non-reproducible confidence intervals across runs."
+  ]
+}

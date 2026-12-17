@@ -1,0 +1,76 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Impact statistic definition",
+      "paper": "The red line gives the mean citation count for each team size.",
+      "code": "The code calculates the median of citations (`np.median(v)`) for the impact series and uses 'median' as the method for bootstrapping confidence intervals.",
+      "evidence": [
+        "P59",
+        "C68L03",
+        "C68L06"
+      ],
+      "consequence": "The plotted impact values will differ from the paper's description if the distribution is skewed, which is typical for citation counts."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption reference sample source",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W, before the plotted groups are selected.",
+      "code": "The code samples 10,000 values from `disruption`, which is derived from `W` after filtering for team size 1-10 and impact >= 3. It does not use the full dataset `W` (24 million rows) or the unfiltered `D_values.pkl`.",
+      "evidence": [
+        "P61",
+        "C59L01",
+        "C59L03",
+        "C64L01",
+        "C65L07",
+        "C66L01"
+      ],
+      "consequence": "Percentile ranks are calculated relative to a filtered subset rather than the global population, potentially biasing the disruption metric towards higher values within the selected group."
+    },
+    {
+      "status": "agrees",
+      "subject": "Article inclusion criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 3 citations.",
+      "code": "The loop filters articles with `if 1<=ts<=10 and imp >= 3:`.",
+      "evidence": [
+        "P58",
+        "C65L07"
+      ],
+      "consequence": "The analytic population matches the documented filter."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team size range",
+      "paper": "Each point summarizes one team size from one to ten authors.",
+      "code": "The loop iterates through team sizes where `1<=ts<=10`. The plotting x-axis limits are set to `(1, 10)`.",
+      "evidence": [
+        "P57",
+        "C65L07",
+        "C69L13"
+      ],
+      "consequence": "The plotted domain matches the documentation."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Shading denotes central bootstrapped 90% intervals... Each interval uses fifty draws... draw size is one tenth of the available group, rounded down.",
+      "code": "`calculateCI` uses `n=50` draws, `m=int(len(data)/10)` for sample size, and computes percentiles `[5, 95]` for the interval bounds.",
+      "evidence": [
+        "P62",
+        "P63",
+        "C67L12",
+        "C67L14",
+        "C67L20",
+        "C68L05",
+        "C68L06"
+      ],
+      "consequence": "The uncertainty estimation procedure matches the documentation."
+    }
+  ],
+  "recipe": "1. Load article data W. 2. Filter for team size 1-10 and citations >= 3. 3. Sample 10,000 disruption scores from the *filtered* set (per code) or *all* W (per paper). 4. For each team size: calculate mean disruption percentile rank (relative to step 3 sample) and median citations (per code) or mean citations (per paper). 5. Compute 90% bootstrap CIs using 50 resamples of size N/10.",
+  "limits": [
+    "The implementation uses the median for impact while the text specifies the mean; this is a material difference in the plotted quantity.",
+    "The implementation constructs the disruption reference sample from the filtered subset (team size 1-10, citations >= 3), whereas the text specifies sampling from 'all of W'. This changes the denominator for percentile calculations.",
+    "The code imports `D_values.pkl` but does not use it for the Figure 2a calculation, relying instead on the `disruption` column from `W`."
+  ]
+}

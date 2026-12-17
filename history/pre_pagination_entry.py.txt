@@ -1,0 +1,44 @@
+"""Supported CLI for new experiments. Never uses previous responses as planning context."""
+import argparse
+from pathlib import Path
+from scope.materials import QUESTION
+from scope.record import Record
+from scope.pipeline import start_new
+from release import check,restore_parent,resume
+from publish_live import emit
+
+
+def main():
+    p=argparse.ArgumentParser(description="RepliScope | Reproduce Wu et al. Fig. 2a")
+    p.add_argument('--data',type=Path,default=Path("cache"))
+    p.add_argument('--out',required=True,type=Path,help="New output directory")
+    p.add_argument('--question',default=QUESTION,help="Research question about the selected article panel")
+    p.add_argument('--model')
+    p.add_argument('--parent',help="Evidence folder of an earlier version")
+    p.add_argument('--reason')
+    group=p.add_mutually_exclusive_group()
+    group.add_argument('--recover',help="Continue a recorded pre-lock null-check failure in a new directory")
+    group.add_argument('--report-only',help="Verify and republish an existing completed run, offline")
+    a=p.parse_args()
+    if (a.recover or a.report_only) and (a.parent or a.reason or a.model or a.question!=QUESTION):
+        p.error("Recovery or replay preserves the task, model and lineage")
+    if bool(a.parent)!=bool(a.reason):p.error("Use --parent and --reason together")
+    if a.report_only:
+        check(a.report_only)
+        return emit(Record(a.report_only),a.out)
+    a.out.mkdir(parents=True,exist_ok=False)
+    evidence=a.out/'evidence'
+    if a.recover:
+        resume(restore_parent(a.recover,evidence),a.data)
+    else:
+        try:
+            start_new(evidence,a.data,a.question,a.model,a.parent,a.reason)
+        except ValueError as e:
+            if str(e)!="Unsupported operation None":raise
+            resume(Record(evidence),a.data)
+    check(evidence)
+    return emit(Record(evidence),a.out/"report")
+
+
+if __name__=="__main__":main()
+

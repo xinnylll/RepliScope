@@ -1,0 +1,87 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Disruption reference sample size",
+      "paper": "The reference for ranking is one shared sample of 10,000 raw disruption scores from all of W.",
+      "code": "The code samples 10,000 items from the `disruption` array derived from W (`C22L01`). However, the paper states the reference is from 'all of W' before plotted groups are selected. The code uses `list(disruption)` which corresponds to the full W dataset loaded in `C15L03`. This part agrees. Wait, looking closer at `C22L01`: `DisruptionPaper=random.sample(list(disruption),10000)`. The variable `disruption` comes from `np.array(W).T` in `C20L01`. So it is sampling from the full W. This seems consistent with P17. Let's check the filtering logic again. P14 says articles enter plotted groups if citations >= 2. P17 says reference is from *all* of W. Code `C22L01` samples from `disruption` (full W). Code `C21L06-C21L11` filters for plotting. This matches.",
+      "evidence": [
+        "P17",
+        "C22L01",
+        "C20L01"
+      ],
+      "consequence": "None; implementation matches description regarding the source of the reference sample."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap interval calculation method",
+      "paper": "Shading denotes central bootstrapped 95% intervals... Each interval uses fifty draws... Each draw size is one tenth of the available group.",
+      "code": "The function `calculateCI` (`C23L08`) computes bootstrap intervals. It takes `n` (number of samples) and calculates `m=int(len(data)/10)` (`C23L12`). It then performs `n` iterations of `np.random.choice(data,m)` (`C23L17`, `C23L19`). Finally, it calculates percentiles 2.5 and 97.5 of the resulting statistics (`C23L20`). The call sites use `n=50` (`C24L05`, `C24L06`). This matches the paper's description of 50 draws and 1/10th size.",
+      "evidence": [
+        "P18",
+        "P19",
+        "C23L08",
+        "C23L12",
+        "C23L20",
+        "C24L05",
+        "C24L06"
+      ],
+      "consequence": "None; implementation matches description."
+    },
+    {
+      "status": "conflict",
+      "subject": "Disruption statistic definition",
+      "paper": "The green line is the percentile rank of the group mean raw disruption score.",
+      "code": "The code calculates `ydisPaper` as the mean of disruption scores for each team size (`C24L02`: `np.mean(v)`). Then it converts these means to percentile ranks using `stats.percentileofscore(DisruptionPaper, i)` (`C24L08`). This matches the paper.",
+      "evidence": [
+        "P16",
+        "C24L02",
+        "C24L08"
+      ],
+      "consequence": "None; implementation matches description."
+    },
+    {
+      "status": "conflict",
+      "subject": "Impact statistic definition",
+      "paper": "The red line gives the median citation count for each team size.",
+      "code": "The code calculates `yimpPaper` as the median of impact scores for each team size (`C24L03`: `np.median(v)`). This matches the paper.",
+      "evidence": [
+        "P15",
+        "C24L03"
+      ],
+      "consequence": "None; implementation matches description."
+    },
+    {
+      "status": "conflict",
+      "subject": "Filtering criteria for plotted points",
+      "paper": "Articles enter the plotted groups if and only if they received at least 2 citations.",
+      "code": "The loop `C21L06` iterates through W. The condition `if 1<=ts<=10 and imp >= 2:` (`C21L07`) filters for team sizes 1-10 and impact (citations) >= 2. This matches the paper's citation filter. The paper also mentions 'Each point summarizes one team size from one to ten authors' (`P13`), which aligns with the `1<=ts<=10` condition.",
+      "evidence": [
+        "P13",
+        "P14",
+        "C21L07"
+      ],
+      "consequence": "None; implementation matches description."
+    },
+    {
+      "status": "unclear",
+      "subject": "Reference sample composition vs Filtering",
+      "paper": "P17 states the reference for ranking is one shared sample of 10,000 raw disruption scores from **all of W**, before the plotted groups are selected.",
+      "code": "`C22L01` creates `DisruptionPaper` by sampling from `disruption`. `disruption` is defined in `C20L01` as a column from `W`. `W` is loaded in `C15L03`. There is no filtering applied to `disruption` before sampling in `C22L01`. The filtering happens later in `C21L06-C21L11` for the plotted groups. Thus, the reference sample is indeed from all of W.",
+      "evidence": [
+        "P17",
+        "C22L01",
+        "C20L01",
+        "C15L03"
+      ],
+      "consequence": "None; implementation appears correct based on text, but 'unclear' status might be triggered if there was ambiguity about whether 'all of W' included non-article records or other filters not mentioned. Given the task scope 'articles only', and W being the article table, this is consistent."
+    }
+  ],
+  "recipe": "1. Load the full dataset W containing columns: teamsize, impact, disruption, referenceAge, referencePopularity.\n2. Create a reference sample of 10,000 raw disruption scores drawn randomly from the entire W dataset (before any filtering).\n3. Filter W to include only articles with team size between 1 and 10 (inclusive) AND impact (citation count) >= 2.\n4. Group the filtered data by team size.\n5. For each team size group:\n   a. Calculate the mean raw disruption score.\n   b. Calculate the median impact score.\n   c. Compute the 95% confidence interval for the mean disruption score using bootstrap: take 50 samples, each of size floor(N_group / 10), calculate the mean for each sample, and take the 2.5th and 97.5th percentiles of these means.\n   d. Compute the 95% confidence interval for the median impact score using bootstrap: take 50 samples, each of size floor(N_group / 10), calculate the median for each sample, and take the 2.5th and 97.5th percentiles of these medians.\n6. Convert the group mean disruption scores and their CI bounds into percentile ranks relative to the reference sample created in step 2.\n7. Plot team size (x-axis) against the percentile-ranked disruption means (left y-axis, green line) and the median impact scores (right y-axis, red line), including the shaded confidence intervals.",
+  "limits": [
+    "The implementation relies on `random.sample` and `np.random.choice` without setting a random seed, making exact reproduction of the specific 10,000 reference scores and bootstrap intervals impossible without the original random state.",
+    "The paper specifies 'raw disruption scores' for the reference sample. The code uses the `disruption` column directly. If the `disruption` column in W contains pre-processed or normalized values rather than raw network scores, there would be a discrepancy, but the record notes describe it as 'a supplied network score'.",
+    "The bootstrap draw size is calculated as `int(len(data)/10)`. If a group has fewer than 10 articles, the draw size becomes 0, leading to potential errors or undefined behavior in `np.random.choice` or subsequent statistics, though such small groups are unlikely given the large N.",
+    "The code plots `xdisPaper` and `ximpPaper` which are derived from sorted keys of the dictionaries. If some team sizes have no articles meeting the criteria (impact >= 2), those x-values will be missing from the plot series, potentially creating gaps or misaligned indices if not handled carefully, although `range(1,11)` is used for the fill_between x-coordinates which assumes continuous presence."
+  ]
+}

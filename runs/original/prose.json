@@ -1,0 +1,6 @@
+{
+  "finding": "Disruption percentiles decline from single authors to ten, dropping sharply at four members before stabilizing. Citation means rise slightly with team size, peaking at ten authors.",
+  "methods": "The code calculates mean disruption and citations, contradicting the text's claim of median citations. The mean implementation aligns closely with reported values, supporting its use over the textual description.",
+  "uncertainty": "Bootstrap diagnostics show most source values fall within confidence intervals, except for four-author teams. This suggests sampling variability or minor estimation errors rather than a systematic bias in the method.",
+  "scope": "Results apply only to articles with one to ten authors, excluding larger teams. The analysis cannot determine causal mechanisms behind the observed trends or generalize to other publication types."
+}

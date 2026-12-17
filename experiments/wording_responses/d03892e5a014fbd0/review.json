@@ -1,0 +1,75 @@
+{
+  "findings": [
+    {
+      "status": "conflict",
+      "subject": "Median calculation for impact (citations)",
+      "paper": "The red line takes the middle citation count after sorting the articles in each group. When two counts occupy the middle, it averages the two.",
+      "code": "The code calculates `yimpPaper` using `np.mean(v)` where `v` is the list of impacts for a team size. It does not calculate the median.",
+      "evidence": [
+        "P72",
+        "C81L03"
+      ],
+      "consequence": "The plotted 'Impact' series represents the mean citations per team size, not the median as described in the text."
+    },
+    {
+      "status": "agrees",
+      "subject": "Disruption percentile reference sample",
+      "paper": "The reference for ranking is one shared random sample of 10,000 raw disruption scores drawn from all rows of W.",
+      "code": "The code creates `DisruptionPaper` by sampling 10,000 items from the full `disruption` array (`list(disruption)`) before filtering by team size or impact.",
+      "evidence": [
+        "P74",
+        "C79L01"
+      ],
+      "consequence": "The percentile ranks are computed against a global baseline of 10,000 samples, consistent with the description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Mean disruption percentile calculation",
+      "paper": "The green line is the mean of the individual disruption percentile ranks within each group.",
+      "code": "The code calculates `ydisPaper` by taking the mean of `stats.percentileofscore(DisruptionPaper, d)` for each article `d` in the filtered group.",
+      "evidence": [
+        "P73",
+        "C81L02"
+      ],
+      "consequence": "The plotted 'Disruption' series correctly reflects the mean percentile rank relative to the reference sample."
+    },
+    {
+      "status": "agrees",
+      "subject": "Article inclusion criteria",
+      "paper": "Articles enter the plotted groups if and only if they received at least 10 citations. Each point summarizes one team size from one to ten authors.",
+      "code": "The loop filters `W` keeping rows where `1<=ts<=10` and `imp >= 10`. These filtered lists (`impPaper`, `disPaper`) are used for plotting.",
+      "evidence": [
+        "P70",
+        "P71",
+        "C78L07"
+      ],
+      "consequence": "The analytic population matches the documented filter: team sizes 1-10 and impact >= 10."
+    },
+    {
+      "status": "agrees",
+      "subject": "Bootstrap interval parameters",
+      "paper": "Each interval uses fifty draws with replacement. Each draw size is one tenth of the available group, rounded down.",
+      "code": "The function `calculateCI` is called with `n=50`. Inside, `m=int(len(data)/10)` determines the sample size. `np.random.choice` is used for sampling with replacement.",
+      "evidence": [
+        "P76",
+        "C80L08",
+        "C80L12",
+        "C80L17",
+        "C81L05",
+        "C81L06"
+      ],
+      "consequence": "The confidence intervals are generated using the specified bootstrap method (50 iterations, 10% sample size)."
+    }
+  ],
+  "recipe": "1. Load table W. 2. Filter rows where teamsize is between 1 and 10 inclusive AND impact >= 10. 3. Create a reference sample of 10,000 disruption scores randomly selected from ALL rows of W (unfiltered). 4. For each team size (1-10): a. Calculate Impact Mean: average of 'impact' values in the filtered subset. b. Calculate Disruption Percentile Mean: for each article in the subset, compute its percentile rank against the reference sample, then average these ranks. c. Compute 95% CIs via bootstrap: 50 iterations, sampling 10% of the subset size (rounded down) with replacement, calculating the statistic (mean impact or mean disruption percentile) for each iteration, then taking the 2.5th and 97.5th percentiles of those statistics. 5. Plot Impact Mean vs Team Size on right axis; Disruption Percentile Mean vs Team Size on left axis.",
+  "limits": [
+    "The implementation plots the mean impact, whereas the paper text describes the median impact. This is a material difference in the central tendency measure for the red line.",
+    "The paper states shading denotes bootstrapped intervals for 'the plotted statistics'. Since the code plots means for both lines, the intervals correspond to means. If the paper intended medians for impact, the intervals would also be mismatched.",
+    "The reference sample for disruption percentiles is fixed at 10,000 rows from the entire dataset W, not just the eligible articles. This introduces stochastic variation in the percentile definition depending on the specific random seed used for `random.sample`.",
+    "The code uses `np.random.choice` for bootstrapping, which implies uniform sampling with replacement from the available data points in the group."
+  ],
+  "corrections": [
+    "Change `np.mean(v)` to `np.median(v)` in line C81L03 to match the paper's description of the red line (median citations).",
+    "Update `calculateCI` calls for impact (line C81L06) to use `method='median'` instead of `'mean'` if the plotted statistic is changed to median, ensuring consistency between the line and its confidence interval."
+  ]
+}
