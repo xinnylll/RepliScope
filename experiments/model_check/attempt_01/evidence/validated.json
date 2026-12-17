@@ -1,0 +1,86 @@
+{
+  "group": "teamsize",
+  "start": 1,
+  "stop": 10,
+  "filter": "(teamsize >= 1) & (teamsize <= 10)",
+  "bootstrap": {
+    "fraction": 0.1,
+    "repeats": 50,
+    "level": 0.95
+  },
+  "series": [
+    {
+      "metric": "citations",
+      "role": "primary",
+      "label": "Mean citations (code implementation)",
+      "expr": "np.mean(impact)",
+      "basis": [
+        "C12L03"
+      ],
+      "rationale": "Code computes np.mean(v) for impact per team size bin as the central estimate plotted on the right axis."
+    },
+    {
+      "metric": "citations",
+      "role": "alternative",
+      "label": "Median citations (paper specification)",
+      "expr": "np.median(impact)",
+      "basis": [
+        "P05"
+      ],
+      "rationale": "Paper explicitly states 'median citations (red curves)' but code uses mean; median is the defensible alternative per text."
+    },
+    {
+      "metric": "disruption",
+      "role": "primary",
+      "label": "Percentile of mean disruption (code impl)",
+      "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+      "basis": [
+        "C12L02",
+        "C12L08",
+        "C10L01"
+      ],
+      "rationale": "Code computes mean raw disruption per group then converts to percentile against a 10k random sample reference distribution."
+    },
+    {
+      "metric": "disruption",
+      "role": "alternative",
+      "label": "Mean of individual disruption percentiles",
+      "expr": "np.mean(percentileofscore(sample(all_disruption, 10000), disruption))",
+      "basis": [
+        "P06"
+      ],
+      "rationale": "Paper says 'average disruption percentile' which can be read as averaging individual percentiles rather than taking the percentile of the mean."
+    },
+    {
+      "metric": "disruption",
+      "role": "sensitivity",
+      "label": "Percentile of mean disruption full pop ref",
+      "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+      "basis": [
+        "C12L02",
+        "C12L08",
+        "C10L01"
+      ],
+      "rationale": "Deterministic full-population analogue replacing the stochastic 10,000-item sample used in the primary reference distribution."
+    },
+    {
+      "metric": "disruption",
+      "role": "sensitivity",
+      "label": "Mean indiv percentiles full pop reference",
+      "expr": "np.mean(percentileofscore(all_disruption, disruption))",
+      "basis": [
+        "P06",
+        "C10L01"
+      ],
+      "rationale": "Deterministic full-population analogue for the alternative reading using all records as the reference instead of a 10k sample."
+    }
+  ],
+  "decisions": [
+    "The engine groups by integer teamsize from start=1 to stop=10 inclusive, matching the code's if 1<=ts<=10 filter and set_xlim(1,10).",
+    "Bootstrap parameters fraction=0.1 and repeats=50 are taken directly from the code (m=int(len(data)/10), n=50); level=0.95 matches the paper's 95% CI and code's 2.5/97.5 percentiles.",
+    "sample(all_disruption, 10000) provides the stochastic reference array matching the code's random.sample(list(disruption), 10000); it draws once per execution shared across groups.",
+    "percentileofscore uses SciPy default rank convention returning 0-100, matching stats.percentileofscore in the code.",
+    "No explicit impact >= 1 filter is applied beyond the teamsize bounds because the profile confirms impact low is already 1.0, making the paper's condition naturally satisfied in the data universe.",
+    "The output contract keys 'citations' and 'disruption' map to the dual y-axes described in the paper and code."
+  ]
+}

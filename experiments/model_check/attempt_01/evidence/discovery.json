@@ -1,0 +1,118 @@
+{
+  "findings": [
+    {
+      "status": "agrees",
+      "subject": "Analytic population (articles only)",
+      "paper": "24,174,022 WOS articles published between 1954 and 2014",
+      "code": "len(W) = 24,174,022 records loaded from teamsize_impact_disrup_refAge_refPop.pkl",
+      "evidence": [
+        "P02",
+        "C03L04"
+      ],
+      "consequence": "The code operates on the same article-level dataset described in the paper for Fig. 2a."
+    },
+    {
+      "status": "conflict",
+      "subject": "Citation inclusion threshold",
+      "paper": "For all datasets, we present work with one or more citations",
+      "code": "impact minimum is 1.0 in records, but no explicit filter for impact >= 1 is applied before aggregation; team size filter restricts to 1<=ts<=10",
+      "evidence": [
+        "P08",
+        "C09L07"
+      ],
+      "consequence": "If any zero-citation records exist in W despite the stated minimum of 1.0, they would be included in the code's computation but excluded per the paper's description."
+    },
+    {
+      "status": "agrees",
+      "subject": "Team size range for plotting",
+      "paper": "Teams of between 1 and 10 authors account for 98% of articles",
+      "code": "if 1<=ts<=10 filters the loop; host.set_xlim(1, 10) sets plot bounds",
+      "evidence": [
+        "P08",
+        "C09L07",
+        "C13L13"
+      ],
+      "consequence": "Both sources restrict the plotted panel to team sizes 1 through 10."
+    },
+    {
+      "status": "conflict",
+      "subject": "Central tendency measure for disruption",
+      "paper": "average disruption percentile (green curves)",
+      "code": "Computes mean of raw disruption scores per team size, then converts each mean to a percentile via stats.percentileofscore against a 10,000-item sample",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08",
+        "C10L01"
+      ],
+      "consequence": "Mean(percentiles) computed over individual records differs mathematically from percentile(mean(raw score)) computed by the code; the two procedures are not equivalent and will yield different curves."
+    },
+    {
+      "status": "conflict",
+      "subject": "Central tendency measure for citations/impact",
+      "paper": "median citations (red curves)",
+      "code": "yimpPaper computed using np.mean(v) for each team size bin",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ],
+      "consequence": "The paper plots median citations while the code plots mean citations, producing systematically different central estimates especially given the heavy right skew of citation distributions."
+    },
+    {
+      "status": "conflict",
+      "subject": "Bootstrap sample size for confidence intervals",
+      "paper": "Bootstrapped 95% confidence intervals are shown as grey zones",
+      "code": "m=int(len(data)/10) takes 10% of data per bootstrap resample rather than sampling with replacement equal to the original bin size",
+      "evidence": [
+        "P09",
+        "C11L12"
+      ],
+      "consequence": "Using 10% subsamples instead of full-size bootstrap samples will produce artificially wider confidence intervals due to reduced effective sample size per draw."
+    },
+    {
+      "status": "agrees",
+      "subject": "Confidence interval percentiles",
+      "paper": "Bootstrapped 95% confidence intervals",
+      "code": "np.percentile(ms,2.5) and np.percentile(ms,97.5) used to define CI bounds",
+      "evidence": [
+        "P09",
+        "C11L20"
+      ],
+      "consequence": "The 2.5th and 97.5th percentiles correctly implement a 95% confidence interval from the bootstrap distribution."
+    },
+    {
+      "status": "conflict",
+      "subject": "Number of bootstrap iterations",
+      "paper": "Not specified",
+      "code": "n=50 bootstrap iterations passed to calculateCI",
+      "evidence": [
+        "C12L05",
+        "C12L06"
+      ],
+      "consequence": "Only 50 bootstrap resamples may yield unstable confidence interval estimates compared to standard practice of 1000+ iterations."
+    },
+    {
+      "status": "agrees",
+      "subject": "Dual y-axis layout",
+      "paper": "median citations (red curves, indexed by right y axis)... average disruption percentile (green curves, indexed by left y axis)",
+      "code": "host (left) plots Disruption in green (#117733); par1 (right twinx) plots Impact in red/purple (#882255)",
+      "evidence": [
+        "P05",
+        "P06",
+        "C13L08",
+        "C13L09",
+        "C13L06"
+      ],
+      "consequence": "The visual mapping of variables to axes matches between paper and code."
+    }
+  ],
+  "recipe": "To replicate Fig. 2a exactly as documented: 1) Filter W to records with team size 1-10 and impact >= 1. 2) For citations (right axis), compute the median impact per team size. 3) For disruption (left axis), either compute the disruption percentile for each record first then average, or compute the mean raw disruption per team size then convert to percentile (clarify which 'average disruption percentile' means). 4) Generate bootstrap confidence intervals by resampling with replacement at the full bin size (not 10%) for a sufficient number of iterations (e.g., 1000+), extracting the 2.5th and 97.5th percentiles. 5) Plot medians and CIs for citations on the right axis, and average disruption percentiles and CIs on the left axis, restricting x-axis to 1-10.",
+  "limits": [
+    "The reference percentile distribution (DisruptionPaper) is built from a random sample of 10,000 records (C10L01), introducing sampling variability into every percentile conversion.",
+    "No publication year filtering (1954-2014) is visible in the code; it relies entirely on the pre-filtered pickle file (P02, C03L03).",
+    "The records table contains team sizes up to 3220 and down to 0, but the code silently drops everything outside 1-10 without documenting the excluded mass beyond the paper's 98% claim (C09L07).",
+    "The code computes mean citations but labels the axis 'Citations' without specifying median vs mean, conflicting with the paper's explicit 'median citations' label (C13L20, P05).",
+    "Bootstrap uses 10% subsampling (C11L12) and only 50 iterations (C12L05), both of which deviate from standard bootstrap methodology and affect CI reliability.",
+    "The exact mathematical definition of 'average disruption percentile' in the paper (P06) is ambiguous: it could mean the mean of individual percentiles or the percentile of the mean raw score, and the code implements the latter (C12L02, C12L08)."
+  ]
+}
