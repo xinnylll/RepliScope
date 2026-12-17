@@ -1,0 +1,49 @@
+{
+  "registered_utc": "2026-12-17T18:03:08.974+00:00",
+  "baseline_commit": "0dec2aa13160da711c61830a934a787ac0c5bad0",
+  "scope": "One post-study end-to-end run on the same article panel. No repeated hidden tests or independent accuracy claim.",
+  "comparison": "runs/release/evidence",
+  "comparison_head": "3f925b97a7f1f4613509b95290127f73392283aad454847877463c234c460b43",
+  "release_program": "9fbc17d538566b9cd6bdd9f3e7f1cb84e1e1f55cc4557484ea1aa2c7336f0fc6",
+  "new_model": "qwen3.8-max-0902",
+  "baseline_model": "qwen3.8-flash",
+  "provider": "DashScope",
+  "temperature": 0,
+  "enable_thinking": false,
+  "attempts": 1,
+  "max_requests": 24,
+  "retries": "Only existing bounded CLI retries within this one attempt. Keep all outcomes, including a failure. No re-prompting, resampling or model substitution.",
+  "task_sha256": "b4e60060253242f652bf5c61a4d203790da07ce1ea3d68867270c513e392a4d9",
+  "seed": 3034972256,
+  "inputs": {
+    "wu.pdf": "8476df250699d11a961c4fe3ea8e876fed48e175f470d567e8403d573da0a89e",
+    "wu.ipynb": "35246f748b8daa56069e3d854a9d107a9b723a8154785faf554aef98ec4bedf7",
+    "papers.npy": "336195fc817c7fcb24ab2e2f48fec409c5cd46b500242bd8d74b390c0360520f"
+  },
+  "benchmark_sha256": "245568dfeff1ee0dbaf04eb25c38ab20d4814b29cc12d38b4f7a65a055f359e6",
+  "components_sha256": "aa02b29189e290a1e4ea8734bd3f587e78ee37f2ad939a304c19d09474017ed2",
+  "entrypoint": {
+    "run.py": "7236d6a10f44642ed3788d410feb02d1c6fc4621bb64727462599253d7aa943a",
+    "live.py": "5d4fc4677f23ead987ab7fe993e9bc2b6e22f9e827cff82a3632ee6616d7bf99",
+    "release.py": "8e2ba145921cd6587dc22d2dba90c0557ccabfd2d1f49460e427de3d60864352",
+    "publish_live.py": "e98952a678089bdf249100de0cc1a010e492a9c57c445d8bf6e2dd74173aa0b3"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pypdf": "6.21.4",
+    "openpyxl": "3.1.5",
+    "reportlab": "4.4.9"
+  },
+  "outcomes": [
+    "completion or last reached stage",
+    "response and schema-rejection counts",
+    "total tokens reported",
+    "primary MAE by metric and exact equality to release estimates",
+    "source labels and line IDs",
+    "diagnostic choice"
+  ],
+  "destination": "experiments/model_check/attempt_01",
+  "reason": "One additional model on the same panel after the original study. Keep the first outcome.",
+  "limits": "Developer-selected comparison after inspecting the original results. A local protocol commit records ordering. It is not a third-party timestamp."
+}
