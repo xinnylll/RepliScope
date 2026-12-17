@@ -1,0 +1,67 @@
+{
+  "protocol_sha256": "9b5c6998528f0f75d3ca0f4bed59e4154ec9f881426b02d84a7fc1157800ed2c",
+  "baseline": {
+    "model": "qwen3.8-flash",
+    "program": "9fbc17d538566b9cd6bdd9f3e7f1cb84e1e1f55cc4557484ea1aa2c7336f0fc6",
+    "head": "3f925b97a7f1f4613509b95290127f73392283aad454847877463c234c460b43",
+    "responses": 12,
+    "provider_tokens": 58031,
+    "structure_errors": 3,
+    "last_stage": "edited",
+    "citation_statistic": {
+      "status": "conflict",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ]
+    },
+    "disruption_order": {
+      "status": "unclear",
+      "evidence": [
+        "P06",
+        "C10L01",
+        "C12L02",
+        "C12L08"
+      ]
+    },
+    "diagnostic": "repeat_reference",
+    "series_count": 5,
+    "mae": {
+      "citations": 0.038139216474121086,
+      "disruption": 0.37099999999999794
+    }
+  },
+  "supplement": {
+    "model": "qwen3.8-max-0902",
+    "program": "c0d01df2a46c5a68ceb2e1c08d4ab369e3d25ea0c790c27cd9de825d01ada603",
+    "head": "cadc3992ba887806abcbf0a85d3cea087bf667d339774a53a609195535589a32",
+    "responses": 9,
+    "provider_tokens": 42764,
+    "structure_errors": 1,
+    "last_stage": "edited",
+    "citation_statistic": {
+      "status": "conflict",
+      "evidence": [
+        "P05",
+        "C12L03"
+      ]
+    },
+    "disruption_order": {
+      "status": "unclear",
+      "evidence": [
+        "P06",
+        "C12L02",
+        "C12L08",
+        "C10L01"
+      ]
+    },
+    "diagnostic": "repeat_reference",
+    "series_count": 6,
+    "mae": {
+      "citations": 0.038139216474121086,
+      "disruption": 0.37099999999999794
+    }
+  },
+  "same_primary_points": 20,
+  "total_primary_points": 20
+}
