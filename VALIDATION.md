@@ -1,5 +1,20 @@
 # Validation record
 
+## Reviewer edition
+
+The [formal run](runs/release/report/publication.json) remains the four-page CLI output. Its original runtime used the [archived wrapper](history/live_v1.py.txt). The supported CLI also accepts a [custom provider](providers.py) for new attempts. All modules in `scope/`, the prompts, the primary scoring code, the original ledgers and both original PDF receipts retain the bytes from the initial import.
+
+- We verified the pinned dependencies under 64-bit CPython 3.12.14 and 3.13.2 on Windows. The tests and offline study replay do not require a key. The full replay rebuilds the planning inputs from primary documents, recomputes the numeric series and regrades both hidden batches.
+- The [comparison protocol](experiments/model_check/protocol.json) was committed locally before the single Max attempt. The run reached its final edited event on the first attempt. Its nine distinct receipts contributed 42,764 reported tokens. The combined record contains **199 unique response IDs** and **987,420 reported tokens**. The original Flash totals below exclude this additional trial.
+- We reconstructed the same 200 random reference draws. All 20 interval endpoints match the stored values exactly. At four authors, offsets 64 and 198 were at or below the workbook point. The [distribution table](deliverables/reference_draws.csv) was derived after the original experiment. The main seed and estimate remain unchanged.
+- A local HTTP fixture replayed the twelve archived responses through the custom CLI. We checked all twelve outgoing messages against their original digests after accounting for model and transport fields. The entire pipeline reproduced the saved CSVs, then verified the new ledger and wire hashes. The fixture exercised transport only. It contributes zero scientific observations and no provider token counts. A remote third-party provider has not been independently tested.
+- Local acceptance checks covered malformed base URLs, missing credentials, model precedence, an unauthenticated loopback server, refusal of redirects, an HTTP 401, altered wire hashes and absence of secrets in logs. The original DashScope credential never went to the custom server.
+- We checked all seven evidence-guide sections and the twelve-call dialog in headless Chrome at widths of 390, 820, 1170, 1366 and 1600 pixels. The revised evaluation has seven pages. The combined PDF preserves every original page stream, with four CLI pages followed by seven evaluation pages.
+
+The Max trial head is `cadc3992ba887806abcbf0a85d3cea087bf667d339774a53a609195535589a32`. The protocol's raw SHA-256 is `9b5c6998528f0f75d3ca0f4bed59e4154ec9f881426b02d84a7fc1157800ed2c`. The [demo](https://github.com/xinnylll/RepliScope/releases/download/v1.1.0/RepliScope-Demo.mp4) is a separate release asset. Its SHA-256 is `e6a9e7e339274b1dd2a8de49a826c92a9dd97cf33890152614e3b80eb6a0a1b1`.
+
+## Original study
+
 The live backend, the original comparison and the two synthetic batches were exercised on 17 December 2026 UTC. Records are produced by the software itself. The event hashes and this document do not constitute third-party attestation.
 
 ## What was validated
@@ -9,7 +24,7 @@ The live backend, the original comparison and the two synthetic batches were exe
 - Ran 23 automated tests, including changed formula, tampered response, altered request, ledger truncation, early workbook access, unapproved program expression, matching of evidence IDs, finite-row equivalence and long report text.
 - Started the final CLI in the clean environment. A fresh provider context completed selection, audit, review, resolution, specification, locked execution, benchmark comparison, reference-draw check and a paginated English PDF. The release record spans 13:59:10 to 14:01:54 UTC. The recorded material hashes can be verified separately from the PDF.
 - Reran the complete study verifier in a separate copy with no provider key, no local request bodies and no synthetic input packets. The verifier regenerated the pre-comparison request hashes from pinned records, replayed every completed numerical study, reconstructed the two challenge batches, checked all 123 synthetic-request digests, and recomputed both sets of scores. This took roughly seven minutes on the validation machine. Historical incomplete attempts have no locked point estimates.
-- Exercised the evidence guide in Chromium at 390, 820, 1170, 1366 and 1600 pixels wide. Checked the audit instructions, stage and metric switches, click-throughs to challenge evidence and layout overflow. Reviewed the primary four-page report and five-page evaluation. The video decoded with a 1920 × 1080 H.264 stream, an English AAC audio stream and 55 embedded English subtitle entries matching the supplied SRT. Running time is approximately 3 minutes 25 seconds.
+- Exercised the original evidence guide in Chromium at 390, 820, 1170, 1366 and 1600 pixels wide. Checked the audit instructions, stage and metric switches, click-throughs to challenge evidence and layout overflow. Reviewed the original four-page report and the first five-page evaluation. The video decoded with a 1920 × 1080 H.264 stream, an English AAC audio stream and 55 embedded English subtitle entries matching the supplied SRT. Running time is approximately 3 minutes 25 seconds.
 
 ## Provider usage
 

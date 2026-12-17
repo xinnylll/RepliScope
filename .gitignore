@@ -17,6 +17,8 @@ __pycache__/
 .pytest_cache/
 local/
 scratch/
+# The original demo remains available as a release asset.
+deliverables/RepliScope-Demo.mp4
 *.log
 !experiments/responses/activity.log
 !experiments/wording_responses/activity.log

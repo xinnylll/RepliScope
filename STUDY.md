@@ -1,5 +1,7 @@
 # Experiments and version history
 
+**Start with [the unedited CLI report](runs/release/report/RepliScope-Fig2a.pdf).** The first Git commit imports a completed project. The [history directory](history/) preserves earlier wrappers, the original [CLI code](history/live_v1.py.txt) and selected terminal transcripts. The [run ledgers](runs/) preserve the actual development attempts. Their hashes provide local consistency checks. They do not establish an independent timestamp.
+
 ## Which record answers which question?
 
 | Directory | What happened |
@@ -7,16 +9,61 @@
 | `runs/original` | First staged live development run. The model found the citation discrepancy and initially misread an inactive helper for disruption. The referee and resolution outputs survive. A program revision occurred before locking. |
 | `runs/confirmation` | First unattended attempt. Stopped before scoring on invalid evidence identifiers. |
 | `runs/unattended` | Retried with an explicit set of allowed source IDs. Stopped before locking because the generated filter compared a numeric column with None. |
-| `runs/integrated` | First complete unattended run. This is the prespecified full-system arm for the natural comparison and the basis of the main study report and viewer. |
+| `runs/integrated` | First unattended completion, used for the natural comparison, earlier study edition and viewer. The control protocol was written after this result was known. |
 | `experiments/natural` | The static and one-call controls use the same material digests, task and executor. They were run after the integrated system. The two controls were planned prospectively. The system run was already known. |
 | `experiments/challenge`, `responses`, `results` | Twenty counterfactual inputs, evaluation receipts and scores. The checker can reconstruct omitted input packets from the public material. |
 | `experiments/wording*` | A post-hoc sensitivity analysis. One sentence was clarified without changing the agent, implementation, labels or scoring function. |
 | `runs/cli/evidence` | Clean environment attempt. The program again emitted an unsupported redundant null check. No benchmark was opened. |
 | `runs/recovered` | Copied that failed history without overwriting it, checked an equivalent predicate across all rows, then completed the scientific computation. Long evidence was republished using a flowing layout. |
 | `runs/final_cli` | The old draft layout overflowed after the model returned its last answer. The complete sealed evidence was republished without calling the model again. |
-| `runs/release` | Direct paginated output from the current CLI in one invocation. The model made its own decisions, including three generic format retries. |
+| `runs/release` | Formal CLI output in one invocation. The validator returned three invalid ID lists. The model revised its answers. A separate editorial retry followed scoring. |
+| `experiments/model_check` | One subsequent Max run recorded under the same CLI as the release. Its results stay separate from the original natural and hidden comparisons. |
 
 The frozen scientific modules remain unchanged across the controls and hidden tasks. Compatibility and publication changes are separate from the measured comparison. No numerical result was selected by trying seeds. A separate run can choose different sensitivity formulas. See `history/` for the earlier integration wrappers and selected terminal output.
+
+## How the two original reports relate
+
+| | [Formal CLI run](runs/release/report/publication.json) | [Study edition](deliverables/fig2a/publication.json) |
+|---|---|---|
+| Program ID | `9fbc17d5` | `74b73bbd` |
+| Purpose | End-to-end release demonstration | Original comparison and evidence viewer |
+| Model responses | 12 | 9 |
+| Uncertainty about disruption wording | Recorded as unclear | Flagged by the agent, treated as ambiguous in evaluation |
+| Report generator | [publish_live.py](publish_live.py) | [scope/publication.py](scope/publication.py) |
+
+Each program identifier is a prefix of the hash of the complete locked record, which includes the assessment digest, model-authored decisions and previous event. The five numerical expressions, filter, input files and seed agree. The stored estimates, comparisons and reference-check CSV files match byte for byte. The verifier independently checks the original PDF receipts and rebuilds their text.
+
+## What changed during the 12 calls
+
+The [event log](runs/release/evidence/events.jsonl#L3-L51) and the [evaluation, page 4](deliverables/RepliScope-Experiments.pdf#page=4) show the order. The first model call selected the three resources. The validator returned calls [02](runs/release/evidence/responses/02.json), [03](runs/release/evidence/responses/03.json) and [06](runs/release/evidence/responses/06.json) because profile fields appeared in lists reserved for document line IDs. Feedback supplied the error and the allowed IDs. It did not supply a conclusion.
+
+[Call 04](runs/release/evidence/responses/04.json) passed the ID check while giving P05 and C12L03 both agreement and conflict labels. [Call 05](runs/release/evidence/responses/05.json) traced the plotted variable. [Call 07](runs/release/evidence/responses/07.json) kept the citation conflict and changed the disruption reading to unclear. Call 08 specified the program. The executor sealed it at 14:00:36.419 UTC, saved the estimates at 14:01:33.582 and opened the workbook at 14:01:33.588. The developer had already seen the target worksheet. The six-millisecond separation is an event-order check only.
+
+Call 09 requested the reference diagnostic. Calls 10–12 drafted and edited the prose. The [editor check](scope/editor.py) rejected bootstrap wording in the uncertainty paragraph of call 11. The final draft still overstated what the diagnostic could exclude. The report therefore describes the range directly from the saved values. A structure check cannot validate a scientific conclusion.
+
+## Four-author diagnostic
+
+For 3,556,098 four-author articles, the locked estimate is 58.68 and the workbook reports 57.70. The exercise below uses the original reference sample size of 10,000 and the same offsets 1–200 from seed 3034972256. It reuses the original group means. The main estimate and seed remain fixed.
+
+- The [recorded diagnostic](runs/release/evidence/draw_check.csv) places nine of the ten publisher values within their pointwise central 95% ranges. At four authors the range is 57.77875–59.79075. The source falls 0.07875 below the lower endpoint.
+- The [draw-by-draw replay](deliverables/reference_draws.csv) contains two ranks at or below 57.70, **57.45** at offset 64 and **56.97** at offset 198. A rare draw is possible under the recorded procedure. These are descriptive counts from a group selected for its largest error across ten sizes. They do not constitute a formal significance test.
+- The full-reference alternative yields 58.793965, leaving a residual of +1.093965. The model's plot bootstrap instead varies rows within the team group and yields a wider 56.86–61.18 interval. Those bands answer a different question.
+- The authors' exact draw, row-level snapshot and reference-pool membership are unknown. Candidate explanations include a rare draw, a revision to the underlying release, or a different eligible reference pool. The workbook alone cannot distinguish them. Checking the latter two requires versioned rows or a sampling log.
+
+## A single post-study model comparison
+
+We saved a [one-attempt protocol](experiments/model_check/protocol.json) in commit `ca5c3a9` and retained the first result in `8242a60`. The run used the [Qwen3.8-Max snapshot](https://help.aliyun.com/zh/model-studio/qwen3-8-max) with the same question, input bytes, harness, seed, temperature and budget used by the release. The published Flash run remained the reference. Each model received its own prior outputs during review. No test key, stored answer or human assessment entered the new context.
+
+| [Recorded outcomes](experiments/model_check/comparison.json) | Flash release | Max supplement |
+|---|---:|---:|
+| Responses | 12 | 9 |
+| Source ID checks rejected | 3 | 1 |
+| Provider-reported tokens | 58,031 | 42,764 |
+| Candidate curves | 5 | 6 |
+| Citation MAE | 0.038139 | 0.038139 |
+| Disruption MAE | 0.371000 | 0.371000 |
+
+Both marked P05/C12L03 as a conflict, left the order of disruption operations unclear and selected the reference diagnostic. The [Max specification](experiments/model_check/attempt_01/evidence/proposal.json) included one additional calculation of individual ranks against a sampled reference. Both runs returned identical primary values at full precision. The [supplemental PDF](experiments/model_check/attempt_01/report/RepliScope-Fig2a.pdf) preserves the actual output. This single comparison cannot rank the models. Max was never run on the hidden cases.
 
 ## Scientific decisions
 
@@ -59,8 +106,10 @@ The [precommitted grading rules](evaluation/PROTOCOL.md) score the presence and 
 
 ```text
 python -m scope.publication runs/integrated local/study-report
+python -m design.diagnostic --data cache --out local/reference_draws.csv
 python -m design.study local/evaluation.pdf
 python -m design.collect cache
+python -m design.packet local/RepliScope-Review.pdf
 python design/workflow.py local/workflow.html
 ```
 
