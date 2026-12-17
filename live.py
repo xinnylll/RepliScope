@@ -6,7 +6,8 @@ No legacy fixed-height draft is required for a new run.
 """
 from pathlib import Path
 from scope.record import Record,load,filehash,digest
-from scope.pipeline import components,versions,Structured
+from scope.pipeline import components,versions
+from providers import agent_for,verify_transport
 from scope.materials import packet,manifest,raw,task,SOURCE
 from scope.discovery import discover
 from scope.review import review
@@ -22,9 +23,14 @@ from release import lower,stopped,restore_parent,check as historical
 from publish_live import emit
 
 
-def runtime():
-    return {s:filehash(Path(__file__).with_name(s)) for s in
-            ("run.py","live.py","release.py","publish_live.py")}
+def runtime(archived=False):
+    root = Path(__file__).resolve().parent
+    paths = {name: root / name for name in ("run.py", "live.py", "release.py", "publish_live.py")}
+    if archived:
+        paths["live.py"] = root / "history" / "live_v1.py.txt"
+    else:
+        paths["providers.py"] = root / "providers.py"
+    return {name: filehash(path) for name, path in paths.items()}
 
 
 def live_run(args,evidence):
@@ -32,7 +38,7 @@ def live_run(args,evidence):
     if args.recover:
         rec=restore_parent(args.recover,evidence)
         job=load(rec.root/"job.json")['task']
-        agent=Structured(rec,model=next(e['model'] for e in rec.events if e['action']=='send'),limit=24)
+        agent=agent_for(rec,model=next(e['model'] for e in rec.events if e['action']=='send'),limit=24)
         resolved=load(rec.root/'assessment.json')
         plan=None
     else:
@@ -45,7 +51,7 @@ def live_run(args,evidence):
         rec=Record(evidence,create=True)
         rec.emit("start",inputs=SOURCE,components=components(),versions=versions(),parent=parent,distribution=runtime())
         job=task(args.question)
-        agent=Structured(rec,model=args.model,limit=24)
+        agent=agent_for(rec,model=args.model,limit=24)
         first=discover(rec,agent,job,docs)
         notes=review(rec,agent,job,docs,first)
         resolved=settle(rec,agent,job,docs,notes)
@@ -88,8 +94,11 @@ def check(source,data=None,private=False):
     require([a for a in actions if a in stages]==stages and actions[-1]=='edited',"Incomplete live sequence")
     require(rec.events[0]["components"]==components() and rec.events[0]["inputs"]==SOURCE,"Frozen components changed")
     for e in rec.events:
-        if 'distribution' in e:require(e["distribution"]==runtime(),"CLI components changed")
+        if 'distribution' in e:
+            original = "providers.py" not in e["distribution"]
+            require(e["distribution"]==runtime(archived=original),"CLI components changed")
     calls,replies,private_count=check_calls(rec,private)
+    verify_transport(rec,calls)
     program=linkage(rec,calls,replies)
     plan=assert_locked(rec)
     require(plan['task']==load(rec.root/'job.json')['task'] and plan['seed']==int(digest(plan['task'])[:8],16),"Specification drift")
