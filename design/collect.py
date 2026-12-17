@@ -5,7 +5,28 @@ from pathlib import Path
 from scope.record import Record,load,digest
 from scope.materials import sources
 from .study import stats
+from .diagnostic import check as check_draws
+from evaluation.supplement import comparison
 import sys
+
+
+def release_trace():
+    rec=Record("runs/release/evidence")
+    rec.check()
+    calls=[]
+    milestones={}
+    for e in rec.events:
+        action=e['action']
+        if action=='send':
+            calls.append(dict(number=e['call'],label=e['label'],time=e['at'][11:19],
+                              feedback='format_feedback' in e['fields'],error=''))
+        elif action=='receive':
+            calls[-1]['time']=e['at'][11:19]
+        elif action=='structure_error':
+            calls[-1]['error']=e['error']
+        elif action in ('locked','computed','benchmark_access'):
+            milestones[action]=e['at'][11:23]
+    return dict(calls=calls,times=milestones,models=comparison())
 
 
 def gather(data):
@@ -64,6 +85,7 @@ def gather(data):
                 cases.append(line)
         sets.append({"rows":cases,"summary":load(home/'summary.json')['arms']})
     return {"events":rows,"model":audit['model'],"head":r.head,"controls":controls,
+            "release":release_trace(), "fourLow":len(check_draws()[4]['offsets']),
             "samples":read("estimates")['display_rows'],"diagnostic":read("diagnostics"),
             "article":doc["P05"],"source":{k:impl[k] for k in ('C12L03','C12L06','C13L09')},
             "stages":[next(f for f in v["findings"] if 'P05' in f['evidence'] and 'C12L03' in f['evidence']) for v in audits],

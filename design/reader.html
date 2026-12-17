@@ -45,10 +45,24 @@ td.at{cursor:pointer}td.at:hover{background:var(--light)}.cell{display:inline-bl
 @media(max-width:1080px){.grid{grid-template-columns:1fr!important;gap:22px}.lead{font-size:17px}h1{font-size:38px}header small{display:none}nav{gap:25px}td,th{font-size:15px}section{min-height:auto}.scroll table{min-width:670px}}
 @media(max-width:600px){body{font-size:16px}header{height:70px;gap:9px}.logo{font-size:21px}.logo i b{width:4px}.logo i{gap:2px}.launch{font-size:13px;padding:8px 10px}header .soft{display:none}section{padding-top:23px}h1{font-size:32px}h2{font-size:27px}.event{font-size:14px;grid-template-columns:22px minmax(0,1fr) 92px;padding:11px 6px}.event time{font-size:12px}.event.selected{padding-left:2px}.aside{padding:19px}footer{flex-wrap:wrap}.segment button{padding:6px 9px}.row{gap:5px}nav button{padding-top:12px;padding-bottom:11px}code{font-size:14px}.quote{font-size:19px}.compact td{font-size:15px}dialog{padding:20px}}
 @media(min-width:1450px) and (max-height:940px){section{padding-top:25px;min-height:580px}.lead{margin-bottom:20px;max-width:1180px}.event{font-size:18px;padding-top:10px;padding-bottom:10px}header{height:75px}.banner{padding-top:12px;padding-bottom:12px}}
+.trace tr.rejected td:last-child{color:#9c3917;font-weight:600}
+.trace tr.revised td:last-child{color:var(--teal);font-weight:600}
+@media(max-width:740px){
+  .scroll table.trace,.trace tbody{display:block;min-width:0;width:100%}
+  .trace thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .trace tr{display:grid;grid-template-columns:30px 84px 1fr;border-bottom:1px solid var(--line);padding:9px 0}
+  .trace td{border:0;white-space:normal;padding:2px;font-size:14px;overflow-wrap:anywhere}
+  .trace td:first-child{font-weight:700;color:var(--teal)}
+  .trace td:last-child{grid-column:2 / 4}
+  .trace tr.rejected{background:#fff6ef}
+  .scroll table.compact{min-width:0}
+  .compact td,.compact th{padding:9px 4px;font-size:13px}
+  .compact button{font-size:14px}
+}
 </style></head>
 <body>
-<header><div class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>RepliScope</div><small>Figure 2a &nbsp; / &nbsp; Recorded run</small>
-<a class="push launch" href="fig2a/RepliScope-Fig2a.pdf">English report ↗</a>
+<header><div class="logo"><i aria-hidden="true"><b></b><b></b><b></b></i>RepliScope</div><small>Fig. 2a &nbsp; / &nbsp; Comparison run</small>
+<a class="push launch" href="../runs/release/report/RepliScope-Fig2a.pdf">Main CLI report ↗</a>
 <button type="button" class="soft" onclick="instructions()">Inspect prompt</button></header>
 <main><nav aria-label="Evidence chapters"></nav><section id="main" aria-live="polite"></section></main>
 <footer><span>Recorded study &nbsp; / &nbsp; Wu, Wang &amp; Evans (2019) &nbsp; · &nbsp; Article panel only</span>
@@ -75,10 +89,20 @@ $('#next').textContent=(tab===titles.length-1?'Return to log':titles[tab+1])+' �
 let a=$('nav .active');$('nav').scrollLeft=Math.max(0,a.offsetLeft-$('nav').offsetLeft-20)
 }
 function setIndex(i){idx=i;draw()}
+function showRelease(){
+const r=D.release,t=r.times,m=r.models
+const rows=r.calls.map(c=>'<tr class="'+(c.error?'rejected':c.feedback?'revised':'')+'"><td>'+c.number+'</td><td>'+c.time+'</td><td>'+esc(c.label.replaceAll('_',' '))+'</td><td>'+esc(c.error||(c.feedback?'Revised after feedback':'Recorded'))+'</td></tr>').join('')
+dlg('CLI run log','<p>The main report comes from program <code>'+m.baseline.program.slice(0,8)+'</code>. This viewer replays the earlier comparison program <code>'+D.digest.slice(0,8)+'</code>. Their numerical results are identical.</p>'+
+'<p>The validator rejected three source ID lists. Call 04 passed the ID check but gave the same citation rule two labels. The referee and resolution fixed that inconsistency. Call 12 follows a separate editing check.</p>'+
+'<div class="scroll"><table class="trace"><thead><tr><th>Call</th><th>Reply UTC</th><th>Stage</th><th>Outcome</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+'<p class="well">Lock '+t.locked+' UTC · Estimates saved '+t.computed+' · Workbook opened '+t.benchmark_access+'</p>'+
+'<p>The single Max comparison reproduced all '+m.same_primary_points+' primary values and flagged the same citation conflict. The hidden cases used Flash only.</p>'+
+'<p><a href="RepliScope-Experiments.pdf#page=4">Review timeline ↗</a> &nbsp; · &nbsp; <a href="fig2a/RepliScope-Fig2a.pdf">Earlier comparison report ↗</a></p>')
+}
 function log(){
 let timeline=D.events.filter(x=>['intake','discovered','reviewed','resolved','locked','computed','benchmark_access','compared','diagnosed'].includes(x.key))
 let active=timeline[idx]
-return title('When did the agent see the reference values?','The model read the caption, notebook code and input profile. The estimates were saved before the comparison workbook opened.')+
+return title('When did the agent see the reference values?','This viewer replays the comparison run ('+D.digest.slice(0,8)+'). Both runs saved estimates before opening the workbook. <button class="btnlink" onclick="showRelease()">Inspect the 12-call CLI run ↗</button>')+
 '<div class="grid" style="grid-template-columns:1.08fr 1fr"><div class="paper"><div class="row" style="margin:0 14px 12px"><small>Selected events</small><small>17 Dec 2026 &nbsp; / &nbsp; UTC</small></div>'+
 timeline.map((x,i)=>'<button onclick="setIndex('+i+')" class="event '+(idx===i?'selected':'')+'"><span class="mono">'+pad(i+1)+'</span><span>'+x.title+'</span><time>'+x.time+'</time></button>').join('')+
 '</div><aside class="aside"><div class="row"><small>'+D.model+'</small>'+badge(idx>=6?'Reference open':'Reference closed',idx<6)+'</div><h2 style="margin-top:20px">'+active.title+'</h2><p>'+esc(active.text)+'</p>'+
@@ -115,15 +139,16 @@ return out+'<text x="300" y="269" text-anchor="middle">Authors per article</text
 function points(){
 let rows=D.points.points.filter(x=>x.metric===met&&x.role==='primary'),r=rows[chosen-1],d=D.diagnostic.points[chosen-1]
 let note=met==='disruption'?'With 200 new draws, the middle 95% ranged from '+d.p025.toFixed(2)+' to '+d.p975.toFixed(2)+'. The source lies '+(d.inside?'inside':'outside')+' that range.':'The smallest groups do not follow a steady increase. The count falls from two to three authors.'
+if(met==='disruption'&&Number(chosen)===4)note+=' '+D.fourLow+' draws were at or below 57.70. A rare draw remains possible.'
 return '<div class="row"><div>'+title('How far apart are the curves?')+'</div>'+segment(['Disruption','Citations'],met==='citations'?1:0,'metric')+'</div>'+
 '<div class="grid" style="margin-top:15px"><div><h3>'+(met==='disruption'?'Disruption percentile':'Citations per article')+'</h3><span class="softline">○ &nbsp; Publisher points &nbsp;&nbsp;&nbsp; ● &nbsp; Recomputed curve</span>'+chart(rows)+'<div class="banner" style="margin-top:8px"><b>'+chosen+' author'+(chosen===1?'':'s')+' &nbsp; · &nbsp; '+n(r.n)+' articles</b><br>'+note+'</div></div>'+
 '<div class="scroll"><table class="compact"><thead><tr><th>Authors</th><th class="num">Source</th><th class="num">Recomputed</th><th class="num">Error</th></tr></thead><tbody>'+rows.map(a=>'<tr class="'+(a.team===chosen?'hi':'')+'" onclick="selectRow('+a.team+')"><td class="at"><button>'+a.team+'</button></td><td class="num">'+a.source.toFixed(3)+'</td><td class="num">'+a.estimate.toFixed(3)+'</td><td class="num">'+(a.delta>0?'+':'')+a.delta.toFixed(3)+'</td></tr>').join('')+'</tbody></table><p class="well">Select a team size to inspect its difference. Error is the estimate minus the source value.</p></div></div>'}
 function control(){
-return title('The rule program tied the agent.','The no-LLM comparator traces the notebook’s active reductions and checks literal wording. All three approaches used the same inputs and numerical engine.')+
+return title('All three methods matched on the 20 points.','The developers built the parser for this notebook after seeing the original result. All three approaches used the same inputs and numerical engine.')+
 '<div class="scroll"><table><thead><tr><th>Approach</th><th class="num">Calls</th><th class="num">Tokens</th><th class="num">Citation MAE</th><th class="num">Disruption MAE</th><th>Citation status</th></tr></thead><tbody>'+
 D.controls.map((q,i)=>'<tr><td><button class="btnlink" onclick="arm('+i+')">'+q.title+' ↗</button></td><td class="num">'+q.calls+'</td><td class="num">'+n(q.tokens)+'</td><td class="num">'+q.mae.citations.toFixed(3)+'</td><td class="num">'+q.mae.disruption.toFixed(3)+'</td><td>'+badge(q.flag.status,q.flag.status==='conflict')+'</td></tr>').join('')+
 '</tbody></table></div><div class="grid" style="margin-top:32px"><div class="paper"><h3>Same numerical accuracy</h3><p>All 20 primary points match across approaches. The model contributed alternative interpretations, a source audit and a diagnostic. The rules also found the citation mismatch.</p></div>'+
-'<div class="paper"><h3>Why the status matters</h3><p>The one-call explanation identifies the difference, yet its label says “agrees.” A downstream filter would lose that warning. Inspect each approach above.</p></div></div><p class="well">The full run includes writing and diagnostics. The controls compare point estimates. Token bills cover different amounts of work.</p>'}
+'<div class="paper"><h3>Why the status matters</h3><p>The one-call explanation identifies the difference, yet its label says “agrees.” A downstream filter would lose that warning. Inspect each approach above.</p></div></div><p class="well">Rules passed 18 of 20 hidden cases. The reviewed agent passed 16 and found both paraphrased conflicts the rules missed. Review cut false alarms from ten clean cases to one.</p>'}
 function arm(i){dlg(D.controls[i].title,'<pre>'+esc(JSON.stringify(D.controls[i].flag,null,2))+'</pre>')}
 function setVariant(k){variant=k;draw()}
 function evidence(pair,positive){

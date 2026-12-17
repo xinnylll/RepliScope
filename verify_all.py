@@ -175,6 +175,29 @@ def publication():
     print("PASS  publication facts and PDF reproduction")
 
 
+def review_files(data):
+    """Verify reviewer-facing artifacts independently of the scientific runs."""
+    from design.study import make
+    from pypdf import PdfReader
+    root = Path("deliverables")
+    with TemporaryDirectory() as folder:
+        rebuilt = Path(folder) / "evaluation.pdf"
+        make(rebuilt)
+        published = root / "RepliScope-Experiments.pdf"
+        if filehash(rebuilt) != filehash(published):
+            def content(path):
+                return [(p.extract_text(), [a.get_object()["/A"]["/URI"]
+                         for a in p.get("/Annots", [])]) for p in PdfReader(path).pages]
+            require(content(rebuilt) == content(published), "Evaluation text or links changed")
+    if data:
+        from design.collect import gather
+        template = Path("design/reader.html").read_text(encoding="utf-8")
+        payload = json.dumps(gather(data),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+        recorded = (root / "RepliScope-Evidence.html").read_text(encoding="utf-8")
+        require(template.replace('@@DATA@@', payload) == recorded, "Offline evidence guide changed")
+    print("PASS  evaluation PDF" + (" and reconstructed evidence guide" if data else ""))
+
+
 def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument("--data",help="also reconstruct model input digests and rerun every numerical program")
@@ -189,6 +212,16 @@ def main():
     challenge(p.data,p.private)
     challenge(p.data,p.private,True)
     installations(p.data,p.private)
+    from evaluation.supplement import verify as verify_supplement
+    from design.diagnostic import check as check_draws
+    verify_supplement(p.data, p.private)
+    for name in ("estimates.json", "comparison.json", "draw_check.csv"):
+        require(filehash(Path("runs/integrated") / name) ==
+                filehash(Path("runs/release/evidence") / name), "Run crosswalk changed: " + name)
+    four = check_draws(cache=p.data)[4]
+    print("PASS  original and release tables match. Four-author draws at or below source:",
+          len(four["offsets"]), "of", len(four["values"]))
+    review_files(p.data)
     print("PASS  complete study verification. No provider access.")
 
 
