@@ -1,14 +1,27 @@
-# RepliScope · Fig. 2a
+# RepliScope · Reproducing team size and scientific disruption
 
 ## Start here
 
-**The agent found a median–mean conflict before scoring. In 20 hidden synthetic cases, notebook rules passed 18 and the reviewed agent passed 16.**<br>
-[Main CLI report · 9fbc17d5](runs/release/report/RepliScope-Fig2a.pdf) · [Agent evaluation](deliverables/RepliScope-Experiments.pdf) · [Combined PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Review.pdf)<br>
-[Read the evidence on GitHub](REVIEW.md) · [Download the interactive reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) and open it offline.<br>
-[Watch the narrated demo · 3 min 25 s](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Demo.mp4) · [English captions](deliverables/RepliScope-Demo.en.srt)<br>
-[Four agent decisions](#four-agent-decisions) · [Verify or rerun](REPRODUCE.md) · [Project ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.2.0.zip) · [中文说明](使用说明.md)
+**Larger teams score lower on disruption in all six fitted citation groups. How much lower depends on what gets ranked.**<br>
+[Main report · 11 pages](deliverables/study/RepliScope-Report.pdf) · [中文说明](使用说明.md) · [Verify or rerun](REPRODUCE.md)<br>
+[Fig. 2a · Ranking sensitivity](deliverables/study/fig2a/RepliScope-Fig2a.pdf#page=5) · [Fig. 3a · All 60 errors](runs/fig3a/evidence/point_errors.csv)<br>
+[What the model caught and missed](FIG3A.md) · [Its first diagnostic request about two outliers](runs/fig3a/evidence/tools/t4_decision.json)<br>
+[Fig. 2a decisions](#four-agent-decisions) · [Controls and hidden tests](REVIEW.md) · [Evaluation PDF](deliverables/RepliScope-Experiments.pdf)
 
-## What did the agent add?
+## Two questions, one article table
+
+The runs use 23,573,988 articles with one through ten authors from the authors' 24,174,022-row W table. Both use precomputed disruption scores. The developers saw pilot results. Each run saved its own program and estimates before opening the comparison worksheet. The results describe associations in this dataset.
+
+| Panel | What the model chose | What the measurements support |
+|---|---|---|
+| [2a](deliverables/study/fig2a/RepliScope-Fig2a.pdf) | Competing citation definitions and disruption formulas | Both full-reference curves decline. The gap between one and ten authors is **49.70** points for the rank of the group mean and **5.31** for the mean of individual ranks. |
+| [3a](deliverables/study/fig3a/RepliScope-Fig3a.pdf) | Selected 12 notebook cells, wrote six predicates and an estimator, then requested tests | Mean absolute error is **0.894** points. Endpoint gaps increase from **5.91** to **76.78** across citation groups. Fifty of 54 adjacent steps decline. |
+
+The Fig. 3a reviewer flagged both largest residuals, requested 200 reference draws and tried a median. The median worsened overall error. The final answer overstated coverage and misread the palette. [Independent checks](FIG3A.md#which-claims-held-up) correct these mistakes and document a third discrepancy. The model missed a separate pilot finding. A change of model and workflow between panels prevents a controlled comparison of the two versions.
+
+Run `python -m study.check` for the stored evidence. Add `--data cache` with the [pinned inputs](REPRODUCE.md) to rebuild all 28 requests and both primary runs offline. The [report command](study/bind_study.py) combines the original Fig. 2a pages, the sensitivity analysis and a reviewed Fig. 3a section. Model answers remain intact in each ledger.
+
+## What did the Fig. 2a agent add?
 
 In [Wu, Wang & Evans (2019)](https://doi.org/10.1038/s41586-019-0941-9), the caption specifies **median citations** (p. 380, P05). The notebook computes the **mean** (cell 12, line 3) and plots it (cell 13, line 9). The agent cited both sources and wrote both calculations. Mean absolute error across ten published points was **0.038** for the mean and **14.705** for the median.
 
@@ -37,9 +50,11 @@ At four authors, disruption was **58.68** versus **57.70** published. Only two o
 
 ## Verify offline
 
-Run `python replay.py` in the extracted repository. Standard Python checks the file inventory, recalculates point errors and regrades both batches. With [pinned inputs and dependencies](REPRODUCE.md), `python replay.py --data cache` rebuilds all 12 requests, reruns the calculations and regenerates the PDF using recorded answers. Neither command calls a provider.
+Run `python replay.py` to check the original Fig. 2a study and regrade its two hidden-test batches. The [offline reader](deliverables/RepliScope-Evidence.html) covers Fig. 2a only. The [Fig. 3a index](FIG3A.md) links directly to decisions, tool results, failed queries and corrections.
 
 ## History
+
+- [fig3a](runs/fig3a/) contains one continuous 16-response experiment. [fig3a-initial](runs/fig3a-initial/) preserves its stopped four-response prefix. The first four requests were reused exactly once, with a documented [validator revision](protocols/fig3a-revision.json) before locking. The [original CLI transcript](runs/fig3a/report/RepliScope-Fig3a.pdf) includes unchecked model claims. Use the [reviewed edition](deliverables/study/fig3a/RepliScope-Fig3a.pdf) for results.
 
 - [release](runs/release/) is the formal CLI run and reader default. The demo follows the earlier [integrated](runs/integrated/) comparison (`74b73bbd`). Their logs differ. Their numerical tables match byte for byte. [One Max run](experiments/model_check/comparison.json) matched all 20 primary points.
 - [original](runs/original/), [confirmation](runs/confirmation/) and [unattended](runs/unattended/) document development and early stops.

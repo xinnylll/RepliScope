@@ -1,0 +1,42 @@
+{
+  "kind": "post-run verification of renderer behavior",
+  "cell": 21,
+  "line": 2,
+  "notebook": "35246f748b8daa56069e3d854a9d107a9b723a8154785faf554aef98ec4bedf7",
+  "matplotlib": "3.10.7",
+  "name": "summer_r",
+  "slots": 7,
+  "entries": [
+    {
+      "index": 1,
+      "hex": "#d4ea66",
+      "luminance": 0.737342
+    },
+    {
+      "index": 2,
+      "hex": "#aad466",
+      "luminance": 0.568427
+    },
+    {
+      "index": 3,
+      "hex": "#80bf66",
+      "luminance": 0.428806
+    },
+    {
+      "index": 4,
+      "hex": "#55aa66",
+      "luminance": 0.316401
+    },
+    {
+      "index": 5,
+      "hex": "#2a9566",
+      "luminance": 0.22878
+    },
+    {
+      "index": 6,
+      "hex": "#008066",
+      "luminance": 0.162675
+    }
+  ],
+  "documentation": "https://matplotlib.org/stable/gallery/color/colormap_reference.html"
+}

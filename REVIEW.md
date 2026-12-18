@@ -1,5 +1,7 @@
 # Check the evidence for Fig. 2a
 
+The [two-panel report](deliverables/study/RepliScope-Report.pdf) adds a [sensitivity analysis](deliverables/study/fig2a/Sensitivity.pdf) derived from S4 and S5 and a [separate Fig. 3a experiment](FIG3A.md). The evidence below concerns the earlier Fig. 2a study.
+
 [Formal report](runs/release/report/RepliScope-Fig2a.pdf) · [Interactive reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) · [Replay instructions](REPRODUCE.md) · [Home](README.md)
 
 **The notebook’s mean reproduces the published citation points closely.** The mean absolute error is 0.038 citations for the mean and 14.705 for the caption’s median. All three methods in the original comparison produced the same primary estimates. The agent’s contribution lies in tracing and testing competing readings. [Compare all points](runs/release/evidence/point_errors.csv)

@@ -1,12 +1,22 @@
 # Validation record
 
-## Offline reader and replay
+## Two-panel study
+
+The [main report](deliverables/study/RepliScope-Report.pdf) is assembled from receipts. The [Fig. 3a evidence index](FIG3A.md) separates successful tests from rejected claims and identifies the single pre-lock validator revision. Checks performed for this edition include the following.
+
+- Python 3.12.14 and 3.13.2 passed 48 tests, including the earlier 32. The additional tests exercise synthetic grouping and keyed scoring, restricted queries, isolation of the second review, exact continuation of the interrupted prefix, tampering, offline replay, small enumerated sampling distributions and the final report's page text.
+- Both interpreters reconstructed the same 16 Fig. 3a requests without the private payload directory. The original Fig. 2a replay matched its 12 requests, raw outputs and PDF. The earlier control and synthetic studies also passed full verification.
+- [Independent regrouping](study/independent.py) used citation quantiles, NumPy digitization and SciPy percentile ranks. All 60 keys, article counts, means, estimates and worksheet values matched. The group-mean tolerance was 1e-14 and the rank tolerance was 1e-10.
+- The [conditional sampling check](study/audit.py) matched SciPy 1.16.3 for both tails of all cells. The [color check](study/palette.py) used Matplotlib 3.10.7 and the literal arguments in notebook cell 21. These dependencies are optional for ordinary replay.
+- The Fig. 3a source audit stopped before locking. The new version retained every request in the stopped record. The agent selected the same 12 cells only once. It sent 16 requests in total, including the first four. Hashes are local consistency evidence. They cannot establish blind discovery.
+
+## Earlier Fig. 2a reader and replay
 
 The formal CLI PDF, study PDF, evaluation appendix and all scientific ledgers retain their earlier bytes. The [interactive reader](deliverables/RepliScope-Evidence.html) opens on `9fbc17d5`. The [review index](REVIEW.md) links to the corresponding events and raw responses.
 
 - Replayed the formal run (12 requests), the earlier comparison (9) and the single Max supplement (9) with the original data and no provider. All 30 reconstructed requests matched, including post-score requests. The three regenerated PDFs matched the original publication files byte for byte on the test machine.
 - Checked `python -S replay.py` without third-party packages. It regraded both closed batches against their committed keys. These are two views of the same 20 case designs.
-- The Python suite now includes 32 tests, including a byte check of the [case chart](deliverables/RepliScope-Cases.svg). Added failures for altered request text, mismatched stage, changed receipt bytes, out-of-order events, modified comparisons and an existing output path. A network-blocked test exercises the original selection request.
+- The Fig. 2a suite included 32 tests, including a byte check of the [case chart](deliverables/RepliScope-Cases.svg). Added failures for altered request text, mismatched stage, changed receipt bytes, out-of-order events, modified comparisons and an existing output path. A network-blocked test exercises the original selection request.
 - [Browser checks](tests/reader.cjs) ran with networking disabled in headless Chrome at widths of 320, 390, 768, 820, 1024, 1170, 1366 and 1600 pixels. They exercised all eight sections, keyboard and pointer input, model switches, point details, case filters and partner selection. Cross-checks covered all 30 response texts, 16 expressions across runs, 40 packet views and 120 method views. A detached HTML copy also opened offline.
 - Replaying stored answers consumes no tokens and adds no observations. A successful replay cannot independently attest to who produced the archive.
 

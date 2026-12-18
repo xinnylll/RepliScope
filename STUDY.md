@@ -1,11 +1,16 @@
 # Experiments and version history
 
-**Start with [the unedited CLI report](runs/release/report/RepliScope-Fig2a.pdf).** The first Git commit imports a completed project. The [history directory](history/) preserves earlier wrappers, the original [CLI code](history/live_v1.py.txt) and selected terminal transcripts. The [run ledgers](runs/) preserve the actual development attempts. Their hashes provide local consistency checks. They do not establish an independent timestamp.
+**Start with [the two-panel report](deliverables/study/RepliScope-Report.pdf).** The first Git commit imports the Fig. 2a project. The [history directory](history/) preserves earlier wrappers, the original [CLI code](history/live_v1.py.txt) and selected terminal transcripts. The [run ledgers](runs/) preserve the actual development attempts. Their hashes provide local consistency checks. They do not establish an independent timestamp.
+
+The [extension](FIG3A.md) examines how the team-size gradient varies with citations and compares two ways of defining disruption ranks in Fig. 2a. It retains the original releases, commits both versions of the input validator, and distinguishes model-generated diagnoses from later numerical checks. The original synthetic controls apply to the earlier Fig. 2a agent only.
 
 ## Which record answers which question?
 
 | Directory | What happened |
 |---|---|
+| `runs/fig3a-initial` | The source reader stopped after four receipts because the validator rejected real data-profile identifiers. |
+| `runs/fig3a` | The same 4 receipts plus 12 further calls. The log includes the validator revision and two failed SQL attempts. [Decisions and errors](FIG3A.md) |
+| `deliverables/study` | The canonical combined report, linked source editions, full-reference checks, simulation counts and color verification. |
 | `runs/original` | First staged live development run. The model found the citation discrepancy and initially misread an inactive helper for disruption. The referee and resolution outputs survive. A program revision occurred before locking. |
 | `runs/confirmation` | First unattended attempt. Stopped before scoring on invalid evidence identifiers. |
 | `runs/unattended` | Retried with an explicit set of allowed source IDs. Stopped before locking because the generated filter compared a numeric column with None. |

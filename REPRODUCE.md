@@ -1,10 +1,70 @@
 # Reproduce RepliScope
 
+## Start with the two-panel study
+
+Use this checkout, including its `SHA256SUMS`. Do not substitute the older v1.2.0 archive for the updated experiment. The [main PDF](deliverables/study/RepliScope-Report.pdf) includes the original four Fig. 2a pages, a sensitivity addendum and five reviewed Fig. 3a pages. The [Fig. 3a record](FIG3A.md) explains the stopped prefix and the corrections to the model's prose.
+
+From the extracted project root, standard Python can check the supplied files, provider-response links, locked estimates, both sensitivity gaps, all 60 residuals, slopes, interval counts and report receipts. The second command also regrades the original synthetic evaluation. Neither requires a key or a cache.
+
+```text
+python -m study.check
+python replay.py
+```
+
+For numerical replay use a 64-bit Python 3.12 or 3.13 environment. Install the pinned dependencies, fetch the originals once, then run the offline checks. The cache includes the 24,174,022-row W table, paper, notebook and two workbooks. The fetcher supports `--archive path/to/archive.zip` and `--local-only`. To keep published Fig. 3a values in a separate folder during a live experiment, add `--benchmark directory` to both fetch and run.
+
+```text
+python -m pip install -r requirements.txt
+python -m investigation fetch --data cache
+python -m study.check --data cache
+python -m unittest discover -s tests -v
+```
+
+Full replay compares the digests of all 12 + 16 requests, reruns both estimators and every requested diagnostic, and regenerates the PDFs without a provider. A mismatch stops replay. Differences in SQLite or numerical libraries can affect exact matching. The ledger records the study environment. To focus on the new panel or rebuild a report in a new directory, use the following independent commands.
+
+```text
+python -m investigation verify --out runs/fig3a
+python -m investigation replay --data cache --out runs/fig3a
+python -m study.fig2 --data cache --out local/expanded-2a
+python -m study.bind_study --out local/checked-study
+```
+
+The first command checks the ledger and stage order. The second recomputes the experiment. The third reissues Fig. 2a with its rank-order analysis. The fourth publishes both panels from their closed records and supplied numerical audits. It only accepts the reviewed experiment. The original CLI transcript preserves unverified prose after its numerical pages.
+
+### Optional independent checks
+
+The standard replay uses only the pinned project dependencies. In a separate environment with the same pins, adding SciPy 1.16.3 and Matplotlib 3.10.7 allows independent regrouping and percentile scoring, a check of both hypergeometric tails per point and a direct check of the author's color assignment. These post-run scripts are outside model context.
+
+```text
+python -m pip install scipy==1.16.3 matplotlib==3.10.7
+python -m study.independent --data cache
+python -m study.audit --data cache --scipy
+python -m study.palette --data cache
+```
+
+### Start a new Fig. 3a investigation
+
+This path makes real provider calls and can incur charges. Set `DASHSCOPE_API_KEY` locally or use the compatible endpoint instructions below. The default for this panel is `qwen3.8-max-0902`, temperature zero, up to 24 sends including failures. Pass `--model` during registration to change it. Registration writes the protocol to a new file, and the run refuses a changed engine or reused output directory.
+
+```text
+python -m investigation register --protocol my-protocol.json
+python -m investigation run --protocol my-protocol.json --data cache --out local/trial-01
+python -m investigation replay --data cache --out local/trial-01
+```
+
+The only pre-scoring inputs are the task, caption, output-free notebook source, W profile, the model's prior replies and validation feedback. The model receives aggregate points and tool results after scoring. The article table stays local. The model chooses a read-only SQL query, a W profile, a new cell calculation, reference resampling or a stop. Expressions run in a constrained interpreter. SQL runs on an isolated in-memory copy of aggregate rows. It has no raw W table. Each tool request and result is saved under `evidence/tools`. A failed query remains in the record.
+
+To revise a run, register a new file with `--parent local/trial-01 --reason "Explain the change"`. The parent reference stays out of model context. The separate [one-time recovery](investigation/recovery.py) verifies the stopped audit in the historical record. Use ordinary replay to reproduce that history. Starting a new investigation does not reuse old answers.
+
+For a new diagnostic investigation of an already scored Fig. 2a series, register with `--series S3` for the release disruption curve or `--series S1` for citations. Then use the same run command with the new protocol and a new destination. This optional path inspects an existing result, makes live calls, and leaves the original 12-call experiment intact. It writes a new evidence directory. A reference-draw diagnostic is offered only when applicable.
+
+## Earlier Fig. 2a study
+
 [Home](README.md) · [Study and chronology](STUDY.md) · [Validation record](VALIDATION.md) · [Model comparison](experiments/model_check/comparison.json)
 
 For a quick read, open the [evidence index](REVIEW.md) on GitHub or save the [standalone reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) and open it in a browser with JavaScript enabled. Recorded data are embedded. External files open locally when the reader is inside the checkout and on GitHub when it is moved. The [release](https://github.com/xinnylll/RepliScope/releases/tag/v1.2.0) also carries the demo and combined report.
 
-For a small, versioned checkout, use a shallow clone. The full history retains the demo in the initial import.
+The following tagged checkout is only for reproducing the historical Fig. 2a release. The updated two-panel analysis requires the checkout described above.
 
 ```sh
 git clone --depth 1 --branch v1.2.0 https://github.com/xinnylll/RepliScope.git
@@ -75,7 +135,7 @@ python run.py --verify local/attempt-01/evidence --data cache
 python run.py --report-only local/attempt-01/evidence --out local/reprinted
 ```
 
-The supported entry is `run.py`. The output is `report/RepliScope-Fig2a.pdf` plus a separate `evidence/` directory with individual provider receipts, the plan, estimates, comparison and diagnostics. The published text derives numerical trends from the result rows. Source assertions are labeled as model judgments. New calls can yield different diagnoses and may fail validation. New directories must be unused. The optional `--question` accepts a research question about this fixed panel. Arbitrary papers and unrestricted Python are outside this version.
+The original Fig. 2a entry is `run.py`. The output is `report/RepliScope-Fig2a.pdf` plus a separate `evidence/` directory with individual provider receipts, the plan, estimates, comparison and diagnostics. The published text derives numerical trends from the result rows. Source assertions are labeled as model judgments. New calls can yield different diagnoses and may fail validation. New directories must be unused. The optional `--question` accepts a research question about this fixed panel. Arbitrary papers and unrestricted Python are outside this version.
 
 The default run allows 24 provider requests, including bounded formatting and transport retries. The model requests evidence through a catalog, receives notebook code with outputs removed, and has no terminal, web search or arbitrary file reader. The interpreter accepts a constrained subset of Python and NumPy, checks its abstract syntax tree and prohibits imports, arbitrary calls and file I/O. Numerical tools, allowed columns, output labels and the scoring sheet are implemented in the harness. The harness never forwards the experimental grading key, pilot analysis or the comparison workbook during planning.
 
