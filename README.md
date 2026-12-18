@@ -1,10 +1,14 @@
 # RepliScope · Team size and scientific disruption
 
-**[Watch the 4 min 31 s demo](https://youtu.be/ayF5QqMmY8E) · [Read the 14-page report](deliverables/study/RepliScope-Report.pdf) · [Trace the evidence](DEMO.md) · [Reproduce the study](REPRODUCE.md) · [中文说明](使用说明.md)**
+**[Watch the demo · 4:31](https://youtu.be/ayF5QqMmY8E) · [Read the report · 14 pages](deliverables/study/RepliScope-Report.pdf) · [System diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png) · [Evidence](DEMO.md) · [Reproduce](REPRODUCE.md) · [中文说明](使用说明.md)**
 
 RepliScope is an LLM agent system for reproducing Figures 2a and 3a of [Wu, Wang & Evans, *Nature* (2019)](https://doi.org/10.1038/s41586-019-0941-9). It asks how team size relates to whether later papers build on earlier work or move away from it.
 
 **Among 23,573,988 cited papers, the share with positive disruption scores fell from 34.86% for one author to 16.38% for ten.** In the two lowest citation bands, the direction of the fitted trend depended on how we ranked the papers.
+
+[![RepliScope locks the Fig. 3a estimates before comparison, investigates discrepancies, then checks a claim with SQL and separate readings of each citation band.](deliverables/RepliScope-Architecture-v5.png)](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png)
+
+**[Open the full-size diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png)** · **(a)** The reviewer investigated the two largest errors, shown in orange. A third point, [G015 (+3.49)](runs/fig3a/evidence/point_errors.csv), also exceeded the two-point threshold. **(b)** A [separate follow-up](SENSITIVITY.md) checked the agent’s claim against the measurements.
 
 ## What the agent did
 

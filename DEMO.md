@@ -4,6 +4,8 @@
 
 The recording follows one question through two figures. Which findings about team size hold up after checking the published points and changing the way papers are ranked?
 
+Use the [full-size system diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png) alongside the video. Panel (a) follows the Fig. 3a investigation from 01:15. Panel (b) covers the follow-up checks from 02:20.
+
 ## Follow a decision
 
 Each time opens the corresponding chapter. The links in the final column lead to the underlying records.
