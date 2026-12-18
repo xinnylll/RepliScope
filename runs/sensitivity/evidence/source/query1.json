@@ -1,0 +1,5 @@
+{
+  "observation": "All five sensitivity measures (v0–v4) show disruption monotonically decreasing with team size within every impact band, and the decline steepens for higher-impact bands. However, v1 (median-based percentile) is nearly flat across team sizes within each band (e.g., 62–63 in 0-10, 58–59 in 10-50), indicating that the typical paper's disruption rank is insensitive to team size; the strong mean-based trend is driven by distributional shifts in the tails rather than central tendency.",
+  "purpose": "Quantify the within-band slope of each measure to confirm that the median-based metric shows negligible change while mean-based metrics show large declines, clarifying whether the finding depends on tail behavior.",
+  "sql": "SELECT band, 'v0_slope' AS metric, (MAX(v0) - MIN(v0)) / (MAX(team) - MIN(team)) AS slope FROM points GROUP BY band UNION ALL SELECT band, 'v1_slope', (MAX(v1) - MIN(v1)) / (MAX(team) - MIN(team)) FROM points GROUP BY band UNION ALL SELECT band, 'v3_slope', (MAX(v3) - MIN(v3)) / (MAX(team) - MIN(team)) FROM points GROUP BY band ORDER BY band, metric"
+}

@@ -1,0 +1,35 @@
+{
+  "rationale": "The original expression (v0) computes the percentile rank of each group's mean disruption score against a stochastic 10,000-observation sample of the global disruption distribution. This conflates three distinct methodological choices: (1) using the mean rather than another central tendency measure, (2) using a random subsample rather than the full population as the reference distribution, and (3) computing the percentile of an aggregate statistic rather than averaging individual percentiles. The five sensitivity tests below isolate each choice so that its individual contribution to the team-size/disruption relationship can be assessed, while keeping groups and data fixed.",
+  "tests": [
+    {
+      "name": "Median disruption percentile",
+      "expr": "percentileofscore(sample(all_disruption, 10000), np.median(disruption))",
+      "units": "percentile",
+      "basis": "Replaces the within-group mean with the median while retaining the stochastic 10,000-sample reference. Disruption scores are bounded [-1, 1] and may have asymmetric distributions; the median is more robust to extreme values. Comparing this to v0 isolates the effect of choosing mean vs. median aggregation. Source: Wu, Wang & Evans (2019) Nature 566:378-382."
+    },
+    {
+      "name": "Deterministic mean disruption percentile",
+      "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+      "units": "percentile",
+      "basis": "Replaces the random 10,000-sample reference with the full population reference while keeping the group mean. This removes seed-dependent sampling variability from the percentile calculation, isolating whether the stochastic subsampling in v0 materially affects the observed trend. Source: earlier_proposal sensitivity variant C10L01."
+    },
+    {
+      "name": "Mean of individual disruption percentiles",
+      "expr": "np.mean(percentileofscore(all_disruption, disruption))",
+      "units": "percentile",
+      "basis": "Computes the percentile rank of every individual article against the full population first, then averages those percentiles within each team-size group. This answers whether small teams produce articles that are individually more disruptive on average, rather than asking whether the group's aggregate mean disruption is high relative to other groups' means. It addresses the ecological fallacy inherent in v0. Source: caption P06 'average disruption percentile'."
+    },
+    {
+      "name": "Median of individual disruption percentiles",
+      "expr": "np.median(percentileofscore(all_disruption, disruption))",
+      "units": "percentile",
+      "basis": "Same individual-level percentile transformation as the previous test but uses the median instead of the mean for within-group aggregation. This provides a doubly-robust alternative: robust to outliers both in the initial disruption-to-percentile mapping and in the within-group summary. Comparing to the mean-of-percentiles test isolates the aggregation choice at the individual level."
+    },
+    {
+      "name": "Deterministic median disruption percentile",
+      "expr": "percentileofscore(all_disruption, np.median(disruption))",
+      "units": "percentile",
+      "basis": "Uses the full population as reference and the group median as the summary statistic. This is the most conservative combination: no sampling noise and no sensitivity to within-group outliers. Comparing this to v0 reveals the joint effect of all three methodological choices (sampling, aggregation function, and level of analysis). If the negative team-size/disruption relationship persists under this specification, the finding is highly robust."
+    }
+  ]
+}

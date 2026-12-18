@@ -1,0 +1,95 @@
+{
+  "result": [
+    {
+      "band": "0-10",
+      "metric": "v0_slope",
+      "slope": 0.7366666666666661
+    },
+    {
+      "band": "0-10",
+      "metric": "v1_slope",
+      "slope": 0.16222222222222232
+    },
+    {
+      "band": "0-10",
+      "metric": "v3_slope",
+      "slope": 0.0001214974475289534
+    },
+    {
+      "band": "10-50",
+      "metric": "v0_slope",
+      "slope": 3.0177777777777774
+    },
+    {
+      "band": "10-50",
+      "metric": "v1_slope",
+      "slope": 0.24666666666666653
+    },
+    {
+      "band": "10-50",
+      "metric": "v3_slope",
+      "slope": 0.00028070177604699555
+    },
+    {
+      "band": "50-75",
+      "metric": "v0_slope",
+      "slope": 5.264444444444445
+    },
+    {
+      "band": "50-75",
+      "metric": "v1_slope",
+      "slope": 0.3277777777777773
+    },
+    {
+      "band": "50-75",
+      "metric": "v3_slope",
+      "slope": 0.000653581069585762
+    },
+    {
+      "band": "75-90",
+      "metric": "v0_slope",
+      "slope": 6.701111111111111
+    },
+    {
+      "band": "75-90",
+      "metric": "v1_slope",
+      "slope": 0.4333333333333332
+    },
+    {
+      "band": "75-90",
+      "metric": "v3_slope",
+      "slope": 0.0011661780037299813
+    },
+    {
+      "band": "90-95",
+      "metric": "v0_slope",
+      "slope": 7.602222222222224
+    },
+    {
+      "band": "90-95",
+      "metric": "v1_slope",
+      "slope": 0.8733333333333336
+    },
+    {
+      "band": "90-95",
+      "metric": "v3_slope",
+      "slope": 0.0017782969063836998
+    },
+    {
+      "band": "95-100",
+      "metric": "v0_slope",
+      "slope": 8.53111111111111
+    },
+    {
+      "band": "95-100",
+      "metric": "v1_slope",
+      "slope": 1.811111111111111
+    },
+    {
+      "band": "95-100",
+      "metric": "v3_slope",
+      "slope": 0.003470638573254285
+    }
+  ],
+  "truncated": false
+}

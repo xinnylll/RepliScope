@@ -1,0 +1,5 @@
+{
+  "observation": "The v2-v3 gap is largest for solo-authored papers in high-impact bands (up to 45 percentile points at 95-100) and shrinks or reverses for larger teams, indicating that aggregating disruption scores before ranking inflates the apparent disruptiveness of small-team work relative to averaging individual article ranks. The core negative team-size trend persists under all six measurement variants, so further calculation would not change the scientific interpretation.",
+  "purpose": "No additional query is needed; the sensitivity analysis already demonstrates robustness across all methodological choices and quantifies the ecological aggregation effect.",
+  "sql": ""
+}

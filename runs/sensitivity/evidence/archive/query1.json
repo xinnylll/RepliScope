@@ -1,0 +1,5 @@
+{
+  "observation": "All six measurement variants (v0–v5) consistently show disruption percentiles decreasing with team size within every impact band, confirming the core finding is robust to choices of mean vs. median aggregation, stochastic vs. full-population reference, and group-level vs. individual-level percentile computation. However, the individual-level measures (v3, v4) are systematically lower than group-level measures (v0, v2) in high-impact bands, suggesting the magnitude of the team-size effect depends on the level of analysis.",
+  "purpose": "Quantify the average difference between individual-level (v3) and group-level (v2) disruption percentiles across team sizes within each impact band to clarify how much the ecological fallacy contributes to the observed effect size.",
+  "sql": "SELECT band, team, AVG(v2 - v3) AS mean_level_gap FROM points GROUP BY band, team ORDER BY band, team"
+}

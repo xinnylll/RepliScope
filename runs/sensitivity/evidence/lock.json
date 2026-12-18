@@ -1,0 +1,134 @@
+{
+  "prior": "bf124c6b9aab5de754b736900d95c88fa168e50df92ac7bdb172873a7f852ef1",
+  "plans": {
+    "source": {
+      "rationale": "The original expression (v0) maps each team-size group's mean disruption to a percentile rank against a 10,000-draw sample of the full disruption distribution. This design tests whether the core finding—that disruption decreases with team size across impact bands—depends on specific analytic choices: the central tendency measure (mean vs. median), the reference distribution (sampled vs. full population), and the mapping function (percentile rank vs. raw scale). Each alternative isolates one choice while holding groups and data fixed.",
+      "tests": [
+        {
+          "name": "median_percentile",
+          "expr": "percentileofscore(sample(all_disruption, 10000), np.median(disruption))",
+          "units": "percentile",
+          "basis": "Replaces the within-group mean with the median while keeping the sampled reference distribution identical to v0. The disruption index is bounded [-1, 1] and can be skewed by extreme values; the median is more robust to outliers. Comparing this to v0 isolates the effect of the central-tendency estimator. If both show the same decreasing trend, the result is not driven by skewness in group-level disruption distributions (Wu, Wang & Evans, 2019, Fig. 3a)."
+        },
+        {
+          "name": "full_ref_mean",
+          "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+          "units": "percentile",
+          "basis": "Uses the entire all_disruption column as the reference instead of a 10,000-observation random sample. The notebook draws a sample for computational tractability (C10L01), but sampling introduces Monte Carlo noise that could affect percentile placement, especially for small team-size groups. This test controls for whether the sampling step itself influences the observed relationship."
+        },
+        {
+          "name": "raw_mean_disruption",
+          "expr": "np.mean(disruption)",
+          "units": "disruption index",
+          "basis": "Reports the untransformed mean disruption score rather than its percentile rank. The percentile transformation is monotonic but nonlinear; it compresses differences near the center of the distribution and stretches them in the tails. Testing the raw mean determines whether the decreasing-with-team-size pattern holds on the natural scale of the disruption metric, independent of any rank-based rescaling (Funk & Owen-Smith, 2017; Wu et al., 2019)."
+        },
+        {
+          "name": "raw_median_disruption",
+          "expr": "np.median(disruption)",
+          "units": "disruption index",
+          "basis": "Reports the untransformed median disruption score. This simultaneously removes both the percentile-rank transformation and the mean aggregation, serving as a fully non-parametric baseline. It answers whether the typical paper in each team-size bin becomes less disruptive without any distributional mapping or sensitivity to outliers."
+        },
+        {
+          "name": "log_shifted_mean",
+          "expr": "np.log(np.mean(disruption) + 2)",
+          "units": "log(disruption + 2)",
+          "basis": "Applies a log transform after shifting disruption by +2 to ensure all values are strictly positive (since disruption ranges from -1 to ~1). Percentile ranks are invariant to monotone transforms, but if downstream interpretation treats the y-axis as having meaningful interval properties, the functional form matters. This tests whether conclusions about the rate of decrease across impact levels depend on assuming a linear versus logarithmic outcome scale."
+        }
+      ]
+    },
+    "archive": {
+      "rationale": "The original expression (v0) computes the percentile rank of each group's mean disruption score against a stochastic 10,000-observation sample of the global disruption distribution. This conflates three distinct methodological choices: (1) using the mean rather than another central tendency measure, (2) using a random subsample rather than the full population as the reference distribution, and (3) computing the percentile of an aggregate statistic rather than averaging individual percentiles. The five sensitivity tests below isolate each choice so that its individual contribution to the team-size/disruption relationship can be assessed, while keeping groups and data fixed.",
+      "tests": [
+        {
+          "name": "Median disruption percentile",
+          "expr": "percentileofscore(sample(all_disruption, 10000), np.median(disruption))",
+          "units": "percentile",
+          "basis": "Replaces the within-group mean with the median while retaining the stochastic 10,000-sample reference. Disruption scores are bounded [-1, 1] and may have asymmetric distributions; the median is more robust to extreme values. Comparing this to v0 isolates the effect of choosing mean vs. median aggregation. Source: Wu, Wang & Evans (2019) Nature 566:378-382."
+        },
+        {
+          "name": "Deterministic mean disruption percentile",
+          "expr": "percentileofscore(all_disruption, np.mean(disruption))",
+          "units": "percentile",
+          "basis": "Replaces the random 10,000-sample reference with the full population reference while keeping the group mean. This removes seed-dependent sampling variability from the percentile calculation, isolating whether the stochastic subsampling in v0 materially affects the observed trend. Source: earlier_proposal sensitivity variant C10L01."
+        },
+        {
+          "name": "Mean of individual disruption percentiles",
+          "expr": "np.mean(percentileofscore(all_disruption, disruption))",
+          "units": "percentile",
+          "basis": "Computes the percentile rank of every individual article against the full population first, then averages those percentiles within each team-size group. This answers whether small teams produce articles that are individually more disruptive on average, rather than asking whether the group's aggregate mean disruption is high relative to other groups' means. It addresses the ecological fallacy inherent in v0. Source: caption P06 'average disruption percentile'."
+        },
+        {
+          "name": "Median of individual disruption percentiles",
+          "expr": "np.median(percentileofscore(all_disruption, disruption))",
+          "units": "percentile",
+          "basis": "Same individual-level percentile transformation as the previous test but uses the median instead of the mean for within-group aggregation. This provides a doubly-robust alternative: robust to outliers both in the initial disruption-to-percentile mapping and in the within-group summary. Comparing to the mean-of-percentiles test isolates the aggregation choice at the individual level."
+        },
+        {
+          "name": "Deterministic median disruption percentile",
+          "expr": "percentileofscore(all_disruption, np.median(disruption))",
+          "units": "percentile",
+          "basis": "Uses the full population as reference and the group median as the summary statistic. This is the most conservative combination: no sampling noise and no sensitivity to within-group outliers. Comparing this to v0 reveals the joint effect of all three methodological choices (sampling, aggregation function, and level of analysis). If the negative team-size/disruption relationship persists under this specification, the finding is highly robust."
+        }
+      ]
+    }
+  },
+  "seed": 2565488783,
+  "fixed": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "filter": "impact > 0",
+    "bands": [
+      {
+        "label": "0-10",
+        "where": "impact <= 1",
+        "basis": [
+          "C19L08",
+          "C19L09"
+        ]
+      },
+      {
+        "label": "10-50",
+        "where": "(impact > 1) & (impact < 10)",
+        "basis": [
+          "C19L10",
+          "C19L11"
+        ]
+      },
+      {
+        "label": "50-75",
+        "where": "(impact >= 10) & (impact < 24)",
+        "basis": [
+          "C19L12",
+          "C19L13"
+        ]
+      },
+      {
+        "label": "75-90",
+        "where": "(impact >= 24) & (impact < 53)",
+        "basis": [
+          "C19L14",
+          "C19L15"
+        ]
+      },
+      {
+        "label": "90-95",
+        "where": "(impact >= 53) & (impact < 84)",
+        "basis": [
+          "C19L16",
+          "C19L17"
+        ]
+      },
+      {
+        "label": "95-100",
+        "where": "impact >= 84",
+        "basis": [
+          "C19L18",
+          "C19L19"
+        ]
+      }
+    ],
+    "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))"
+  },
+  "registration": "2fb14c68226fd30ca825b776d1bb43110e4061d5e3a4e98d69ae2e44bc8f23df"
+}
