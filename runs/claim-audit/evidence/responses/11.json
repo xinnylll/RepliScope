@@ -1,0 +1,17 @@
+{
+  "request": "277b8bc8975879adc40299f02d60c2d1954526165102807ab5eb751f1dbafb60",
+  "id": "chatcmpl-91971154-eb30-992f-bf15-cd8fbbf57ccd",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 605,
+    "total_tokens": 807,
+    "completion_tokens": 202,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 605
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 5.969,
+  "text": "{\"method\":\"For each band, order teams by size and check that v5 never increases from one team to the next using LAG(). Also verify the specific endpoint values cited for bands 0-10 and 95-100.\",\"queries\":[\"SELECT band, team, v5, LAG(v5) OVER (PARTITION BY band ORDER BY team) AS prev_v5, CASE WHEN LAG(v5) OVER (PARTITION BY band ORDER BY team) IS NULL THEN 'first' WHEN v5 <= LAG(v5) OVER (PARTITION BY band ORDER BY team) THEN 'ok' ELSE 'violation' END AS mono_check FROM points ORDER BY band, team;\",\"SELECT band, team, v5 FROM points WHERE (band IN ('0-10','95-100') AND team IN ('G001','G055','G006','G060')) ORDER BY band, team;\"]}"
+}

@@ -1,0 +1,6 @@
+{
+  "verdict": "supported",
+  "evidence": "Band 0-10 v1 values across team sizes 1–10: G001=62.04, G007=62.0, G013=62.78, G019=63.13, G025=63.24, G031=63.08, G037=63.24, G043=63.27, G049=63.34, G055=63.46 (range 1.46). Band 10-50 v1 values: G002=60.61, G008=58.39, G014=58.93, G020=59.18, G026=59.07, G032=58.74, G038=58.68, G044=58.71, G050=58.64, G056=58.54 (range 2.22). Endpoint values match the claim exactly.",
+  "statement": "Median-based disruption percentiles (v1) are nearly flat within the lower and middle impact bands, changing only from 62.04 (G001) to 63.46 (G055) in band 0-10 and from 60.61 (G002) to 58.54 (G056) in band 10-50 as team size increases from 1 to 10.",
+  "limits": "The claim reports only endpoints; intermediate values show a non-monotonic dip in band 10-50 at team=2 (G008, v1=58.39, below the stated endpoint of 58.54) and minor fluctuations in both bands. The characterization 'nearly flat' is subjective but consistent with the observed narrow ranges (≤2.22 percentile points)."
+}

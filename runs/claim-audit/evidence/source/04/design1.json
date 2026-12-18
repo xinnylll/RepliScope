@@ -1,0 +1,7 @@
+{
+  "method": "Compute mean v3 per band to check monotonic decrease, and compute successive differences between adjacent bands to check steepening (differences becoming more negative).",
+  "queries": [
+    "SELECT band, AVG(v3) AS mean_v3 FROM points GROUP BY band ORDER BY band;",
+    "WITH bm AS (SELECT band, AVG(v3) AS mv3 FROM points GROUP BY band), bd AS (SELECT band, mv3, LAG(mv3) OVER (ORDER BY band) AS prev_mv3 FROM bm) SELECT band, mv3, prev_mv3, mv3 - prev_mv3 AS diff_v3 FROM bd WHERE prev_mv3 IS NOT NULL ORDER BY band;"
+  ]
+}

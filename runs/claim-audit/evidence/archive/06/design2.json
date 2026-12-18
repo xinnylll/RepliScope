@@ -1,0 +1,7 @@
+{
+  "method": "Extract the numeric lower bound of each band label using fixed SUBSTR positions (avoiding INSTR). For each team size and each measurement v0-v5, find the minimum band where the value reaches 70. Then compare across measurements to see if the crossing band differs by team size.",
+  "queries": [
+    "WITH ranked AS (SELECT team, band, v0, v1, v2, v3, v4, v5, CASE WHEN SUBSTR(band,1,2)='P0' THEN CAST(SUBSTR(band,3,2) AS INTEGER) WHEN SUBSTR(band,1,1)='P' THEN CAST(SUBSTR(band,2,2) AS INTEGER) END AS blo FROM points WHERE SUBSTR(band,1,1)='P'), crosses AS (SELECT team, CASE WHEN v0>=70 THEN blo END AS b0, CASE WHEN v1>=70 THEN blo END AS b1, CASE WHEN v2>=70 THEN blo END AS b2, CASE WHEN v3>=70 THEN blo END AS b3, CASE WHEN v4>=70 THEN blo END AS b4, CASE WHEN v5>=70 THEN blo END AS b5 FROM ranked), mins AS (SELECT team, MIN(b0) AS c0, MIN(b1) AS c1, MIN(b2) AS c2, MIN(b3) AS c3, MIN(b4) AS c4, MIN(b5) AS c5 FROM crosses GROUP BY team) SELECT team, c0, c1, c2, c3, c4, c5, CASE WHEN c0=c1 AND c1=c2 AND c2=c3 AND c3=c4 AND c4=c5 THEN 'same' ELSE 'diff' END AS verdict FROM mins ORDER BY team",
+    "SELECT team, band, v0, v1, v2, v3, v4, v5 FROM points WHERE band IN ('P60-70','P70-80') ORDER BY team, band"
+  ]
+}

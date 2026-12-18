@@ -1,0 +1,17 @@
+{
+  "request": "2aa1c81968e98f458cb589dd15e7cd8c182bc0d8a30e305e239bd44f06a6b0e4",
+  "id": "chatcmpl-8302df29-a439-9a27-8396-dacaf7dd7af3",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1137,
+    "total_tokens": 1763,
+    "completion_tokens": 626,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1137
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 14.813,
+  "text": "{\"verdict\":\"contradicted\",\"evidence\":\"Monotonicity violations (INCREASE) found in 4 band-team transitions: band 0-10 team 2→3 (v0 78.88→78.89, diff=0.01), band 0-10 team 9→10 (v0 74.37→75.09, diff=0.72), band 10-50 team 9→10 (v0 56.22→57.10, diff=0.88), band 50-75 team 7→8 (v0 39.35→39.52, diff=0.17). Claimed endpoint values unverified: G001 v0=81.0 at band 0-10 team 1 confirmed (obs_count=1), but G055 (band 0-10 team 55), G006 (band 95-100 team 6), and G060 (band 95-100 team 60) return no rows. Observed band 95-100 team 6 mean_v0=27.37 (obs_count=1), not 17.62. Steeper decline at higher impact cannot be evaluated because the claimed high-impact endpoints (G006, G060) are absent from results.\",\"statement\":\"Mean-based disruption percentiles using a sampled reference (v0) generally decrease with team size across impact bands, but strict monotonicity is violated by small increases in bands 0-10 (teams 2→3 and 9→10), 10-50 (teams 9→10), and 50-75 (teams 7→8). The specific numerical examples cited for band 95-100 (G006 v0=94.4 to G060 v0=17.62) and the band 0-10 endpoint G055 v0=75.09 are not present in the query results; the only observed band 95-100 value is team 6 at v0=27.37.\",\"limits\":\"The cell-level identifiers (G001, G055, G006, G060) referenced in the claim do not appear in the returned data, preventing verification of those exact figures. The SQL aggregates by band and team rather than by cell, so individual record-level claims cannot be audited. Only 4 monotonicity violations were returned (query LIMIT 100, not truncated), but completeness of all bands is not guaranteed. The 'steeper declines at higher impact levels' sub-claim remains unresolved due to missing high-band comparison data.\"}"
+}

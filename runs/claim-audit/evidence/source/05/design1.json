@@ -1,0 +1,7 @@
+{
+  "method": "Query 1 checks sign and range of v4 across all band-team combinations to test 'negative across nearly all cells' and 'minimal variation with team size'. Query 2 reproduces the specific cell-level examples cited for bands 0-10 and 95-100.",
+  "queries": [
+    "SELECT band, team, COUNT(*) AS cnt, SUM(CASE WHEN v4 < 0 THEN 1 ELSE 0 END) AS neg_cnt, MIN(v4) AS min_v4, MAX(v4) AS max_v4 FROM points GROUP BY band, team ORDER BY band, team;",
+    "SELECT cell, band, team, v4 FROM points WHERE (band IN ('0-10','0–10') AND cell IN ('G001','G055')) OR (band IN ('95-100','95–100') AND cell IN ('G006','G060')) ORDER BY band, cell;"
+  ]
+}

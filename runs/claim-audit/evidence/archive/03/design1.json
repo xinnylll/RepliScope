@@ -1,0 +1,7 @@
+{
+  "method": "Compute mean v3 and mean v2 grouped by band and team size category (small vs large), calculate the gap (v3 - v2), and check whether gaps exceed 40 points for small teams in high-impact bands and reverse sign for larger teams.",
+  "queries": [
+    "SELECT band, CASE WHEN team <= 5 THEN 'small' ELSE 'large' END AS tsize, ROUND(AVG(v3),2) AS avg_v3, ROUND(AVG(v2),2) AS avg_v2, ROUND(AVG(v3)-AVG(v2),2) AS gap, COUNT(*) AS cnt FROM points GROUP BY band, tsize ORDER BY band, tsize",
+    "SELECT band, team, ROUND(AVG(v3),2) AS avg_v3, ROUND(AVG(v2),2) AS avg_v2, ROUND(AVG(v3)-AVG(v2),2) AS gap, COUNT(*) AS cnt FROM points GROUP BY band, team ORDER BY band, team"
+  ]
+}

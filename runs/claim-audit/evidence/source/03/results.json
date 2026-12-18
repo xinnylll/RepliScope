@@ -1,0 +1,158 @@
+[
+  {
+    "sql": "SELECT cell, band, team, v1 FROM points WHERE cell IN ('G001','G055','G002','G056') ORDER BY cell;",
+    "rows": [
+      {
+        "cell": "G001",
+        "band": "0-10",
+        "team": 1,
+        "v1": 62.04
+      },
+      {
+        "cell": "G002",
+        "band": "10-50",
+        "team": 1,
+        "v1": 60.61
+      },
+      {
+        "cell": "G055",
+        "band": "0-10",
+        "team": 10,
+        "v1": 63.46
+      },
+      {
+        "cell": "G056",
+        "band": "10-50",
+        "team": 10,
+        "v1": 58.54
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "sql": "SELECT band, team, v1, cell FROM points WHERE band IN ('0-10','10-50') AND team BETWEEN 1 AND 10 ORDER BY band, team;",
+    "rows": [
+      {
+        "band": "0-10",
+        "team": 1,
+        "v1": 62.04,
+        "cell": "G001"
+      },
+      {
+        "band": "0-10",
+        "team": 2,
+        "v1": 62.0,
+        "cell": "G007"
+      },
+      {
+        "band": "0-10",
+        "team": 3,
+        "v1": 62.78,
+        "cell": "G013"
+      },
+      {
+        "band": "0-10",
+        "team": 4,
+        "v1": 63.13,
+        "cell": "G019"
+      },
+      {
+        "band": "0-10",
+        "team": 5,
+        "v1": 63.24,
+        "cell": "G025"
+      },
+      {
+        "band": "0-10",
+        "team": 6,
+        "v1": 63.08,
+        "cell": "G031"
+      },
+      {
+        "band": "0-10",
+        "team": 7,
+        "v1": 63.24,
+        "cell": "G037"
+      },
+      {
+        "band": "0-10",
+        "team": 8,
+        "v1": 63.27,
+        "cell": "G043"
+      },
+      {
+        "band": "0-10",
+        "team": 9,
+        "v1": 63.34,
+        "cell": "G049"
+      },
+      {
+        "band": "0-10",
+        "team": 10,
+        "v1": 63.46,
+        "cell": "G055"
+      },
+      {
+        "band": "10-50",
+        "team": 1,
+        "v1": 60.61,
+        "cell": "G002"
+      },
+      {
+        "band": "10-50",
+        "team": 2,
+        "v1": 58.39,
+        "cell": "G008"
+      },
+      {
+        "band": "10-50",
+        "team": 3,
+        "v1": 58.93,
+        "cell": "G014"
+      },
+      {
+        "band": "10-50",
+        "team": 4,
+        "v1": 59.18,
+        "cell": "G020"
+      },
+      {
+        "band": "10-50",
+        "team": 5,
+        "v1": 59.07,
+        "cell": "G026"
+      },
+      {
+        "band": "10-50",
+        "team": 6,
+        "v1": 58.74,
+        "cell": "G032"
+      },
+      {
+        "band": "10-50",
+        "team": 7,
+        "v1": 58.68,
+        "cell": "G038"
+      },
+      {
+        "band": "10-50",
+        "team": 8,
+        "v1": 58.71,
+        "cell": "G044"
+      },
+      {
+        "band": "10-50",
+        "team": 9,
+        "v1": 58.64,
+        "cell": "G050"
+      },
+      {
+        "band": "10-50",
+        "team": 10,
+        "v1": 58.54,
+        "cell": "G056"
+      }
+    ],
+    "truncated": false
+  }
+]

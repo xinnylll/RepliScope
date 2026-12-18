@@ -1,0 +1,62 @@
+[
+  {
+    "sql": "WITH ranked AS (SELECT band, team, AVG(v0) AS avg_v0, ROW_NUMBER() OVER (PARTITION BY band ORDER BY team) AS rn FROM points GROUP BY band, team), consec AS (SELECT a.band, a.team AS t1, b.team AS t2, a.avg_v0 AS v0_t1, b.avg_v0 AS v0_t2, b.avg_v0 - a.avg_v0 AS diff FROM ranked a JOIN ranked b ON a.band = b.band AND b.rn = a.rn + 1) SELECT band, t1, t2, ROUND(v0_t1,2) AS v0_t1, ROUND(v0_t2,2) AS v0_t2, ROUND(diff,4) AS diff, CASE WHEN diff > 0 THEN 'INCREASE' ELSE 'OK' END AS mono_check FROM consec WHERE diff > 0 ORDER BY band, t1 LIMIT 100;",
+    "rows": [
+      {
+        "band": "0-10",
+        "t1": 2,
+        "t2": 3,
+        "v0_t1": 78.88,
+        "v0_t2": 78.89,
+        "diff": 0.01,
+        "mono_check": "INCREASE"
+      },
+      {
+        "band": "0-10",
+        "t1": 9,
+        "t2": 10,
+        "v0_t1": 74.37,
+        "v0_t2": 75.09,
+        "diff": 0.72,
+        "mono_check": "INCREASE"
+      },
+      {
+        "band": "10-50",
+        "t1": 9,
+        "t2": 10,
+        "v0_t1": 56.22,
+        "v0_t2": 57.1,
+        "diff": 0.88,
+        "mono_check": "INCREASE"
+      },
+      {
+        "band": "50-75",
+        "t1": 7,
+        "t2": 8,
+        "v0_t1": 39.35,
+        "v0_t2": 39.52,
+        "diff": 0.17,
+        "mono_check": "INCREASE"
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "sql": "SELECT band, team, ROUND(AVG(v0),2) AS mean_v0, COUNT(*) AS obs_count FROM points WHERE (band IN ('0-10','95-100') AND team IN (1,55,6,60)) OR (band IS NOT NULL AND team IS NOT NULL) GROUP BY band, team HAVING (band = '0-10' AND team IN (1,55)) OR (band = '95-100' AND team IN (6,60)) ORDER BY band, team LIMIT 100;",
+    "rows": [
+      {
+        "band": "0-10",
+        "team": 1,
+        "mean_v0": 81.0,
+        "obs_count": 1
+      },
+      {
+        "band": "95-100",
+        "team": 6,
+        "mean_v0": 27.37,
+        "obs_count": 1
+      }
+    ],
+    "truncated": false
+  }
+]

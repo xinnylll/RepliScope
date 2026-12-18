@@ -1,0 +1,6 @@
+{
+  "verdict": "qualified",
+  "evidence": "G001: v0=81.0, v2=80.29293594586784, diff=0.7070640541321609; G006: v0=94.4, v2=94.50680983081756, diff=0.10680983081755357; G025: v0=77.37, v2=76.60255293885312, diff=0.767447061146882 (largest of 60 cells); all 60 cells have |v0-v2| < 0.77 percentile points.",
+  "statement": "Across all 60 observed cells, the full-population reference (v2) and the 10,000-sample reference (v0) differ by less than 0.77 percentile points, with the two cited examples (G001 diff≈0.71, G006 diff≈0.11) confirmed. The sampling step introduces small but non-zero distortion, bounded under one percentile point in every case examined.",
+  "limits": "The term 'nearly identical' is subjective; differences up to ~0.77 percentile points may not be negligible for all analytical purposes. Only 60 cells were returned; generalization to unobserved cells or different sample sizes is not tested. The direction of bias varies across cells (some v0>v2, others v0<v2), indicating no uniform systematic shift."
+}

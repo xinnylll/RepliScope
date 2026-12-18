@@ -1,0 +1,17 @@
+{
+  "request": "48d8eca87d1855a6bd02854f082500811ee3b5b5dbc7efc05c07bec780f4974f",
+  "id": "chatcmpl-b02563a2-4323-9143-8174-cae623447084",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 519,
+    "total_tokens": 735,
+    "completion_tokens": 216,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 519
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 5.047,
+  "text": "{\"method\":\"Compare v0 (10k subsample) to v2 (full population) per observation, computing difference and relative error across all cell/band/team combinations to assess whether sampling variability is negligible.\",\"queries\":[\"SELECT cell, band, team, n, v0, v2, ROUND(v0 - v2, 4) AS diff, CASE WHEN v2 = 0 THEN NULL ELSE ROUND((v0 - v2) / v2, 6) END AS rel_err FROM points ORDER BY cell, band, team\",\"SELECT COUNT(*) AS total_obs, ROUND(AVG(ABS(v0 - v2)), 4) AS mean_abs_diff, MAX(ABS(v0 - v2)) AS max_abs_diff, SUM(CASE WHEN ABS(v0 - v2) > 1.0 THEN 1 ELSE 0 END) AS gt_1pct, SUM(CASE WHEN ABS(v0 - v2) > 5.0 THEN 1 ELSE 0 END) AS gt_5pct FROM points\"]}"
+}

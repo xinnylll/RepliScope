@@ -1,0 +1,7 @@
+{
+  "method": "Compare v0 and v2 for the two cited cells (G001, G006) to verify exact values, then compute per-cell absolute differences across all cells to assess whether sampling distortion is universally negligible.",
+  "queries": [
+    "SELECT cell, v0, v2, ABS(v0 - v2) AS diff FROM points WHERE cell IN ('G001','G006') ORDER BY cell;",
+    "SELECT cell, v0, v2, ABS(v0 - v2) AS diff FROM points ORDER BY diff DESC, cell LIMIT 100;"
+  ]
+}

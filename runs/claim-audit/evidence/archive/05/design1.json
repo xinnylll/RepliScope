@@ -1,0 +1,7 @@
+{
+  "method": "Filter to band '0-10', group by team size, and compute min/max/mean for each of the six disruption percentile measures (v0-v5) to assess spread across definitions and variation with team size.",
+  "queries": [
+    "SELECT team, MIN(v0) AS mn0, MAX(v0) AS mx0, ROUND(AVG(v0),1) AS av0, MIN(v1) AS mn1, MAX(v1) AS mx1, ROUND(AVG(v1),1) AS av1, MIN(v2) AS mn2, MAX(v2) AS mx2, ROUND(AVG(v2),1) AS av2, MIN(v3) AS mn3, MAX(v3) AS mx3, ROUND(AVG(v3),1) AS av3, MIN(v4) AS mn4, MAX(v4) AS mx4, ROUND(AVG(v4),1) AS av4, MIN(v5) AS mn5, MAX(v5) AS mx5, ROUND(AVG(v5),1) AS av5 FROM points WHERE band='0-10' GROUP BY team ORDER BY team;",
+    "SELECT team, MAX(v0,v1,v2,v3,v4,v5)-MIN(v0,v1,v2,v3,v4,v5) AS spread, ROUND(AVG(v0),1) AS a0, ROUND(AVG(v1),1) AS a1, ROUND(AVG(v2),1) AS a2, ROUND(AVG(v3),1) AS a3, ROUND(AVG(v4),1) AS a4, ROUND(AVG(v5),1) AS a5 FROM points WHERE band='0-10' GROUP BY team ORDER BY team;"
+  ]
+}

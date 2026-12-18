@@ -1,0 +1,17 @@
+{
+  "request": "8eccfbb040b0463b1aaa524b7f84764bb648ca44794eee4f22220a10948a85cf",
+  "id": "chatcmpl-4001b423-1abb-922e-abb1-bb8c0d6228f2",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 5507,
+    "total_tokens": 5869,
+    "completion_tokens": 362,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 5507
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 8.703,
+  "text": "{\"verdict\":\"supported\",\"evidence\":\"60 observations across 10 teams and 6 bands; mean absolute difference between v0 (10,000-observation subsample percentile) and v2 (full-population percentile) is 0.3478 percentile points; maximum absolute difference is 0.7674 (G025, team=5, band=0-10); 0 of 60 cases exceed 1.0 point difference (gt_1pct=0); 0 exceed 5.0 points (gt_5pct=0); relative errors range from -0.01681 (G054) to +0.010019 (G025), all within ~1.7%\",\"statement\":\"Stochastic subsampling of 10,000 observations (v0) yields results very close to the full population (v2), with a mean absolute deviation of 0.35 percentile points and no case deviating by more than 0.77 points across 60 cells, indicating that sampling variability does not drive the observed trend.\",\"limits\":\"Only a single subsample draw per cell is tested, so the empirical variance of the estimator is not directly measured; the largest deviations occur in smaller populations (e.g., G025 n=232,309; G054 n=28,731), suggesting slightly higher sensitivity where the 10,000-sample fraction is larger; v0 uses the mean disruption score while other measurement variants (median-based v1, v5 or per-paper averages v3, v4) are not compared here.\"}"
+}

@@ -1,0 +1,17 @@
+{
+  "request": "ceeba16942bca23148a942591a8a719a7b427ce85f2d602f7c40ed97d13054a0",
+  "id": "chatcmpl-0e400dd4-48a9-966e-9c16-447d9f7ed34f",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 5279,
+    "total_tokens": 5743,
+    "completion_tokens": 464,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 5279
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 10.39,
+  "text": "{\"verdict\":\"contradicted\",\"evidence\":\"All 60 band-team cells have neg_cnt=1 and cnt=1 (v4 negative everywhere). Specific cell values match: G001 v4=-0.00018779342723004695, G055 v4=-0.0001277221189522855, G006 v4=-0.0022784081436074926, G060 v4=-0.006343446704109838. However, variation with team size is not minimal: in band 0-10, v4 ranges from -0.000188 (team=1) to -0.000128 (team=10), a ~1.47x ratio; in band 95-100, v4 ranges from -0.002278 (team=1) to -0.006343 (team=10), a ~2.78x ratio. Across all bands, v4 spans from -0.000128 (band 0-10, team=10) to -0.006343 (band 95-100, team=10), a ~49.6x range.\",\"statement\":\"Raw median disruption (v4) is negative across all 60 observed band-team cells, and the cited cell-level values are exact. However, v4 varies substantially with team size—up to a 2.78-fold difference within band 95-100 alone—contradicting the claim of 'minimal variation with team size.'\",\"limits\":\"Only 6 bands and 10 team sizes (60 cells total) are observed; each cell has cnt=1, so within-cell variability cannot be assessed. The term 'nearly all' is imprecise given that all tested cells are negative.\"}"
+}

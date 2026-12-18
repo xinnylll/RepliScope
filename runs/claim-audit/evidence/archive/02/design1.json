@@ -1,0 +1,7 @@
+{
+  "method": "Compare v0 (10k subsample) to v2 (full population) per observation, computing difference and relative error across all cell/band/team combinations to assess whether sampling variability is negligible.",
+  "queries": [
+    "SELECT cell, band, team, n, v0, v2, ROUND(v0 - v2, 4) AS diff, CASE WHEN v2 = 0 THEN NULL ELSE ROUND((v0 - v2) / v2, 6) END AS rel_err FROM points ORDER BY cell, band, team",
+    "SELECT COUNT(*) AS total_obs, ROUND(AVG(ABS(v0 - v2)), 4) AS mean_abs_diff, MAX(ABS(v0 - v2)) AS max_abs_diff, SUM(CASE WHEN ABS(v0 - v2) > 1.0 THEN 1 ELSE 0 END) AS gt_1pct, SUM(CASE WHEN ABS(v0 - v2) > 5.0 THEN 1 ELSE 0 END) AS gt_5pct FROM points"
+  ]
+}

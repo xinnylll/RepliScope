@@ -1,0 +1,476 @@
+[
+  {
+    "sql": "SELECT band, v0, v1, ROUND(v1 - v0, 4) AS shift, CASE WHEN band LIKE '%9%' OR band LIKE '%top%' OR band LIKE '%high%' THEN 1 ELSE 0 END AS is_high_impact FROM points ORDER BY band;",
+    "rows": [
+      {
+        "band": "0-10",
+        "v0": 81.0,
+        "v1": 62.04,
+        "shift": -18.96,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 78.88,
+        "v1": 62.0,
+        "shift": -16.88,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 78.89,
+        "v1": 62.78,
+        "shift": -16.11,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 78.53,
+        "v1": 63.13,
+        "shift": -15.4,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 77.37,
+        "v1": 63.24,
+        "shift": -14.13,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 76.2,
+        "v1": 63.08,
+        "shift": -13.12,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 75.5,
+        "v1": 63.24,
+        "shift": -12.26,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 75.3,
+        "v1": 63.27,
+        "shift": -12.03,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 74.37,
+        "v1": 63.34,
+        "shift": -11.03,
+        "is_high_impact": 0
+      },
+      {
+        "band": "0-10",
+        "v0": 75.09,
+        "v1": 63.46,
+        "shift": -11.63,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 83.38,
+        "v1": 60.61,
+        "shift": -22.77,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 80.25,
+        "v1": 58.39,
+        "shift": -21.86,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 79.32000000000001,
+        "v1": 58.93,
+        "shift": -20.39,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 77.77,
+        "v1": 59.18,
+        "shift": -18.59,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 74.76,
+        "v1": 59.07,
+        "shift": -15.69,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 60.58,
+        "v1": 58.74,
+        "shift": -1.84,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 58.84,
+        "v1": 58.68,
+        "shift": -0.16,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 57.63,
+        "v1": 58.71,
+        "shift": 1.08,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 56.22,
+        "v1": 58.64,
+        "shift": 2.42,
+        "is_high_impact": 0
+      },
+      {
+        "band": "10-50",
+        "v0": 57.1,
+        "v1": 58.54,
+        "shift": 1.44,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 85.95,
+        "v1": 45.480000000000004,
+        "shift": -40.47,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 79.7,
+        "v1": 42.95,
+        "shift": -36.75,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 66.35,
+        "v1": 43.28,
+        "shift": -23.07,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 51.65,
+        "v1": 44.17,
+        "shift": -7.48,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 44.82,
+        "v1": 44.800000000000004,
+        "shift": -0.02,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 41.18,
+        "v1": 45.12,
+        "shift": 3.94,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 39.35,
+        "v1": 45.480000000000004,
+        "shift": 6.13,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 39.52,
+        "v1": 45.68,
+        "shift": 6.16,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 39.31,
+        "v1": 45.9,
+        "shift": 6.59,
+        "is_high_impact": 0
+      },
+      {
+        "band": "50-75",
+        "v0": 38.57,
+        "v1": 45.79,
+        "shift": 7.22,
+        "is_high_impact": 0
+      },
+      {
+        "band": "75-90",
+        "v0": 88.49,
+        "v1": 38.46,
+        "shift": -50.03,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 80.91,
+        "v1": 34.980000000000004,
+        "shift": -45.93,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 53.69,
+        "v1": 34.56,
+        "shift": -19.13,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 40.38,
+        "v1": 34.89,
+        "shift": -5.49,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 34.34,
+        "v1": 35.31,
+        "shift": 0.97,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 30.82,
+        "v1": 35.38,
+        "shift": 4.56,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 30.060000000000002,
+        "v1": 35.87,
+        "shift": 5.81,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 29.29,
+        "v1": 35.85,
+        "shift": 6.56,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 28.990000000000002,
+        "v1": 35.87,
+        "shift": 6.88,
+        "is_high_impact": 1
+      },
+      {
+        "band": "75-90",
+        "v0": 28.18,
+        "v1": 35.5,
+        "shift": 7.32,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 90.71000000000001,
+        "v1": 35.31,
+        "shift": -55.4,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 84.07000000000001,
+        "v1": 30.57,
+        "shift": -53.5,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 63.46,
+        "v1": 29.495,
+        "shift": -33.965,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 37.96,
+        "v1": 29.22,
+        "shift": -8.74,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 28.96,
+        "v1": 28.96,
+        "shift": 0.0,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 26.13,
+        "v1": 28.75,
+        "shift": 2.62,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 23.53,
+        "v1": 28.2,
+        "shift": 4.67,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 23.42,
+        "v1": 28.17,
+        "shift": 4.75,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 22.5,
+        "v1": 27.45,
+        "shift": 4.95,
+        "is_high_impact": 1
+      },
+      {
+        "band": "90-95",
+        "v0": 22.29,
+        "v1": 27.53,
+        "shift": 5.24,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 94.4,
+        "v1": 36.72,
+        "shift": -57.68,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 90.62,
+        "v1": 29.150000000000002,
+        "shift": -61.47,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 87.2,
+        "v1": 27.14,
+        "shift": -60.06,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 80.25,
+        "v1": 25.76,
+        "shift": -54.49,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 37.12,
+        "v1": 24.66,
+        "shift": -12.46,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 27.37,
+        "v1": 23.45,
+        "shift": -3.92,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 22.79,
+        "v1": 22.66,
+        "shift": -0.13,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 20.34,
+        "v1": 21.740000000000002,
+        "shift": 1.4,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 18.52,
+        "v1": 21.07,
+        "shift": 2.55,
+        "is_high_impact": 1
+      },
+      {
+        "band": "95-100",
+        "v0": 17.62,
+        "v1": 20.42,
+        "shift": 2.8,
+        "is_high_impact": 1
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "sql": "SELECT band, COUNT(*) AS cnt, ROUND(AVG(v1 - v0), 4) AS avg_shift, ROUND(MIN(v1 - v0), 4) AS min_shift, ROUND(MAX(v1 - v0), 4) AS max_shift FROM points GROUP BY band ORDER BY band;",
+    "rows": [
+      {
+        "band": "0-10",
+        "cnt": 10,
+        "avg_shift": -14.155,
+        "min_shift": -18.96,
+        "max_shift": -11.03
+      },
+      {
+        "band": "10-50",
+        "cnt": 10,
+        "avg_shift": -9.636,
+        "min_shift": -22.77,
+        "max_shift": 2.42
+      },
+      {
+        "band": "50-75",
+        "cnt": 10,
+        "avg_shift": -7.775,
+        "min_shift": -40.47,
+        "max_shift": 7.22
+      },
+      {
+        "band": "75-90",
+        "cnt": 10,
+        "avg_shift": -8.848,
+        "min_shift": -50.03,
+        "max_shift": 7.32
+      },
+      {
+        "band": "90-95",
+        "cnt": 10,
+        "avg_shift": -12.9375,
+        "min_shift": -55.4,
+        "max_shift": 5.24
+      },
+      {
+        "band": "95-100",
+        "cnt": 10,
+        "avg_shift": -24.346,
+        "min_shift": -61.47,
+        "max_shift": 2.8
+      }
+    ],
+    "truncated": false
+  }
+]

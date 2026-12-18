@@ -1,0 +1,7 @@
+{
+  "method": "Compute per-band shift (v1-v0) and flag high-impact bands to test whether switching from mean-based to median-based aggregation produces large numerical shifts across all bands.",
+  "queries": [
+    "SELECT band, v0, v1, ROUND(v1 - v0, 4) AS shift, CASE WHEN band LIKE '%9%' OR band LIKE '%top%' OR band LIKE '%high%' THEN 1 ELSE 0 END AS is_high_impact FROM points ORDER BY band;",
+    "SELECT band, COUNT(*) AS cnt, ROUND(AVG(v1 - v0), 4) AS avg_shift, ROUND(MIN(v1 - v0), 4) AS min_shift, ROUND(MAX(v1 - v0), 4) AS max_shift FROM points GROUP BY band ORDER BY band;"
+  ]
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "sql": "SELECT band, AVG(v3) AS mean_v3 FROM points GROUP BY band ORDER BY band;",
+    "rows": [
+      {
+        "band": "0-10",
+        "mean_v3": 0.00039015882020672734
+      },
+      {
+        "band": "10-50",
+        "mean_v3": 0.00023506002387879194
+      },
+      {
+        "band": "50-75",
+        "mean_v3": -0.0006810141676829818
+      },
+      {
+        "band": "75-90",
+        "mean_v3": -0.0015362254716921615
+      },
+      {
+        "band": "90-95",
+        "mean_v3": -0.0019118124575554247
+      },
+      {
+        "band": "95-100",
+        "mean_v3": 0.0006749279677555254
+      }
+    ],
+    "truncated": false
+  },
+  {
+    "sql": "WITH bm AS (SELECT band, AVG(v3) AS mv3 FROM points GROUP BY band), bd AS (SELECT band, mv3, LAG(mv3) OVER (ORDER BY band) AS prev_mv3 FROM bm) SELECT band, mv3, prev_mv3, mv3 - prev_mv3 AS diff_v3 FROM bd WHERE prev_mv3 IS NOT NULL ORDER BY band;",
+    "rows": [
+      {
+        "band": "10-50",
+        "mv3": 0.00023506002387879194,
+        "prev_mv3": 0.00039015882020672734,
+        "diff_v3": -0.0001550987963279354
+      },
+      {
+        "band": "50-75",
+        "mv3": -0.0006810141676829818,
+        "prev_mv3": 0.00023506002387879194,
+        "diff_v3": -0.0009160741915617738
+      },
+      {
+        "band": "75-90",
+        "mv3": -0.0015362254716921615,
+        "prev_mv3": -0.0006810141676829818,
+        "diff_v3": -0.0008552113040091796
+      },
+      {
+        "band": "90-95",
+        "mv3": -0.0019118124575554247,
+        "prev_mv3": -0.0015362254716921615,
+        "diff_v3": -0.0003755869858632632
+      },
+      {
+        "band": "95-100",
+        "mv3": 0.0006749279677555254,
+        "prev_mv3": -0.0019118124575554247,
+        "diff_v3": 0.0025867404253109502
+      }
+    ],
+    "truncated": false
+  }
+]

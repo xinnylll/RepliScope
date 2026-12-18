@@ -1,0 +1,7 @@
+{
+  "method": "Retrieve v1 values for the four cited cells (G001, G055, G002, G056) to verify endpoints, and list all v1 values per band across team sizes 1-10 to test the flatness claim.",
+  "queries": [
+    "SELECT cell, band, team, v1 FROM points WHERE cell IN ('G001','G055','G002','G056') ORDER BY cell;",
+    "SELECT band, team, v1, cell FROM points WHERE band IN ('0-10','10-50') AND team BETWEEN 1 AND 10 ORDER BY band, team;"
+  ]
+}

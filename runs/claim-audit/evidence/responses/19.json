@@ -1,0 +1,17 @@
+{
+  "request": "82fbd2a4db053b876fbd57bb21a0959e12e758c0530dbfaf2e2a7d4bba2c1b86",
+  "id": "chatcmpl-fd741cf9-b867-9fa3-846c-23b9a768aee7",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 520,
+    "total_tokens": 684,
+    "completion_tokens": 164,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 520
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 4.547,
+  "text": "{\"method\":\"Compute per-band shift (v1-v0) and flag high-impact bands to test whether switching from mean-based to median-based aggregation produces large numerical shifts across all bands.\",\"queries\":[\"SELECT band, v0, v1, ROUND(v1 - v0, 4) AS shift, CASE WHEN band LIKE '%9%' OR band LIKE '%top%' OR band LIKE '%high%' THEN 1 ELSE 0 END AS is_high_impact FROM points ORDER BY band;\",\"SELECT band, COUNT(*) AS cnt, ROUND(AVG(v1 - v0), 4) AS avg_shift, ROUND(MIN(v1 - v0), 4) AS min_shift, ROUND(MAX(v1 - v0), 4) AS max_shift FROM points GROUP BY band ORDER BY band;\"]}"
+}
