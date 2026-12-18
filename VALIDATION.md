@@ -1,5 +1,11 @@
 # Validation record
 
+## Release v1.4.1
+
+The [source ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/Project2-RepliScope.zip) includes the experiment records and their `SHA256SUMS` inventory. The [review ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/RepliScope-Review.zip) has its own `SHA256SUMS.txt` for the files inside. The [release inventory](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/SHA256SUMS.txt) covers both ZIPs and the individual release attachments.
+
+The source and review packages use identical copies of the report, v5 diagram and bilingual captions. The diagram also opens as a [single-page PDF](deliverables/RepliScope-Architecture.pdf) and [offline HTML](deliverables/workflow.html). The guide connects [15 video chapters](DEMO.md) to the evidence. The underlying study and report remain unchanged.
+
 ## Release v1.4.0
 
 We disabled network connections and removed model credentials during the full replay. On Windows, **Python 3.12.14 and 3.13.2 each passed 75 tests**. Both reconstructed all 77 requests and produced byte-identical copies of the two standalone reproduction PDFs and the 14-page [main report](deliverables/study/RepliScope-Report.pdf). [Run the checks](REPRODUCE.md#replay-the-sensitivity-study).
@@ -80,4 +86,3 @@ The earlier Flash study contains **190 unique response IDs** from qwen3.8-flash 
 | Separate stratum readings | `9537b314d425b3dff50219f0f7a2f221907d7299006a955a34875d5b5579768a` |
 
 These anchors use canonical JSON or the last event digest. The separate SHA256SUMS inventory hashes raw file bytes, so the values have different purposes. Run `python verify_package.py` before regenerating any deliverable.
-

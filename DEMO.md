@@ -1,10 +1,10 @@
 # RepliScope demo and evidence
 
-**[Watch on YouTube · 4 min 31 s](https://youtu.be/ayF5QqMmY8E)** · [Main report](deliverables/study/RepliScope-Report.pdf) · [English captions](deliverables/demo/RepliScope.en.srt) · [中文字幕](deliverables/demo/RepliScope.zh-CN.srt) · [Home](README.md)
+**[Watch on YouTube · 4 min 31 s](https://youtu.be/ayF5QqMmY8E)** · [Main report](deliverables/study/RepliScope-Report.pdf) · [English captions](deliverables/demo/RepliScope.en.srt) · [中文字幕](deliverables/demo/RepliScope.zh-CN.srt) · [Review ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/RepliScope-Review.zip) · [Home](README.md)
 
 The recording follows one question through two figures. Which findings about team size hold up after checking the published points and changing the way papers are ranked?
 
-Use the [full-size system diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png) alongside the video. Panel (a) follows the Fig. 3a investigation from 01:15. Panel (b) covers the follow-up checks from 02:20.
+Use the [full-size system diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/v1.4.1/deliverables/RepliScope-Architecture-v5.png) alongside the video. Panel (a) follows the Fig. 3a investigation from 01:15. Panel (b) covers the follow-up checks from 02:20.
 
 ## Follow a decision
 
@@ -26,11 +26,11 @@ Each time opens the corresponding chapter. The links in the final column lead to
 | [02:54](https://youtu.be/ayF5QqMmY8E?t=174) | The agent writes SQL to test a claim. The reviewer rejects it after inspecting the returned rows. | [SQL](runs/claim-audit/evidence/archive/01/design1.json) · [Rows](runs/claim-audit/evidence/archive/01/results.json) · [Verdict](runs/claim-audit/evidence/archive/01/decision.json) |
 | [03:10](https://youtu.be/ayF5QqMmY8E?t=190) | Separate readings identify one reversal and call the next band stable. | [One citation](runs/stratum-read/evidence/archive/01/reading.json) · [2–9 citations](runs/stratum-read/evidence/archive/02/reading.json) · [Independent trends](deliverables/study/trends.csv) |
 | [03:45](https://youtu.be/ayF5QqMmY8E?t=225) | Count positive, zero and negative disruption scores. | [Overall shares](deliverables/study/balance.csv) · [Shares within each band](deliverables/study/strata.csv) |
-| [04:04](https://youtu.be/ayF5QqMmY8E?t=244) | Verify the 77 requests and compare the rebuilt report to the published PDF. | [Release files and checksums](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.0) · [PDF](deliverables/study/RepliScope-Report.pdf) |
+| [04:04](https://youtu.be/ayF5QqMmY8E?t=244) | Verify the 77 requests and compare the rebuilt report to the published PDF. | [Release files and checksums](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.1) · [PDF](deliverables/study/RepliScope-Report.pdf) |
 
 ## What ran during recording
 
-The demonstration ran `python -m study.check --data cache` on the [v1.4.0 source](https://github.com/xinnylll/RepliScope/tree/v1.4.0) and the authors’ data. It reconstructed requests for Fig. 2a (12), Fig. 3a (16), sensitivity (12), claim audits (25) and band readings (12). The model replies came from the recorded experiments. No new provider calls were made. Verification took 4 min 50 s. The video cuts about one minute of waiting.
+The recording ran `python -m study.check --data cache` on v1.4.0 with the authors’ data. The [v1.4.1 source ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/Project2-RepliScope.zip) includes the same study code, records and report. It reconstructed requests for Fig. 2a (12), Fig. 3a (16), sensitivity (12), claim audits (25) and band readings (12). The model replies came from the recorded experiments. No new provider calls were made. Verification took 4 min 50 s. The video cuts about one minute of waiting.
 
 The screen combines a guided presentation of the saved evidence, selected command output, the original [Fig. 2a reader](deliverables/RepliScope-Evidence.html) and pages from the report. Download the HTML and open it locally to use the team-size slider and hidden-test filters. The research system runs from the command line.
 

@@ -1,14 +1,14 @@
 # RepliScope · Team size and scientific disruption
 
-**[Watch the demo · 4:31](https://youtu.be/ayF5QqMmY8E) · [Read the report · 14 pages](deliverables/study/RepliScope-Report.pdf) · [System diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png) · [Evidence](DEMO.md) · [Reproduce](REPRODUCE.md) · [中文说明](使用说明.md)**
+**[Watch the demo · 4:31](https://youtu.be/ayF5QqMmY8E) · [Read the report · 14 pages](deliverables/study/RepliScope-Report.pdf) · [System diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/v1.4.1/deliverables/RepliScope-Architecture-v5.png) · [Evidence](DEMO.md) · [Reproduce](REPRODUCE.md) · [中文说明](使用说明.md)**
 
 RepliScope is an LLM agent system for reproducing Figures 2a and 3a of [Wu, Wang & Evans, *Nature* (2019)](https://doi.org/10.1038/s41586-019-0941-9). It asks how team size relates to whether later papers build on earlier work or move away from it.
 
 **Among 23,573,988 cited papers, the share with positive disruption scores fell from 34.86% for one author to 16.38% for ten.** In the two lowest citation bands, the direction of the fitted trend depended on how we ranked the papers.
 
-[![RepliScope locks the Fig. 3a estimates before comparison, investigates discrepancies, then checks a claim with SQL and separate readings of each citation band.](deliverables/RepliScope-Architecture-v5.png)](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png)
+[![RepliScope locks the Fig. 3a estimates before comparison, investigates discrepancies, then checks a claim with SQL and separate readings of each citation band.](deliverables/RepliScope-Architecture-v5.png)](https://raw.githubusercontent.com/xinnylll/RepliScope/v1.4.1/deliverables/RepliScope-Architecture-v5.png)
 
-**[Open the full-size diagram](https://raw.githubusercontent.com/xinnylll/RepliScope/main/deliverables/RepliScope-Architecture-v5.png)** · **(a)** The reviewer investigated the two largest errors, shown in orange. A third point, [G015 (+3.49)](runs/fig3a/evidence/point_errors.csv), also exceeded the two-point threshold. **(b)** A [separate follow-up](SENSITIVITY.md) checked the agent’s claim against the measurements.
+**[Full-size PNG](https://raw.githubusercontent.com/xinnylll/RepliScope/v1.4.1/deliverables/RepliScope-Architecture-v5.png) · [Printable PDF](deliverables/RepliScope-Architecture.pdf)** · **(a)** The reviewer investigated the two largest errors, shown in orange. A third point, [G015 (+3.49)](runs/fig3a/evidence/point_errors.csv), also exceeded the two-point threshold. **(b)** A [separate follow-up](SENSITIVITY.md) checked the agent’s claim against the measurements.
 
 ## What the agent did
 
@@ -33,7 +33,7 @@ In separate readings, the agent [identified that reversal](runs/stratum-read/evi
 
 ## Run it locally
 
-From the repository root, check the saved evidence with Python 3.12 or 3.13. This needs no API key, data download or third-party packages.
+[Download the v1.4.1 source ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/Project2-RepliScope.zip) and extract it. From the repository root, check the saved evidence with Python 3.12 or 3.13. This needs no API key, data download or third-party packages.
 
 ```bash
 python -m study.check
@@ -53,4 +53,8 @@ The replay reconstructs 77 requests, matches their hashes to the saved records, 
 
 We used the authors’ article-level disruption scores. We did not rebuild the citation graph or reproduce the patent and software analyses. These results describe associations. They cannot tell us what adding an author would do to a given paper.
 
-[Fig. 2a records](runs/release/) · [Fig. 3a investigation](FIG3A.md) · [Score shares](deliverables/study/balance.csv) · [Run history](STUDY.md#which-record-answers-which-question) · [Validation](VALIDATION.md) · [v1.4.0 downloads](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.0)
+[Fig. 2a records](runs/release/) · [Fig. 3a investigation](FIG3A.md) · [Score shares](deliverables/study/balance.csv) · [Run history](STUDY.md#which-record-answers-which-question) · [Validation](VALIDATION.md)
+
+[All v1.4.1 downloads](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.1) · [Review ZIP](https://github.com/xinnylll/RepliScope/releases/download/v1.4.1/RepliScope-Review.zip) · [Offline system diagram](deliverables/workflow.html)
+
+The review ZIP contains the report, system diagram, six data files, bilingual transcript and captions. Extract it and open `index.html`. The video and linked run records require an internet connection.

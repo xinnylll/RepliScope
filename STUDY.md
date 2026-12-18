@@ -1,6 +1,10 @@
 # Experiments and version history
 
-**Start with [the two-panel report](deliverables/study/RepliScope-Report.pdf).** The first Git commit imports the Fig. 2a project. The [history directory](history/) preserves earlier wrappers, the original [CLI code](history/live_v1.py.txt) and selected terminal transcripts. The [run ledgers](runs/) preserve the actual development attempts. Their hashes provide local consistency checks. They do not establish an independent timestamp.
+**[Two-panel report](deliverables/study/RepliScope-Report.pdf) · [Demo and evidence](DEMO.md) · [v1.4.1 downloads](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.1)**
+
+The v1.4.1 release adds the v5 diagram, captions and a guide to the recorded demonstration. The research code, results and 14-page report are unchanged from v1.4.0.
+
+The first Git commit imports the Fig. 2a project. The [history directory](history/) preserves earlier wrappers, the original [CLI code](history/live_v1.py.txt) and selected terminal transcripts. The [run ledgers](runs/) preserve the actual development attempts. Their hashes provide local consistency checks. They do not establish an independent timestamp.
 
 The [extension](FIG3A.md) examines how the team-size gradient varies with citations and compares two ways of defining disruption ranks in Fig. 2a. It retains the original releases, commits both versions of the input validator, and distinguishes model-generated diagnoses from later numerical checks. The original synthetic controls apply to the earlier Fig. 2a agent only.
 
@@ -122,14 +126,21 @@ The [precommitted grading rules](evaluation/PROTOCOL.md) score the presence and 
 
 ## Regenerate presentation files
 
+The [system figure](deliverables/RepliScope-Architecture-v5.png) is the source for the [offline HTML](deliverables/workflow.html) and [one-page PDF](deliverables/RepliScope-Architecture.pdf). The HTML export needs only standard Python. The PDF export uses the pinned ReportLab dependency.
+
+```text
+python design/workflow.py local/workflow.html
+python design/workflow.py local/RepliScope-Architecture.pdf
+```
+
+### Earlier Fig. 2a presentation files
+
 ```text
 python -m scope.publication runs/integrated local/study-report
 python -m design.diagnostic --data cache --out local/reference_draws.csv
 python -m design.study local/evaluation.pdf
 python -m design.collect cache
 python -m design.packet local/RepliScope-Review.pdf
-python design/workflow.py local/workflow.html
 ```
 
-The reader opens on the formal CLI ledger. Its selector also exposes the original comparison and Max ledgers. Controls and hidden cases stay attached to their historical experiment. The demo shows the earlier comparison interface. The collector refreshes the local evidence guide. The diagram is an editable, self-contained SVG in HTML and can be printed to PDF at native page size. The demo uses actual recorded events and UI states, with English narration synthesized locally using Microsoft Zira. It is a guided replay with condensed timing. It does not connect to a provider during playback.
-
+The historical Fig. 2a reader opens on the formal CLI ledger. Its selector also exposes the original comparison and Max ledgers. Controls and hidden cases stay attached to their historical experiment. The [current video](DEMO.md) covers both panels and the follow-up checks.
