@@ -18,7 +18,7 @@ def cover(path, sensitivity, comparison, facts):
             and all(a["estimate_gap"]<b["estimate_gap"] and a["source_gap"]<b["source_gap"]
                     for a,b in zip(bands,bands[1:])), "Check the endpoint claim")
     p=Page(path,"RepliScope | Findings",1)
-    p.foot="RepliScope    /    Study overview     /     Each report section retains its own page numbers."
+    p.foot="RepliScope    /    Study overview    /    Wu, Wang & Evans (2019)"
     p.begin("Project 2    /    Results at a glance","Do larger teams score lower on disruption?",
         "Yes, on average. Across six citation groups, the decline from one to ten authors is steepest "
         "for the most cited papers. The magnitude also depends on how disruption is ranked.",
@@ -73,7 +73,8 @@ def publish(out):
     f=fig2(BASE)
     records=reviewed.assemble()
     rec, comp, facts, _=records
-    original=BASE/"deliverables/study/fig2a/RepliScope-Fig2a.pdf"
+    original=BASE/"runs/release/report/RepliScope-Fig2a.pdf"
+    sensitivity=BASE/"deliverables/study/fig2a/Sensitivity.pdf"
     out.mkdir(parents=True,exist_ok=True)
     main=out/"RepliScope-Report.pdf"
     require(not main.exists() and not (out/"publication.json").exists()
@@ -83,10 +84,13 @@ def publish(out):
         summary=Path(d)/"finding.pdf"
         cover(summary, f, comp, facts)
         pages=bind(main,"RepliScope | Reproducing team size and scientific disruption",
-                 [("Findings",summary),("Fig. 2a | Reproduction and sensitivity analysis",original),
-                  ("Fig. 3a | Reproduction and verified findings",checked)])
+                 [("Findings",summary),("Fig. 2a | Reproduction",original),
+                  ("Fig. 2a | Sensitivity analysis",sensitivity),
+                  ("Fig. 3a | Reproduction and verified findings",checked)],
+                 continuous=True)
     require(pages==11,"Check page guide")
-    source_files = [original, BASE/"deliverables/study/fig2a/sensitivity.json",
+    source_files = [original, sensitivity, BASE/"deliverables/study/fig2a/RepliScope-Fig2a.pdf",
+                    BASE/"deliverables/study/fig2a/sensitivity.json",
                     BASE/"deliverables/study/fig2a/publication.json",
                     BASE/"deliverables/study/palette.json",BASE/"deliverables/study/numerical_audit.json"]
     source_files += sorted((BASE/"study").glob("*.py"))

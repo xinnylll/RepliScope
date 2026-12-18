@@ -5,11 +5,12 @@ from itertools import combinations
 from pathlib import Path
 import json
 import math
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
 
-from pypdf import PdfReader
+from pypdf import PdfReader, PdfWriter
 
 from investigation.engine import verify
 from investigation.offline import Recorded, details
@@ -18,6 +19,7 @@ from replay import ReplayRecord
 from scope.record import Record, load, digest
 from study.audit import lower_tail, tails
 from study.check import BASE, fig2, fig3, validate_review
+from study.printing import bind
 from study.reviewed import assemble
 
 
@@ -100,14 +102,36 @@ class Publication(unittest.TestCase):
         source1=PdfReader(BASE/"runs/release/report/RepliScope-Fig2a.pdf")
         source2=PdfReader(root/"fig2a/Sensitivity.pdf")
         source3=PdfReader(root/"fig3a/RepliScope-Fig3a.pdf")
-        self.assertEqual([p.extract_text() for p in doc.pages[1:]],
-                         [p.extract_text() for pdf in (source1,source2,source3) for p in pdf.pages])
-        self.assertGreater(len(doc.outline),1)
+        sections = [p for pdf in (source1,source2,source3) for p in pdf.pages]
+        for number, (original, combined) in enumerate(zip(sections, doc.pages[1:], strict=True), 2):
+            # Every character apart from the standalone counter must survive assembly.
+            expected, count = re.subn(r"(?m)^\d{2}    /    \d{2}$", f"{number}    /    11",
+                                      original.extract_text())
+            self.assertEqual(count, 1)
+            self.assertEqual(combined.extract_text(), expected)
         records=load(root/"fig3a/checked.json")
         text=doc.pages[-1].extract_text()
         self.assertIn(str(records["within_two"])+" of "+str(records["n"]),text)
         self.assertIn(str(records["covered"])+" published",text)
         self.assertTrue(all("\ufffd" not in page.extract_text() for page in doc.pages))
+
+    def test_combined_page_numbers_and_bookmarks(self):
+        doc = PdfReader(BASE/"deliverables/study/RepliScope-Report.pdf")
+        self.assertEqual([doc.get_destination_page_number(d)+1 for d in doc.outline], [1, 2, 6, 7])
+        for number, page in enumerate(doc.pages, 1):
+            counters = re.findall(r"(?m)^(\d+) +/ +(\d+)$", page.extract_text())
+            self.assertEqual(counters, [(str(number), "11")])
+
+    def test_missing_counter_blocks_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp)/"unexpected.pdf"
+            target = Path(tmp)/"combined.pdf"
+            pdf = PdfWriter()
+            pdf.add_blank_page(width=595, height=842)
+            pdf.write(source)
+            with self.assertRaisesRegex(ValueError, "Expected one footer counter"):
+                bind(target, "Test", [("Blank", source)], continuous=True)
+            self.assertFalse(target.exists())
 
 
 if __name__=="__main__":

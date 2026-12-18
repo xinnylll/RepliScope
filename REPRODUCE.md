@@ -2,7 +2,7 @@
 
 ## Start with the two-panel study
 
-Use this checkout, including its `SHA256SUMS`. Do not substitute the older v1.2.0 archive for the updated experiment. The [main PDF](deliverables/study/RepliScope-Report.pdf) includes the original four Fig. 2a pages, a sensitivity addendum and five reviewed Fig. 3a pages. The [Fig. 3a record](FIG3A.md) explains the stopped prefix and the corrections to the model's prose.
+Download the [v1.3.0 source ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.3.0.zip) or check out tag `v1.3.0`. Keep its `SHA256SUMS` file. The [main report](deliverables/study/RepliScope-Report.pdf) and [release PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.3.0/RepliScope-Report.pdf) have identical bytes. Its bookmarks open the overview (p. 1), Fig. 2a (pp. 2–5), sensitivity analysis (p. 6) and reviewed Fig. 3a study (pp. 7–11). The assembler renumbers the footers in the combined copy only. The [Fig. 3a record](FIG3A.md) explains the interrupted run and corrections to the model's prose.
 
 From the extracted project root, standard Python can check the supplied files, provider-response links, locked estimates, both sensitivity gaps, all 60 residuals, slopes, interval counts and report receipts. The second command also regrades the original synthetic evaluation. Neither requires a key or a cache.
 
@@ -62,7 +62,7 @@ For a new diagnostic investigation of an already scored Fig. 2a series, register
 
 [Home](README.md) · [Study and chronology](STUDY.md) · [Validation record](VALIDATION.md) · [Model comparison](experiments/model_check/comparison.json)
 
-For a quick read, open the [evidence index](REVIEW.md) on GitHub or save the [standalone reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html) and open it in a browser with JavaScript enabled. Recorded data are embedded. External files open locally when the reader is inside the checkout and on GitHub when it is moved. The [release](https://github.com/xinnylll/RepliScope/releases/tag/v1.2.0) also carries the demo and combined report.
+For Fig. 2a only, open the [evidence index](REVIEW.md) or download the [archived interactive reader](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Evidence.html). The [earlier demo](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Demo.mp4) shows the comparison run. [English subtitles](deliverables/RepliScope-Demo.en.srt) are available. See the [Fig. 3a investigation](FIG3A.md) for the second panel.
 
 The following tagged checkout is only for reproducing the historical Fig. 2a release. The updated two-panel analysis requires the checkout described above.
 
@@ -180,7 +180,7 @@ python run.py --verify runs/release/evidence
 python run.py --report-only runs/release/evidence --out local/cli-reprint
 ```
 
-The original [CLI receipt](runs/release/report/publication.json) binds the report to program `9fbc17d5`. The [study edition](deliverables/fig2a/publication.json) comes from the earlier comparison. The two PDFs have different provenance. Verify the locked source data, plan and numerical output for each separately. The [optional combined review PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.2.0/RepliScope-Review.pdf) binds the four original pages and seven evaluation pages in that order. Its page numbers restart with the evaluation.
+The original [CLI receipt](runs/release/report/publication.json) binds the report to program `9fbc17d5`. The [study edition](deliverables/fig2a/publication.json) comes from the earlier comparison. The two PDFs have different provenance. Verify the locked source data, plan and numerical output for each separately. The [v1.2.0 archive](https://github.com/xinnylll/RepliScope/releases/tag/v1.2.0) combined the four original Fig. 2a pages with seven evaluation pages. Use the [current two-panel report](deliverables/study/RepliScope-Report.pdf) for the sensitivity analysis and Fig. 3a.
 
 ## How to inspect the autonomy claim
 

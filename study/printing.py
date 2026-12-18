@@ -1,12 +1,41 @@
-"""Shared PDF assembly. Each independently receipted section retains its numbering."""
+"""Assemble PDFs without changing the original reports on disk."""
+import re
+
 from pypdf import PdfReader, PdfWriter
-from scope.layout import L, R, INK, DIM
+from scope.layout import L, R, INK, DIM, width
 
 
-def bind(path, title, parts):
+# Match only the right-aligned counter drawn by scope.layout.Page.begin.
+# Keep the original text operators everywhere else, including section headings.
+_COUNTER = re.compile(
+    rb"(?m)^BT 1 0 0 1 [0-9.]+ (30\.[0-9]+ Tm /\S+ 8\.5 Tf 10\.2 TL )"
+    rb"\(\d{2}    /    \d{2}\) Tj T\* ET$"
+)
+
+
+def _number_page(page, number, total):
+    """Replace the counter on a writer's page, leaving no hidden local number."""
+    label = f"{number}    /    {total}"
+    left = R - width(label, 8.5, "VB")
+    content = page.get_contents()
+    data, count = _COUNTER.subn(
+        lambda match: (f"BT 1 0 0 1 {left:.3f} ".encode("ascii") + match[1]
+                       + f"({label}) Tj T* ET".encode("ascii")),
+        content.get_data() if content is not None else b"",
+    )
+    if count != 1:
+        raise ValueError(f"Expected one footer counter on page {number}, found {count}")
+    content.set_data(data)
+    page.replace_contents(content.flate_encode())
+
+
+def bind(path, title, parts, *, continuous=False):
     writer = PdfWriter()
     for label, file in parts:
         writer.append(PdfReader(file), outline_item=label, import_outline=False)
+    if continuous:
+        for number, page in enumerate(writer.pages, 1):
+            _number_page(page, number, len(writer.pages))
     writer.add_metadata({"/Title": title, "/Author": "RepliScope"})
     with path.open("xb") as stream:
         writer.write(stream)
