@@ -98,29 +98,29 @@ class Publication(unittest.TestCase):
     def test_study_contains_verified_sections(self):
         root = BASE/"deliverables/study"
         doc=PdfReader(root/"RepliScope-Report.pdf")
-        self.assertEqual(len(doc.pages),11)
+        self.assertEqual(len(doc.pages),14)
         source1=PdfReader(BASE/"runs/release/report/RepliScope-Fig2a.pdf")
         source2=PdfReader(root/"fig2a/Sensitivity.pdf")
         source3=PdfReader(root/"fig3a/RepliScope-Fig3a.pdf")
         sections = [p for pdf in (source1,source2,source3) for p in pdf.pages]
-        for number, (original, combined) in enumerate(zip(sections, doc.pages[1:], strict=True), 2):
+        for number, (original, combined) in enumerate(zip(sections, doc.pages[1:11], strict=True), 2):
             # Every character apart from the standalone counter must survive assembly.
-            expected, count = re.subn(r"(?m)^\d{2}    /    \d{2}$", f"{number}    /    11",
+            expected, count = re.subn(r"(?m)^\d{2}    /    \d{2}$", f"{number}    /    14",
                                       original.extract_text())
             self.assertEqual(count, 1)
             self.assertEqual(combined.extract_text(), expected)
         records=load(root/"fig3a/checked.json")
-        text=doc.pages[-1].extract_text()
+        text=doc.pages[10].extract_text()
         self.assertIn(str(records["within_two"])+" of "+str(records["n"]),text)
         self.assertIn(str(records["covered"])+" published",text)
         self.assertTrue(all("\ufffd" not in page.extract_text() for page in doc.pages))
 
     def test_combined_page_numbers_and_bookmarks(self):
         doc = PdfReader(BASE/"deliverables/study/RepliScope-Report.pdf")
-        self.assertEqual([doc.get_destination_page_number(d)+1 for d in doc.outline], [1, 2, 6, 7])
+        self.assertEqual([doc.get_destination_page_number(d)+1 for d in doc.outline], [1, 2, 6, 7, 12, 13, 14])
         for number, page in enumerate(doc.pages, 1):
             counters = re.findall(r"(?m)^(\d+) +/ +(\d+)$", page.extract_text())
-            self.assertEqual(counters, [(str(number), "11")])
+            self.assertEqual(counters, [(str(number), "14")])
 
     def test_missing_counter_blocks_publication(self):
         with tempfile.TemporaryDirectory() as tmp:

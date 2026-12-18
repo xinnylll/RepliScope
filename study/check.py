@@ -180,8 +180,13 @@ def main():
     verify(BASE)
     fig2(BASE)
     validate_review(BASE, fig3(BASE))
+    from .supplement_checks import complete
+    extras=complete(BASE)
     combined=BASE/"deliverables/study"
     receipt=load(combined/"publication.json")
+    require(receipt["parents"]==[ledger(BASE/"runs/release/evidence").head,
+            ledger(BASE/"runs/fig3a/evidence").head,*extras["heads"]] and receipt["pages"]==14,
+            "Publication is detached from one or more runs")
     for name,sha in receipt["files"].items():
         require((BASE/name).resolve().is_relative_to(BASE) and filehash(BASE/name)==sha,
                 "Combined study changed "+name)
@@ -193,6 +198,18 @@ def main():
         from . import fig2 as f2, fig3 as f3, bind_study, audit
         run_again("release",a.data)
         replay(BASE/"runs/fig3a/evidence",a.data,a.data)
+        from finish_sensitivity import replay as replay_sensitivity
+        from claim_audit import replay as replay_audit
+        from stratum_read import replay as replay_strata
+        from . import balance, strata, trends
+        replay_sensitivity(BASE/"runs/sensitivity/evidence",a.data)
+        replay_audit(BASE/"runs/claim-audit/evidence",load(BASE/"protocols/claim-audit.json"))
+        replay_strata(BASE/"runs/stratum-read/evidence",load(BASE/"protocols/stratum-read.json"))
+        require(trends.encode(balance.calculate(a.data))==(combined/"balance.csv").read_bytes(),
+                "Different sign counts")
+        require(trends.encode(strata.evaluate(a.data))==(combined/"strata.csv").read_bytes(),
+                "Independent rank or sign check disagrees")
+        print("PASS article counts, all sensitivity values and independent tied ranks")
         require(audit.recheck(a.data)==load(audit.AUDIT),"Reference tails changed")
         print("PASS all 60 full-reference and tail checks")
         with TemporaryDirectory() as tmp:
@@ -206,7 +223,7 @@ def main():
             file=bind_study.publish(root/"combined")
             print(file.name,check_pdf(file,combined/file.name))
     else:
-        print("Stored evidence only. Add --data cache to replay both panels offline.")
+        print("Stored evidence only. Add --data cache to replay both panels and all follow-ups offline.")
 
 
 if __name__=="__main__":

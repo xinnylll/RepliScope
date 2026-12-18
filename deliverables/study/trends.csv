@@ -1,0 +1,73 @@
+arm,field,formula,band,articles,first_team,last_team,first_value,last_value,last_minus_first,slope,up,flat,down
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",0-10,2396113,1,10,81,75.09,-5.91,-0.68466666667,2,0,7
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",10-50,9389421,1,10,83.38,57.1,-26.28,-3.5403030303,1,0,8
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",50-75,5847121,1,10,85.95,38.57,-47.38,-5.3566060606,1,0,8
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",75-90,3626706,1,10,88.49,28.18,-60.31,-6.4406666667,0,0,9
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",90-95,1152891,1,10,90.71,22.29,-68.42,-7.8369090909,0,0,9
+source,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",95-100,1161736,1,10,94.4,17.62,-76.78,-10.376666667,0,0,9
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",0-10,2396113,1,10,62.04,63.46,1.42,0.15018181818,7,0,2
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",10-50,9389421,1,10,60.61,58.54,-2.07,-0.12006060606,3,0,6
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",50-75,5847121,1,10,45.48,45.79,0.31,0.24054545455,7,0,2
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",75-90,3626706,1,10,38.46,35.5,-2.96,-0.066363636364,5,0,4
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",90-95,1152891,1,10,35.31,27.53,-7.78,-0.6166969697,1,0,8
+source,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",95-100,1161736,1,10,36.72,20.42,-16.3,-1.4592121212,0,0,9
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",0-10,2396113,1,10,80.292935946,74.484771297,-5.8081646488,-0.68244014299,2,0,7
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",10-50,9389421,1,10,83.006067422,56.573544113,-26.43252331,-3.5373935832,1,0,8
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",50-75,5847121,1,10,86.120108603,38.434092597,-47.686016005,-5.3555398009,1,0,8
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",75-90,3626706,1,10,88.837682865,28.288900374,-60.548782491,-6.414474458,0,0,9
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",90-95,1152891,1,10,91.009460486,22.416038175,-68.593422311,-7.8193655382,0,0,9
+source,v2,"percentileofscore(all_disruption, np.mean(disruption))",95-100,1161736,1,10,94.506809831,17.796500723,-76.710309108,-10.358132253,0,0,9
+source,v3,np.mean(disruption),0-10,2396113,1,10,0.0011075302015,9.7557270352e-05,-0.0010099729311,-0.00010643403407,2,0,7
+source,v3,np.mean(disruption),10-50,9389421,1,10,0.0020518735754,-0.00042539551276,-0.0024772690881,-0.00024536021766,1,0,8
+source,v3,np.mean(disruption),50-75,5847121,1,10,0.0038753254106,-0.0020069042157,-0.0058822296263,-0.00051734572202,1,0,8
+source,v3,np.mean(disruption),75-90,3626706,1,10,0.0066481460922,-0.0038474559414,-0.010495602034,-0.0009015766603,0,0,9
+source,v3,np.mean(disruption),90-95,1152891,1,10,0.010397069121,-0.005607603036,-0.016004672157,-0.001427006402,0,0,9
+source,v3,np.mean(disruption),95-100,1161736,1,10,0.023558403761,-0.0076773433983,-0.031235747159,-0.0029099071077,0,0,9
+source,v4,np.median(disruption),0-10,2396113,1,10,-0.00018779342723,-0.00012772211895,6.0071308278e-05,6.3004022861e-06,7,0,2
+source,v4,np.median(disruption),10-50,9389421,1,10,-0.00024497795198,-0.00034831069314,-0.00010333274115,-6.2914275681e-06,3,0,6
+source,v4,np.median(disruption),50-75,5847121,1,10,-0.0012543335486,-0.0012247397428,2.9593805772e-05,2.2400489565e-05,7,0,2
+source,v4,np.median(disruption),75-90,3626706,1,10,-0.0020211093645,-0.0024915408538,-0.00047043148928,-1.2375415834e-05,5,0,4
+source,v4,np.median(disruption),90-95,1152891,1,10,-0.0025097601785,-0.0040120361083,-0.0015022759299,-0.00012121943784,1,0,8
+source,v4,np.median(disruption),95-100,1161736,1,10,-0.0022784081436,-0.0063434467041,-0.0040650385605,-0.00039471984221,0,0,9
+source,v5,np.log(np.mean(disruption) + 2),0-10,2396113,1,10,0.69370079239,0.69319595801,-0.0005048343839,-5.3204255495e-05,2,0,7
+source,v5,np.log(np.mean(disruption) + 2),10-50,9389421,1,10,0.69417259143,0.69293446018,-0.001238131254,-0.00012264753085,1,0,8
+source,v5,np.log(np.mean(disruption) + 2),50-75,5847121,1,10,0.69508296842,0.69214322466,-0.0029397437614,-0.00025863540698,1,0,8
+source,v5,np.log(np.mean(disruption) + 2),75-90,3626706,1,10,0.69646574109,0.69122159985,-0.0052441412398,-0.00045072710675,0,0,9
+source,v5,np.log(np.mean(disruption) + 2),90-95,1152891,1,10,0.69833224939,0.69033944103,-0.00799280836,-0.00071327621037,0,0,9
+source,v5,np.log(np.mean(disruption) + 2),95-100,1161736,1,10,0.70485754766,0.68930112225,-0.015556425409,-0.0014514568156,0,0,9
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",0-10,2396113,1,10,81,75.09,-5.91,-0.68466666667,2,0,7
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",10-50,9389421,1,10,83.38,57.1,-26.28,-3.5403030303,1,0,8
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",50-75,5847121,1,10,85.95,38.57,-47.38,-5.3566060606,1,0,8
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",75-90,3626706,1,10,88.49,28.18,-60.31,-6.4406666667,0,0,9
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",90-95,1152891,1,10,90.71,22.29,-68.42,-7.8369090909,0,0,9
+archive,v0,"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",95-100,1161736,1,10,94.4,17.62,-76.78,-10.376666667,0,0,9
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",0-10,2396113,1,10,62.04,63.46,1.42,0.15018181818,7,0,2
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",10-50,9389421,1,10,60.61,58.54,-2.07,-0.12006060606,3,0,6
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",50-75,5847121,1,10,45.48,45.79,0.31,0.24054545455,7,0,2
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",75-90,3626706,1,10,38.46,35.5,-2.96,-0.066363636364,5,0,4
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",90-95,1152891,1,10,35.31,27.53,-7.78,-0.6166969697,1,0,8
+archive,v1,"percentileofscore(sample(all_disruption, 10000), np.median(disruption))",95-100,1161736,1,10,36.72,20.42,-16.3,-1.4592121212,0,0,9
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",0-10,2396113,1,10,80.292935946,74.484771297,-5.8081646488,-0.68244014299,2,0,7
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",10-50,9389421,1,10,83.006067422,56.573544113,-26.43252331,-3.5373935832,1,0,8
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",50-75,5847121,1,10,86.120108603,38.434092597,-47.686016005,-5.3555398009,1,0,8
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",75-90,3626706,1,10,88.837682865,28.288900374,-60.548782491,-6.414474458,0,0,9
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",90-95,1152891,1,10,91.009460486,22.416038175,-68.593422311,-7.8193655382,0,0,9
+archive,v2,"percentileofscore(all_disruption, np.mean(disruption))",95-100,1161736,1,10,94.506809831,17.796500723,-76.710309108,-10.358132253,0,0,9
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",0-10,2396113,1,10,58.511521992,62.339250629,3.8277286372,0.41491530058,9,0,0
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",10-50,9389421,1,10,55.308818615,55.856752912,0.54793429703,0.10448420604,6,0,3
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",50-75,5847121,1,10,49.536047173,45.946374955,-3.5896722179,-0.27167416608,0,0,9
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",75-90,3626706,1,10,47.060136685,38.368842712,-8.6912939732,-0.76654114337,0,0,9
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",90-95,1152891,1,10,46.414178215,33.260155333,-13.154022882,-1.270220785,0,0,9
+archive,v3,"np.mean(percentileofscore(all_disruption, disruption))",95-100,1161736,1,10,49.261894648,29.615704326,-19.646190322,-1.981075625,0,0,9
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",0-10,2396113,1,10,61.6402041,63.18726255,1.5470584498,0.16236558577,7,0,2
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",10-50,9389421,1,10,60.285001395,58.07636189,-2.2086395057,-0.13397890262,3,0,6
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",50-75,5847121,1,10,45.083681152,45.394934695,0.31125354316,0.22591785437,7,0,2
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",75-90,3626706,1,10,38.326369522,35.133526808,-3.1928427136,-0.092474901488,5,0,4
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",90-95,1152891,1,10,35.019242971,27.633306117,-7.385936854,-0.57016366327,1,0,8
+archive,v4,"np.median(percentileofscore(all_disruption, disruption))",95-100,1161736,1,10,36.508886482,20.554235865,-15.954650616,-1.4259207423,0,0,9
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",0-10,2396113,1,10,61.6402041,63.187280131,1.5470760306,0.16236812418,7,0,2
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",10-50,9389421,1,10,60.285001395,58.07636189,-2.2086395057,-0.13398381021,3,0,6
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",50-75,5847121,1,10,45.083610828,45.394934695,0.31132386659,0.22592185942,7,0,2
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",75-90,3626706,1,10,38.326369522,35.133541287,-3.1928282352,-0.092473861053,5,0,4
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",90-95,1152891,1,10,35.019242971,27.633306117,-7.385936854,-0.57014006543,1,0,8
+archive,v5,"percentileofscore(all_disruption, np.median(disruption))",95-100,1161736,1,10,36.509055051,20.554746744,-15.954308307,-1.4259018765,0,0,9
