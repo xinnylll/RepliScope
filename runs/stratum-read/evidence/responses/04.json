@@ -1,0 +1,17 @@
+{
+  "request": "03b1618cb27fd2140b43d1fa34f754bc24d0a01a9930f866c3a12e4c19312ac2",
+  "id": "chatcmpl-7c218b3a-08b9-9be7-86de-db9e14f9b8f7",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1796,
+    "total_tokens": 2567,
+    "completion_tokens": 771,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1796
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 17.25,
+  "text": "{\"series\":[{\"field\":\"v3\",\"finding\":\"The mean disruption score declines from 0.00665 for solo-authored papers (team=1, n=394,861) to -0.00385 for ten-author papers (team=10, n=48,946), crossing zero between team sizes 2 (0.00109) and 3 (-0.000617). The total range across the series is approximately 0.0105 disruption units.\"},{\"field\":\"v4\",\"finding\":\"The median disruption score remains nearly constant and slightly negative across all team sizes, ranging narrowly from -0.00202 (team=1) to -0.00264 (team=3), with values for teams 2 through 10 clustered tightly between -0.00244 and -0.00264.\"},{\"field\":\"v0\",\"finding\":\"The percentile rank of each group's mean disruption within a 10,000-observation sample of all disruption scores drops sharply from 88.49 (team=1) to 53.69 (team=3), then more gradually to 28.18 (team=10), measured in percentile units.\"},{\"field\":\"v1\",\"finding\":\"The percentile rank of each group's median disruption within the same sampled distribution stays flat between 34.56 (team=3) and 38.46 (team=1) across all team sizes, indicating no systematic shift in the central tendency when measured by median.\"},{\"field\":\"v2\",\"finding\":\"The percentile rank of each group's mean within the full population of disruption scores mirrors v0, declining from 88.84 (team=1) to 28.29 (team=10) in percentile units.\"},{\"field\":\"v5\",\"finding\":\"The log-transformed mean disruption, ln(mean + 2), decreases monotonically but by a very small magnitude, from 0.69647 (team=1) to 0.69122 (team=10), a total change of roughly 0.0053 log units.\"}],\"conclusion\":\"For articles in the 75–90 citation band, the observed relationship between team size and disruption depends heavily on the chosen summary statistic. Mean-based measurements (v3, v0, v2, v5) consistently show that larger teams are associated with lower disruption scores, with means shifting from positive to negative between two and three authors. However, median-based measurements (v4, v1) remain essentially flat near -0.0025 across all team sizes from 1 to 10. This divergence indicates that the interpretation of Wu, Wang, and Evans (2019) Figure 3a is not fully robust to defensible choices in measuring central tendency: the negative association between team size and disruption is present in the mean but absent in the median, suggesting the pattern may be driven by changes in the tails or skewness of the disruption distribution rather than a uniform shift in typical papers.\",\"limits\":\"This analysis cannot establish a causal effect of team size on disruption. Statistical significance is not assessed, so it is unknown whether the observed differences exceed sampling variability. Findings are restricted to the 75–90 citation percentile stratum and may not generalize to other citation bands. The sensitivity of the mean versus the stability of the median implies unexamined distributional shape differences that these summary statistics alone cannot characterize. No inference can be made about mechanisms underlying the observed patterns.\"}"
+}

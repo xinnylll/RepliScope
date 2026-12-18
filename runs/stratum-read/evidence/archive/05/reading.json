@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "field": "v0",
+      "finding": "The percentile rank of the group mean disruption within a 10,000-draw sample of all disruptions declines from 90.71 percentile for team size 1 (n=126,705) to 22.29 percentile for team size 10 (n=17,439), with the steepest drop occurring between team sizes 1 and 4 (90.71 to 37.96 percentile)."
+    },
+    {
+      "field": "v1",
+      "finding": "The percentile rank of the group median disruption within a sampled reference distribution decreases modestly from 35.31 percentile for team size 1 to 27.53 percentile for team size 10, remaining in a narrow band between approximately 27 and 36 percentile across all team sizes."
+    },
+    {
+      "field": "v2",
+      "finding": "The percentile rank of the group mean disruption within the full all-disruption distribution falls from 91.01 percentile for team size 1 to 22.42 percentile for team size 10, closely tracking v0."
+    },
+    {
+      "field": "v3",
+      "finding": "The mean of individual article percentile ranks within the all-disruption distribution declines gradually from 46.41 percentile for team size 1 to 33.26 percentile for team size 10, a total range of about 13 percentile points."
+    },
+    {
+      "field": "v4",
+      "finding": "The median of individual article percentile ranks within the all-disruption distribution decreases slightly from 35.02 percentile for team size 1 to 27.63 percentile for team size 10, spanning roughly 7 percentile points."
+    },
+    {
+      "field": "v5",
+      "finding": "The percentile rank of the group median disruption within the full all-disruption distribution mirrors v1, declining from 35.02 percentile for team size 1 to 27.63 percentile for team size 10."
+    }
+  ],
+  "conclusion": "Within the 90–95 citation band, the interpretation of Wu, Wang, and Evans (2019) Figure 3a—that larger teams are associated with lower disruption—is directionally consistent across all six measurement definitions: every metric shows a monotonic or near-monotonic decline as team size increases from 1 to 10. However, the magnitude of this association is highly sensitive to the choice of summary statistic. Mean-based measures (v0, v2) show a large difference of approximately 68–69 percentile points between solo-authored and 10-author papers, while median-based measures (v1, v4, v5) show only a 7–8 percentile-point difference, and the mean-of-percentiles measure (v3) shows an intermediate ~13 percentile-point difference. The scientific interpretation is therefore robust in direction but not in effect size across defensible measurement choices.",
+  "limits": "These data describe associations within a single citation stratum (90–95) and cannot support causal claims about team size affecting disruption. Statistical significance is not assessed. The results do not indicate whether the pattern generalizes to other citation bands. Differences between metrics may reflect skewness in the underlying disruption distribution rather than substantive disagreement, and no single metric can be identified as definitively correct from these data alone."
+}

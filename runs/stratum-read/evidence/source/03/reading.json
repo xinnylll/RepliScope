@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "field": "v3",
+      "finding": "The mean disruption score declines from 0.0039 for solo-authored papers (team=1, n=687,668) to 0.0008 for two-author papers (team=2, n=1,373,669), crosses zero at team=3 (-0.00003), and continues decreasing to -0.0020 for ten-author papers (team=10, n=70,702)."
+    },
+    {
+      "field": "v4",
+      "finding": "The median disruption score is negative across all team sizes, ranging from -0.0013 (team=1) to -0.0015 (team=2), with minimal variation and no consistent monotonic trend as team size increases from 1 to 10."
+    },
+    {
+      "field": "v0",
+      "finding": "The percentile rank of the group mean disruption within a resampled reference distribution decreases from 85.95 (team=1) to 79.70 (team=2), 51.65 (team=4), and stabilizes near 38.57–39.52 for teams of 7 through 10."
+    },
+    {
+      "field": "v1",
+      "finding": "The percentile rank of the group median disruption remains tightly clustered between 42.95 (team=2) and 45.90 (team=9), showing no systematic directional change with team size."
+    },
+    {
+      "field": "v2",
+      "finding": "The percentile rank of the group mean within the full population disruption distribution mirrors v0, declining from 86.12 (team=1) to 38.43 (team=10)."
+    },
+    {
+      "field": "v5",
+      "finding": "The log-transformed mean disruption (ln(mean + 2)) decreases monotonically from 0.6951 (team=1) to 0.6921 (team=10), a total range of approximately 0.003 log units."
+    }
+  ],
+  "conclusion": "Within the 50–75 citation band, the interpretation that larger teams are associated with lower disruption scores is robust when the outcome is summarized by means (v3, v0, v2, v5), which consistently decline as team size increases from 1 to 10. However, this pattern is not observed when using medians (v4, v1), which remain nearly constant and slightly negative regardless of team size. The association between team size and disruption in this stratum therefore depends on whether central tendency is measured by the mean or the median.",
+  "limits": "These data describe associations within a single citation stratum and cannot establish causation. The sensitivity to the choice of summary statistic (mean vs. median) limits generalizability of any single interpretation. Percentile-based metrics (v0, v1) depend on the specific reference distribution sampled. No statistical significance testing was performed, so the precision of these estimates is unknown. Findings are restricted to papers receiving 50–75 citations and may not apply to other citation strata."
+}

@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "field": "v0",
+      "finding": "The percentile of the sampled mean disruption score relative to a reference sample declines from 81.0 percentile for team size 1 (n=435,762) to 75.09 percentile for team size 10 (n=23,772), with a monotonic decrease across intermediate sizes (e.g., 78.88 at team 2, 77.37 at team 5)."
+    },
+    {
+      "field": "v1",
+      "finding": "The percentile of the sampled median disruption score increases slightly from 62.04 percentile at team size 1 to 63.46 percentile at team size 10, remaining within a narrow band of approximately 62.0 to 63.5 percentiles across all team sizes."
+    },
+    {
+      "field": "v2",
+      "finding": "The percentile of the stratum mean disruption against the full distribution decreases from 80.29 percentile (team 1) to 74.48 percentile (team 10), closely tracking v0 and showing a consistent decline of roughly 6 percentile points over the series."
+    },
+    {
+      "field": "v3",
+      "finding": "The mean of individual article disruption percentiles rises from 58.51 percentile (team 1) to 62.34 percentile (team 10), indicating that the average rank of individual papers within each group shifts upward by about 3.8 percentile points as team size increases."
+    },
+    {
+      "field": "v4",
+      "finding": "The median of individual article disruption percentiles increases from 61.64 percentile (team 1) to 63.19 percentile (team 10), a modest rise of approximately 1.5 percentile points across the series."
+    },
+    {
+      "field": "v5",
+      "finding": "The percentile of the stratum median disruption against the full distribution mirrors v4, rising from 61.64 percentile (team 1) to 63.19 percentile (team 10), with values nearly identical to v4 at every team size."
+    }
+  ],
+  "conclusion": "Within the 0–10 citation band, the relationship between team size and disruption is not robust to the choice of measurement definition. Mean-based metrics (v0, v2) associate larger teams with lower disruption percentiles (declining ~6–7 percentile points from team 1 to team 10), while median-based metrics (v1, v4, v5) and the mean-of-percentiles metric (v3) associate larger teams with higher disruption percentiles (increasing ~1.5–4 percentile points). The direction of the observed association reverses depending on whether central tendency is summarized by the mean or the median, or whether aggregation occurs before or after ranking. This indicates that the interpretation of Wu, Wang, and Evans (2019) Figure 3a for this citation stratum is sensitive to defensible analytical choices regarding outcome measurement.",
+  "limits": "No causal effect of team size on disruption can be inferred from these observational associations. Statistical significance cannot be claimed because no variance estimates, confidence intervals, or hypothesis tests are provided. Findings are restricted to the 0–10 citation band and may not generalize to other citation strata. The sensitivity to measurement choice does not identify which metric is more valid; it only demonstrates that conclusions differ across them."
+}

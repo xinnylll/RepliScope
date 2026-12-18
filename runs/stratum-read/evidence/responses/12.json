@@ -1,0 +1,17 @@
+{
+  "request": "ec4f397af33378f3a4878117701c70385feffcc920702b2551f4b5bb909759fe",
+  "id": "chatcmpl-4001a26f-7f0e-9919-97ba-b87423701a55",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1743,
+    "total_tokens": 2341,
+    "completion_tokens": 598,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1743
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 12.906,
+  "text": "{\"series\":[{\"field\":\"v0\",\"finding\":\"The percentile rank of the mean disruption score (relative to a 10,000-observation sample) declines from 94.4 percentile for team size 1 to 17.62 percentile for team size 10, with a sharp drop between team sizes 4 (80.25) and 5 (37.12).\"},{\"field\":\"v1\",\"finding\":\"The percentile rank of the median disruption score (relative to a 10,000-observation sample) declines from 36.72 percentile for team size 1 to 20.42 percentile for team size 10.\"},{\"field\":\"v2\",\"finding\":\"The percentile rank of the mean disruption within the full distribution decreases from 94.51 percentile for team size 1 to 17.80 percentile for team size 10, closely tracking v0.\"},{\"field\":\"v3\",\"finding\":\"The mean of individual article percentile ranks declines from 49.26 percentile for team size 1 to 29.62 percentile for team size 10.\"},{\"field\":\"v4\",\"finding\":\"The median of individual article percentile ranks declines from 36.51 percentile for team size 1 to 20.55 percentile for team size 10.\"},{\"field\":\"v5\",\"finding\":\"The percentile rank of the median disruption within the full distribution declines from 36.51 percentile for team size 1 to 20.55 percentile for team size 10, closely tracking v1 and v4.\"}],\"conclusion\":\"Across all six measurement definitions in the 95–100 citation band, higher author team sizes are associated with lower disruption scores. Mean-based metrics (v0, v2) show a large absolute decline of approximately 77 percentile points from team size 1 to 10, while median-based metrics (v1, v4, v5) and the mean-of-percentiles metric (v3) show smaller but consistent declines of approximately 16 to 20 percentile points over the same range. The scientific interpretation of Wu, Wang, and Evans (2019), Figure 3a—that larger teams are associated with less disruptive science—appears robust to these defensible choices in measuring the outcome, as the direction of association is preserved across all formulas.\",\"limits\":\"These data describe associations within a single citation stratum (95–100 citations) and do not establish causation. Statistical significance cannot be inferred from the provided values. The magnitude of the association varies substantially depending on whether means or medians are used, indicating sensitivity to distributional shape. Findings may not generalize to other citation bands or fields, and unmeasured confounders could account for the observed patterns.\"}"
+}

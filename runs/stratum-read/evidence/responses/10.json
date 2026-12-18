@@ -1,0 +1,17 @@
+{
+  "request": "500271cefa7980b8ea1581d0e68e97e8fc0b6079582d8ad70181940c6616894e",
+  "id": "chatcmpl-5eab0558-2ccf-93e2-9525-bd727fbc4851",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1742,
+    "total_tokens": 2479,
+    "completion_tokens": 737,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1742
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 15.203,
+  "text": "{\"series\":[{\"field\":\"v0\",\"finding\":\"The percentile rank of the mean disruption score (relative to a 10,000-draw sample of all disruption values) declines from 88.49 percentile for team size 1 (n=394,861) to 28.18 percentile for team size 10 (n=48,946), with the steepest drop occurring between team sizes 1 and 4 (88.49 to 40.38 percentile).\"},{\"field\":\"v1\",\"finding\":\"The percentile rank of the median disruption score remains nearly constant across team sizes, ranging narrowly from 34.56 percentile (team size 3, n=750,123) to 38.46 percentile (team size 1, n=394,861), ending at 35.50 percentile for team size 10.\"},{\"field\":\"v2\",\"finding\":\"The percentile rank of the group mean within the full all-disruption distribution mirrors v0, decreasing from 88.84 percentile (team size 1) to 28.29 percentile (team size 10).\"},{\"field\":\"v3\",\"finding\":\"The mean of individual article percentile ranks decreases modestly from 47.06 percentile (team size 1) to 38.37 percentile (team size 10), a total range of approximately 8.7 percentile points.\"},{\"field\":\"v4\",\"finding\":\"The median of individual article percentile ranks is stable, varying only from 34.23 percentile (team size 3) to 38.33 percentile (team size 1) across all team sizes.\"},{\"field\":\"v5\",\"finding\":\"The percentile rank of the group median within the full distribution is stable, ranging from 34.23 percentile (team size 3) to 38.33 percentile (team size 1), closely tracking v1 and v4.\"}],\"conclusion\":\"For articles in the 75–90 citation band, the observed association between team size and disruption depends heavily on whether the outcome is summarized by the mean or the median. Mean-based measurements (v0, v2) show a large negative association, with solo-authored papers near the 88th–89th percentile of the overall disruption distribution and 10-author papers near the 28th–29th percentile. In contrast, median-based measurements (v1, v4, v5) and the mean-of-percentiles (v3) are comparatively flat, with medians consistently falling near the 34th–38th percentile regardless of team size. The interpretation of Wu, Wang, and Evans (2019) Figure 3a—that larger teams are associated with less disruptive science—is therefore not robust to defensible choices in measuring central tendency within this stratum; it holds under mean-based summaries but largely disappears under median-based summaries.\",\"limits\":\"This analysis is restricted to a single citation stratum (75–90) and cannot be generalized to other citation levels. No causal relationship between team size and disruption can be inferred from these observational data. Statistical significance is not assessed. The sensitivity of the mean to extreme values suggests that differences in the tails of the disruption distributions across team sizes may drive the divergence between mean- and median-based results, but the shape of those tails cannot be determined from the provided summary statistics alone.\"}"
+}

@@ -1,0 +1,17 @@
+{
+  "request": "03460047e7bab7c54bb654e12a168362f381bc076941f25a693c910887a29467",
+  "id": "chatcmpl-7255800c-c56c-9f46-9767-8b918e028b17",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1763,
+    "total_tokens": 2472,
+    "completion_tokens": 709,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1763
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 15.328,
+  "text": "{\"series\":[{\"field\":\"v3 (mean disruption)\",\"finding\":\"The mean disruption score decreases from 0.00111 for single-author papers (n=435,762) to 0.00010 for ten-author papers (n=23,772), with a slight non-monotonic increase at team size 10 (0.000098). All values are near zero.\"},{\"field\":\"v4 (median disruption)\",\"finding\":\"The median disruption score is negative across all team sizes, ranging from -0.000188 (team=1) to -0.000128 (team=10), showing minimal variation and no consistent monotonic trend with team size.\"},{\"field\":\"v0 (percentile of mean vs. sampled distribution)\",\"finding\":\"The percentile rank of the stratum mean within a 10,000-draw sample of all disruption scores declines from 81.0 (team=1) to 75.09 (team=10), indicating that solo-authored means sit higher in the overall distribution than larger-team means.\"},{\"field\":\"v1 (percentile of median vs. sampled distribution)\",\"finding\":\"The percentile rank of the stratum median within the sampled distribution remains nearly constant, moving only from 62.04 (team=1) to 63.46 (team=10), suggesting medians occupy a similar relative position regardless of team size.\"},{\"field\":\"v2 (percentile of mean vs. full distribution)\",\"finding\":\"The percentile rank of the stratum mean within the full all-disruption distribution mirrors v0, declining from 80.29 (team=1) to 74.48 (team=10).\"},{\"field\":\"v5 (log(mean + 2))\",\"finding\":\"The log-transformed mean ranges narrowly from 0.69370 (team=1) to 0.69320 (team=8), reflecting the extremely small absolute differences in raw means compressed by the logarithmic transformation.\"}],\"conclusion\":\"Across six defensible measurement definitions for the 0-10 citation band, the association between team size and disruption is numerically negligible. Mean-based metrics (v0, v2, v3, v5) show a weak decline in disruption as team size increases from 1 to 10, but the absolute differences in raw disruption scores (v3) are on the order of 10^-4 to 10^-3. Median-based metrics (v1, v4) are essentially flat and slightly negative across all team sizes. The interpretation of Wu, Wang, and Evans (2019) Figure 3a—that larger teams produce less disruptive work—is directionally preserved in mean-based measures within this low-citation stratum, but the effect magnitude is vanishingly small and highly sensitive to whether the mean or median is used.\",\"limits\":\"This analysis cannot establish causality between team size and disruption. The near-zero absolute magnitudes and sensitivity to aggregation method (mean vs. median) limit substantive interpretation. Findings apply only to the 0-10 citation band and cannot be generalized to higher-citation strata. Statistical significance is not assessed, and the influence of field-level or temporal confounders within this stratum is unknown.\"}"
+}

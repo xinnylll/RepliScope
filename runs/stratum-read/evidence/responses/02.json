@@ -1,0 +1,17 @@
+{
+  "request": "5af0ba8eda61911e2727a0e53b3e2517dfed05279a2e2772290c3acfac1b0b36",
+  "id": "chatcmpl-2b19499b-283c-9214-b0b3-b90b4b19ad69",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 1793,
+    "total_tokens": 2440,
+    "completion_tokens": 647,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 1793
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 14.547,
+  "text": "{\"series\":[{\"field\":\"v3\",\"finding\":\"Mean disruption (unitless) declines from 0.00205 for solo-authored papers to 0.00094 for teams of 2, crosses zero between team sizes 5 (0.00006) and 6 (−0.00025), and reaches −0.00043 for teams of 10.\"},{\"field\":\"v4\",\"finding\":\"Median disruption (unitless) is near zero and relatively stable across all team sizes, ranging from −0.00024 (team size 1) to −0.00035 (team size 10), with no clear monotonic trend.\"},{\"field\":\"v0\",\"finding\":\"The percentile rank of the stratum mean within a resampled reference distribution falls from 83.38 (team size 1) to 57.10 (team size 10), indicating that solo papers occupy a higher relative position than large-team papers.\"},{\"field\":\"v1\",\"finding\":\"The percentile rank of the stratum median within a resampled reference distribution remains tightly clustered between 58.39 (team size 2) and 60.61 (team size 1), showing minimal variation by team size.\"},{\"field\":\"v2\",\"finding\":\"The percentile rank of the stratum mean within the full disruption distribution decreases from 83.01 (team size 1) to 56.57 (team size 10), mirroring the pattern in v0.\"},{\"field\":\"v5\",\"finding\":\"The log-transformed mean disruption (log units) varies narrowly from 0.69417 (team size 1) to 0.69291 (team size 9), a total range of approximately 0.0013 log units.\"}],\"conclusion\":\"For articles in the 10–50 citation band, the interpretation of a negative association between team size and disruption is robust when measured by means (v3) or mean-based percentile ranks (v0, v2), which consistently decline as team size increases from 1 to 10. However, this pattern is not observed when using medians (v4) or median-based percentile ranks (v1), which remain nearly constant near zero and near the 59th percentile respectively, nor when applying a log transformation to the mean (v5), which compresses the variation to a negligible range. The scientific interpretation is therefore sensitive to whether central tendency is summarized by the mean versus the median and to the scale on which the outcome is expressed.\",\"limits\":\"No causal effect of team size on disruption can be inferred from these observational strata. Statistical significance is not assessed. The findings apply only to articles receiving 10–50 citations and cannot be generalized to other citation bands. The choice among mean, median, percentile rank, and log-transformation each reflects different distributional properties, so no single metric is established as definitively correct. Measurement definitions beyond those provided are not evaluated.\"}"
+}

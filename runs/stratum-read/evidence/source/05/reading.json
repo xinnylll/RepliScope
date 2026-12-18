@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "field": "v3",
+      "finding": "The mean disruption score declines from 0.0104 for solo-authored articles (team=1, n=126,705) to -0.0056 for ten-author articles (team=10, n=17,439), crossing zero between team sizes 2 (0.0024) and 3 (-0.0001)."
+    },
+    {
+      "field": "v4",
+      "finding": "The median disruption score is negative across all team sizes, ranging from -0.0025 (team=1) to -0.0040 (team=10), with a narrow total spread of approximately 0.0015 units."
+    },
+    {
+      "field": "v0",
+      "finding": "The percentile rank of the group mean within a sampled reference distribution falls from 90.71 (team=1) to 22.29 (team=10), with the steepest drop occurring between team sizes 1 and 4 (90.71 to 37.96)."
+    },
+    {
+      "field": "v1",
+      "finding": "The percentile rank of the group median within a sampled reference distribution remains relatively stable, moving only from 35.31 (team=1) to 27.53 (team=10), a range of about 8 percentile points."
+    },
+    {
+      "field": "v2",
+      "finding": "The percentile rank of the group mean within the full population distribution mirrors v0, declining from 91.01 (team=1) to 22.42 (team=10)."
+    },
+    {
+      "field": "v5",
+      "finding": "The log-transformed mean (log(mean + 2)) decreases slightly from 0.6983 (team=1) to 0.6903 (team=10), a difference of 0.008 on the log scale."
+    }
+  ],
+  "conclusion": "Across all six measurement definitions in the 90-95 citation band, larger team sizes are associated with lower disruption scores. The direction of this association is consistent whether using raw means (v3), medians (v4), percentile ranks of means (v0, v2), or log-transformed means (v5). However, the apparent magnitude of the relationship varies substantially by metric: mean-based percentile ranks (v0, v2) show a large shift of roughly 68 percentile points from team size 1 to 10, while the median-based percentile rank (v1) shifts by only about 8 points and the raw median (v4) changes by just 0.0015 units. This indicates that the qualitative pattern—larger teams associated with less disruptive work—is robust to defensible measurement choices, but the quantitative strength of the association is highly sensitive to whether the mean or median is used as the summary statistic.",
+  "limits": "These data describe associations within a single citation stratum (90-95th percentile) and cannot establish causal effects of team size on disruption. The differing sensitivity of mean-based versus median-based metrics suggests the underlying disruption distributions may be skewed, meaning the choice of central tendency measure heavily influences effect size interpretation. No statistical significance testing was performed, so the precision of these estimates is unknown. Findings from this specific citation band may not generalize to other citation strata or disciplines."
+}

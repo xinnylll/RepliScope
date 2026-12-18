@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "field": "v3",
+      "finding": "The mean disruption score declines monotonically from 0.0236 for solo-authored articles (team=1, n=144,486) to -0.0077 for ten-author articles (team=10, n=20,698), crossing zero between team sizes 4 (0.0009) and 5 (-0.0022)."
+    },
+    {
+      "field": "v4",
+      "finding": "The median disruption score is negative across all team sizes, ranging from -0.0023 (team=1) to -0.0063 (team=10), with a consistent monotonic decrease as team size increases."
+    },
+    {
+      "field": "v0",
+      "finding": "The percentile rank of the stratum's mean disruption within a bootstrap sample of all disruption scores drops sharply from 94.4 (team=1) to 17.6 (team=10), indicating that larger-team means fall progressively lower in the overall distribution."
+    },
+    {
+      "field": "v1",
+      "finding": "The percentile rank of the stratum's median disruption within a bootstrap sample declines from 36.7 (team=1) to 20.4 (team=10), showing a similar but less steep downward trend than the mean-based percentile."
+    },
+    {
+      "field": "v2",
+      "finding": "The percentile rank of the stratum's mean within the full all_disruption distribution mirrors v0 closely, decreasing from 94.5 (team=1) to 17.8 (team=10)."
+    },
+    {
+      "field": "v5",
+      "finding": "The log-transformed mean (ln(mean + 2)) decreases slightly from 0.7049 (team=1) to 0.6893 (team=10), reflecting the same negative association on a compressed scale."
+    }
+  ],
+  "conclusion": "Across all six measurement definitions—raw mean, raw median, bootstrap percentiles of mean and median, population percentile of the mean, and log-transformed mean—the data consistently show a negative association between team size and disruption within the 95–100 citation band. Solo-authored papers exhibit the highest disruption values, while ten-author papers exhibit the lowest. The direction and monotonicity of this pattern are invariant to whether central tendency is measured by the mean or median, whether the outcome is expressed in raw units or log-transformed units, and whether it is evaluated as an absolute value or as a percentile rank relative to the broader corpus. This indicates that the scientific interpretation of Wu, Wang, and Evans (2019), Figure 3a, is robust to these defensible choices in measuring the outcome.",
+  "limits": "This analysis is restricted to a single citation stratum (band 95–100) and cannot be generalized to articles with fewer citations. The observed associations do not establish causation; unmeasured confounders such as field, topic complexity, or institutional resources may jointly influence team size and disruption. No statistical significance tests were performed, so the precision of these estimates is not quantified. Percentile-based metrics (v0, v1, v2) depend on the specific bootstrap samples and reference distributions used, which may affect their exact numerical values."
+}
