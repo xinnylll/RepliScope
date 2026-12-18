@@ -4,10 +4,15 @@
 
 The [extension](FIG3A.md) examines how the team-size gradient varies with citations and compares two ways of defining disruption ranks in Fig. 2a. It retains the original releases, commits both versions of the input validator, and distinguishes model-generated diagnoses from later numerical checks. The original synthetic controls apply to the earlier Fig. 2a agent only.
 
+The [v1.4.0 follow-up](SENSITIVITY.md) applies two independently chosen sets of measures to the same 60 Fig. 3a cells. One plan had access to the earlier Fig. 2a proposal. A separate review of every claim and a single reading of every plan and band followed the initial reports. The earlier [v1.3.0 study](https://github.com/xinnylll/RepliScope/releases/tag/v1.3.0) remains available.
+
 ## Which record answers which question?
 
 | Directory | What happened |
 |---|---|
+| [`runs/sensitivity`](runs/sensitivity/evidence/) | Two locked plans. Twelve calls including six rejected column citations and the recorded continuation. |
+| [`runs/claim-audit`](runs/claim-audit/evidence/) | Each of the twelve claims received a separate SQL check. Twenty-five calls including a query repair. |
+| [`runs/stratum-read`](runs/stratum-read/evidence/) | Twelve fresh contexts, one per band and plan, with only the study question, formulas and measurements. |
 | `runs/fig3a-initial` | The source reader stopped after four receipts because the validator rejected real data-profile identifiers. |
 | `runs/fig3a` | The same 4 receipts plus 12 further calls. The log includes the validator revision and two failed SQL attempts. [Decisions and errors](FIG3A.md) |
 | `deliverables/study` | The canonical combined report, linked source editions, full-reference checks, simulation counts and color verification. |

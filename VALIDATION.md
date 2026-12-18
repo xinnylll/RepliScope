@@ -1,8 +1,18 @@
 # Validation record
 
-## Two-panel study
+## Release v1.4.0
 
-The [main report](deliverables/study/RepliScope-Report.pdf) is assembled from receipts. The [Fig. 3a evidence index](FIG3A.md) separates successful tests from rejected claims and identifies the single pre-lock validator revision. Checks performed for this edition include the following.
+We disabled network connections and removed model credentials during the full replay. On Windows, **Python 3.12.14 and 3.13.2 each passed 75 tests**. Both reconstructed all 77 requests and produced byte-identical copies of the two standalone reproduction PDFs and the 14-page [main report](deliverables/study/RepliScope-Report.pdf). [Run the checks](REPRODUCE.md#replay-the-sensitivity-study).
+
+* The first 28 requests reproduce Fig. 2a and Fig. 3a. Both sets of original estimates, responses and standalone reports remain unchanged. Pages 2–11 match the original text except for continuous numbering. Bookmarks open pages 1, 2, 6, 7, 12, 13 and 14.
+* The [follow-up](SENSITIVITY.md) contributed 49 more requests. We checked the original private payloads locally and reconstructed the public request hashes separately. All 12 sensitivity responses survive, including six validation errors and the first 29 events before a metadata rule changed. Each plan was fixed before either plan's results were computed.
+* Replaying the 25 audit calls executes the agent's SQL, reproduces the first rejected query and checks all 12 decisions. The 12 stratum readings use fresh contexts containing only the question, formulas and original rows. A synthetic test modifies a claim's context and another changes an answer. Both changes cause validation to fail.
+* The [independent ranking implementation](study/strata.py) sorts 24,174,022 scores, assigns midranks to ties and checks both plans of 60 × 6 measurements. All 60 decompositions recover the average article rank. Counts of D > 0, D = 0 and D < 0 sum to the ten original group sizes and to 23,573,988 articles overall.
+* These checks verify reconstruction and arithmetic. They cannot establish that a model judgment is correct or that a fresh model call will return identical text. Developers knew the direction of the prior exploratory calculation. The two additional reviews were registered after the first reports.
+
+## Earlier two-panel study (v1.3.0)
+
+The [11-page report](https://github.com/xinnylll/RepliScope/releases/tag/v1.3.0) was assembled from receipts. The [Fig. 3a evidence index](FIG3A.md) separates successful tests from rejected claims and identifies the single pre-lock validator revision. Checks performed for this edition include the following.
 
 - Python 3.12.14 and 3.13.2 passed 50 tests, including the earlier 32. The additional tests exercise synthetic grouping and keyed scoring, restricted queries, isolation of the second review, exact continuation of the interrupted prefix, tampering, offline replay, small enumerated sampling distributions and the final report's page text.
 - The combined PDF has a single counter per page, running from 1/11 through 11/11. Bookmarks point to pages 1, 2, 6 and 7. Tests compare every character on pages 2–11 against the source sections except for that counter. Missing counters stop assembly. The standalone reports retain their original bytes.
@@ -49,7 +59,9 @@ The live backend, the original comparison and the two synthetic batches were exe
 
 ## Provider usage
 
-The saved study contains **190 unique response IDs** from qwen3.8-flash and **944,656 provider-reported total tokens** across development, controls, trials and release checks. Seven receipts were copied when preserving the failed parent of the recovered execution. Counts are deduplicated by response ID. These are usage measures, not a bill. No monetary cost is inferred. The first completed unattended comparison arm alone has 9 responses and 38,831 tokens. The final clean CLI execution has 12 responses.
+The five runs linked to the v1.4.0 report contain **77 distinct response IDs** and **429,228 provider-reported tokens**. The three new stages used qwen3.8-max-0902 at temperature zero with 125,923, 63,393 and 29,913 tokens respectively, totaling **219,229**. Across all releases, controls and development histories in this checkout, 275 receipt files represent 264 distinct IDs and 1,358,617 tokens after removing copied prefixes. No fees are inferred.
+
+The earlier Flash study contains **190 unique response IDs** from qwen3.8-flash and **944,656 provider-reported total tokens** across development, controls, trials and release checks. Seven receipts were copied when preserving the failed parent of the recovered execution. Counts are deduplicated by response ID. These are usage measures, not a bill. No monetary cost is inferred. The first completed unattended comparison arm alone has 9 responses and 38,831 tokens. The final clean CLI execution has 12 responses.
 
 ## Local anchors
 
@@ -62,6 +74,10 @@ The saved study contains **190 unique response IDs** from qwen3.8-flash and **94
 | Wording repeat registration | `d70461ccd11e606af78fade1481d7a3edb90cb4d7aa11c9646f1e224f2e88316` |
 | Wording repeat closure | `d83d0ef9d3e0d73b26509282568afd06b118bb4d1c7bda5354771065fae29104` |
 | Fresh release CLI event chain | `3f925b97a7f1f4613509b95290127f73392283aad454847877463c234c460b43` |
+| Fig. 3a formal reproduction | `39df929668a8b2a56c236a00b5b3ee4c43b27a9e5edd165b93c3ce736aca5b62` |
+| Paired sensitivity study | `a2b386c5a120421aee80e64db538c5ceb81ccf89af60aef783a1c337b5bbdbfa` |
+| Claim audit | `94104fea40f28e718741f1138284a718ea319031a7576b22a45d201321fe5337` |
+| Separate stratum readings | `9537b314d425b3dff50219f0f7a2f221907d7299006a955a34875d5b5579768a` |
 
 These anchors use canonical JSON or the last event digest. The separate SHA256SUMS inventory hashes raw file bytes, so the values have different purposes. Run `python verify_package.py` before regenerating any deliverable.
 

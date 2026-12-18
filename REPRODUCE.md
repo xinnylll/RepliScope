@@ -2,9 +2,9 @@
 
 ## Start with the two-panel study
 
-Download the [v1.3.0 source ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.3.0.zip) or check out tag `v1.3.0`. Keep its `SHA256SUMS` file. The [main report](deliverables/study/RepliScope-Report.pdf) and [release PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.3.0/RepliScope-Report.pdf) have identical bytes. Its bookmarks open the overview (p. 1), Fig. 2a (pp. 2–5), sensitivity analysis (p. 6) and reviewed Fig. 3a study (pp. 7–11). The assembler renumbers the footers in the combined copy only. The [Fig. 3a record](FIG3A.md) explains the interrupted run and corrections to the model's prose.
+Download the [v1.4.0 source ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.4.0.zip) or check out tag `v1.4.0`. Keep its `SHA256SUMS` file. The [main report](deliverables/study/RepliScope-Report.pdf) and [release PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.4.0/RepliScope-Report.pdf) have identical bytes. Its bookmarks open the overview (p. 1), Fig. 2a (pp. 2–5), Fig. 2a sensitivity (p. 6), the reviewed Fig. 3a study (pp. 7–11), the matched comparison (p. 12), agent evidence (p. 13) and sign shares (p. 14). The assembler renumbers the footers in the combined copy only. The [Fig. 3a record](FIG3A.md) explains the interrupted run and corrections to the model's prose.
 
-From the extracted project root, standard Python can check the supplied files, provider-response links, locked estimates, both sensitivity gaps, all 60 residuals, slopes, interval counts and report receipts. The second command also regrades the original synthetic evaluation. Neither requires a key or a cache.
+From the extracted project root, standard Python can check the supplied files, provider-response links, locked estimates, both sensitivity gaps, all 60 residuals, slopes, interval counts, 12 claim audits, 12 separate readings, sign totals and report receipts. The second command also regrades the original synthetic evaluation. Neither requires a key or a cache.
 
 ```text
 python -m study.check
@@ -20,7 +20,7 @@ python -m study.check --data cache
 python -m unittest discover -s tests -v
 ```
 
-Full replay compares the digests of all 12 + 16 requests, reruns both estimators and every requested diagnostic, and regenerates the PDFs without a provider. A mismatch stops replay. Differences in SQLite or numerical libraries can affect exact matching. The ledger records the study environment. To focus on the new panel or rebuild a report in a new directory, use the following independent commands.
+Full replay reconstructs **77 requests** across the five runs (12 + 16 + 12 + 25 + 12). It reruns the estimators, diagnostic queries, independent tie and sign checks, then regenerates the PDFs without contacting a provider. A mismatch stops replay. Differences in SQLite or numerical libraries can affect exact matching. The ledger records the study environment. To focus on the new panel or rebuild a report in a new directory, use the following independent commands.
 
 ```text
 python -m investigation verify --out runs/fig3a
@@ -30,6 +30,34 @@ python -m study.bind_study --out local/checked-study
 ```
 
 The first command checks the ledger and stage order. The second recomputes the experiment. The third reissues Fig. 2a with its rank-order analysis. The fourth publishes both panels from their closed records and supplied numerical audits. It only accepts the reviewed experiment. The original CLI transcript preserves unverified prose after its numerical pages.
+
+## Replay the sensitivity study
+
+The [evidence guide](SENSITIVITY.md) explains the chronology. These focused commands never call a provider. Use the installed dependencies. Only the commands with `--data` need the article cache. The three CSV exports expect new paths in an existing directory.
+
+```text
+python -m sensitivity verify --protocol protocols/sensitivity.json --out runs/sensitivity
+python -m finish_sensitivity replay --out runs/sensitivity --data cache
+python -m claim_audit replay --protocol protocols/claim-audit.json --out runs/claim-audit
+python -m stratum_read replay --protocol protocols/stratum-read.json --out runs/stratum-read
+python -m study.trends --out new-trends.csv
+python -m study.balance --data cache --out new-balance.csv
+python -m study.strata --data cache --out new-strata.csv
+```
+
+For this published study, `finish_sensitivity replay` reconstructs the first seven calls, the stopped log, the registered adjustment for metadata and the remaining five calls. The other two replays reconstruct the literal assertions and per-stratum inputs without needing the worksheet. The three exports correspond to [trends.csv](deliverables/study/trends.csv), [balance.csv](deliverables/study/balance.csv) and [strata.csv](deliverables/study/strata.csv). The reviewer scripts never supply data to the model.
+
+### Optional new sensitivity experiment
+
+The following commands **incur model charges** during `run`. Use a new directory and a registered protocol. The two arms share the fixed Fig. 3a groups. One also reads the full prior Fig. 2a proposal. Neither receives prior measurements or review text. A new agent can choose different expressions or stop at validation. The paired run has a budget of 20 requests including errors.
+
+```text
+python -m sensitivity register --protocol new-sensitivity.json
+python -m sensitivity run --protocol new-sensitivity.json --data cache --out local/new-sensitivity
+python -m sensitivity replay --protocol new-sensitivity.json --data cache --out local/new-sensitivity
+```
+
+Use ordinary `sensitivity replay` for a new uninterrupted run. The published continuation refers only to the exact recorded prefix. For separate live audits, `claim_audit` and `stratum_read` have their own `register` and `run` commands. They read the **published** sensitivity records under `runs/sensitivity`. They are independent of any new live run in `local/`. The reviewed PDF and the independent cross-checks are specific to the published plans.
 
 ### Optional independent checks
 

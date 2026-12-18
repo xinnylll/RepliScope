@@ -2,7 +2,9 @@
 
 [Main report](deliverables/study/RepliScope-Report.pdf) · [Reviewed Fig. 3a](deliverables/study/fig3a/RepliScope-Fig3a.pdf) · [Full point table](runs/fig3a/evidence/point_errors.csv) · [Run instructions](REPRODUCE.md) · [Home](README.md)
 
-The [paper](https://doi.org/10.1038/s41586-019-0941-9) reports a stronger decrease in disruption with team size for highly cited articles. Our six fitted slopes range from **−0.685** to **−10.377** percentile points per additional author. The published slopes range from −0.854 to −10.360. All six lines slope down. Four of 54 adjacent reconstructed steps break the downward pattern. The fitted slopes describe these points only.
+The [paper](https://doi.org/10.1038/s41586-019-0941-9) reports a stronger decrease in disruption with team size for highly cited articles. Our six fitted slopes range from **−0.685** to **−10.377** percentile points per additional author. The published slopes range from −0.854 to −10.360. All six lines slope down when ranking the mean disruption score in each group. Four of 54 adjacent reconstructed steps break the downward pattern. The fitted slopes describe these points only.
+
+The [later sensitivity study](SENSITIVITY.md) compares this order of operations with averaging article ranks under a common reference. The second calculation gives two small positive slopes in the lowest bands and four negative slopes elsewhere. The original estimates and errors below remain unchanged.
 
 ## What was available when
 
