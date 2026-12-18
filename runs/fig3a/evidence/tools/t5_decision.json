@@ -1,0 +1,8 @@
+{
+  "observation": "The repeat test (t4) shows that cells G026 (team=5, band=10-50) and G049 (team=9, band=0-10) have 'inside'=0, meaning the published source values (67.19 and 66.9) fall outside the 2.5th-97.5th percentile range of 200 simulated reference draws. The simulation medians are ~74.03 and ~73.68 respectively. Both anomalous cells share a pattern: they belong to the second impact band (ilevel=2, label '10-50', where 1 < impact < 10), while all other bands for those team sizes match well. This suggests the issue is specific to how the ilevel=2 bin is defined or populated, not general sampling variability.",
+  "purpose": "Test whether the discrepancy in G026 and G049 is caused by an off-by-one boundary error in the impact binning. The code uses strict inequalities for ilevel=2 (1 < impact < 10), excluding articles with impact exactly equal to 1 or 10. If the published figure used inclusive boundaries (e.g., 1 <= impact <= 10), the mean disruption for this bin would change. I will compute the mean disruption for teamsize=5 and teamsize=9 under both the strict (code) and inclusive (hypothesized) definitions to see which produces a value closer to the published percentile when scored against the reference distribution.",
+  "tool": "query",
+  "args": {
+    "sql": "SELECT ts AS teamsize, label, COUNT(*) AS n, AVG(disruption) AS mean_disruption FROM ( SELECT teamsize AS ts, disruption, CASE WHEN impact > 1 AND impact < 10 THEN 'strict_1_to_10' WHEN impact >= 1 AND impact <= 10 THEN 'inclusive_1_to_10' END AS label FROM W WHERE teamsize IN (5, 9) AND impact > 0 ) sub WHERE label IS NOT NULL GROUP BY ts, label ORDER BY ts, label"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "answer": "Both investigations confirm that the reproduction pipeline closely matches 58 of 60 published data points and strongly supports the caption's substantive claim that disruption percentile decreases faster with team size for higher-impact articles. However, Investigation 2 corrects Investigation 1's overstatement of numerical agreement by identifying two cells (G026, G049) with ~7.5-point errors that fall outside 95% simulation intervals, likely due to outlier sensitivity in mean disruption values. Both investigations correctly identify a documented incompatibility between the caption's color description and the source code's colormap assignment.",
+  "findings": [
+    {
+      "claim": "Disruption percentile declines monotonically with team size across all six impact bands, and the magnitude of decline increases with impact level.",
+      "support": [
+        "t2",
+        "G001",
+        "G055",
+        "G002",
+        "G056",
+        "G003",
+        "G057",
+        "G004",
+        "G058",
+        "G005",
+        "G059",
+        "G006",
+        "G060"
+      ],
+      "scope": "The slope from team=1 to team=10 increases monotonically: 5.91 (band 0-10), 26.28 (10-50), 47.38 (50-75), 60.31 (75-90), 68.42 (90-95), 76.78 (95-100). This directly confirms caption claim P05."
+    },
+    {
+      "claim": "58 of 60 reproduced estimates match published source values within approximately 2 points and fall inside the 95% interval of 200 repeated reference-draw simulations.",
+      "support": [
+        "t4",
+        "G002",
+        "G003",
+        "G004",
+        "G005",
+        "G006",
+        "G007",
+        "G008",
+        "G009",
+        "G010",
+        "G011",
+        "G012",
+        "G013",
+        "G014",
+        "G015",
+        "G016",
+        "G017",
+        "G018",
+        "G019",
+        "G020",
+        "G021",
+        "G022",
+        "G023",
+        "G024",
+        "G025",
+        "G027",
+        "G028",
+        "G029",
+        "G030",
+        "G031",
+        "G032",
+        "G033",
+        "G034",
+        "G035",
+        "G036",
+        "G037",
+        "G038",
+        "G039",
+        "G040",
+        "G041",
+        "G042",
+        "G043",
+        "G044",
+        "G045",
+        "G046",
+        "G047",
+        "G048",
+        "G050",
+        "G051",
+        "G052",
+        "G053",
+        "G054",
+        "G055",
+        "G056",
+        "G057",
+        "G058",
+        "G059",
+        "G060"
+      ],
+      "scope": "The single 10,000-element random reference sample is sufficient for stable reproduction in the vast majority of cells. Investigation 1's blanket claim of close agreement across all 60 cells is corrected by Investigation 2's identification of two outliers."
+    },
+    {
+      "claim": "Cells G026 (team=5, band 10-50) and G049 (team=9, band 0-10) exhibit errors of 7.57 and 7.47 points respectively, falling outside the 95% simulation interval across 200 repeated draws.",
+      "support": [
+        "t4",
+        "G026",
+        "G049"
+      ],
+      "scope": "These discrepancies are not explained by sampling variability in the reference distribution. Investigation 1 incorrectly stated errors were mostly under 2 points for all cells; Investigation 2 correctly identified these as systematic anomalies."
+    },
+    {
+      "claim": "Mean disruption values for G026 and G049 are heavily influenced by outliers, while median disruption values align with neighboring cells that reproduce correctly.",
+      "support": [
+        "t6",
+        "G025",
+        "G026",
+        "G027",
+        "G049",
+        "G050"
+      ],
+      "scope": "Median disruption for G026 is -0.000322 versus neighbors G025 (-0.000134) and G027 (-0.001321); for G049 it is -0.000131 versus G050 (-0.000346). The means (stat column: 5.52e-05 for G026, 1.41e-05 for G049) differ by orders of magnitude from medians, confirming extreme outlier skew."
+    },
+    {
+      "claim": "Substituting the median for the mean does not resolve the G026/G049 discrepancy; median-based percentiles do not match source values.",
+      "support": [
+        "t7",
+        "G026",
+        "G049"
+      ],
+      "scope": "Median-based percentiles for G026 (59.07) and G049 (63.34) still diverge from source values (67.19 and 66.9). The original analysis likely used a different robust estimator or additional data filtering not present in the provided code."
+    },
+    {
+      "claim": "The caption states darker green curves correspond to higher-impact articles (P06), but the source code contradicts this.",
+      "support": [
+        "P06",
+        "C21L02",
+        "C21L07",
+        "C19L08",
+        "C19L09",
+        "C19L18",
+        "C19L19"
+      ],
+      "scope": "Line C21L02 sets cmap1 = cm.get_cmap('summer_r',7). In matplotlib's summer_r colormap, lower index values are darker green. Line C21L07 maps ilevel directly to color. Lines C19L08-C19L09 assign ilevel=1 to the lowest impact band (impact<=1, label '0-10'), and lines C19L18-C19L19 assign ilevel=6 to the highest impact band (impact>=84, label '95-100'). Therefore, the darkest green is assigned to the lowest-impact articles, directly contradicting caption P06. Both investigations independently verified this incompatibility."
+    },
+    {
+      "claim": "Impact thresholds defining the six bands are derived from global percentiles of the impact distribution using strict inequalities for intermediate bins.",
+      "support": [
+        "C18L01",
+        "C18L02",
+        "C19L08",
+        "C19L10",
+        "C19L12",
+        "C19L14",
+        "C19L16",
+        "C19L18"
+      ],
+      "scope": "Thresholds at 1, 10, 24, 53, and 84 citations correspond to the 10th, 50th, 75th, 90th, and 95th percentiles. The bin for ilevel=2 uses strict inequalities (1 < impact < 10 per C19L10), excluding boundary values."
+    }
+  ],
+  "unresolved": [
+    "The exact cause of the ~7.5 point discrepancy in G026 and G049 remains unresolved; neither sampling variability (t4) nor median substitution (t7) reproduces the source values of 67.19 and 66.9. Trimmed means, Winsorization, or different outlier exclusion criteria may have been used in the original analysis but are not documented in the provided code.",
+    "Publication years 1954-2014 stated in caption P03 cannot be verified because no year column exists in the provided records.fields_in_order schema.",
+    "The transition from disruption to development at D=0 corresponding to a disruption percentile of 70 (caption P07) is only approximately validated; cells with near-zero median disruption score around 59-63 on the median-based scale (t7) and around 74-77 on the mean-based scale, neither exactly matching 70.",
+    "Bootstrap confidence intervals defined in C11L08-C11L23 are implemented in the source code but not included in the locked points table, so statistical significance of slope differences between adjacent impact bands cannot be formally tested from the provided evidence.",
+    "The effect of the single random draw of 10,000 samples (C10L01) on the exact percentile values is unquantified for the two anomalous cells; whether the original paper used a fixed seed or different sampling strategy is unknown."
+  ]
+}

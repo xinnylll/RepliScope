@@ -1,0 +1,17 @@
+{
+  "cells": [
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    17,
+    18,
+    19,
+    20,
+    21
+  ],
+  "purpose": "Reproduce Figure 3a: loads article-level data W (cell 3), unpacks columns (cell 8), bins articles into six impact-percentile levels using thresholds computed in cell 18 and applied in cell 19, computes mean disruption per team size within each bin, converts those means to disruption percentiles using the reference sample from cell 10, and plots the resulting curves colored by impact level (cell 21). Cells 1 and 11 provide required imports and helper functions."
+}

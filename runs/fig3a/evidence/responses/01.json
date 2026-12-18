@@ -1,0 +1,17 @@
+{
+  "request": "066f415f6dfb54ca55535cd9efbf73e7859e312d6f11134bad76b77400732298",
+  "id": "chatcmpl-38616c1e-0fb5-9c7b-a312-6cc54f91cafb",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 5450,
+    "total_tokens": 5592,
+    "completion_tokens": 142,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "text_tokens": 5450
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 4.062,
+  "text": "{\"cells\":[1,2,3,8,9,10,11,17,18,19,20,21],\"purpose\":\"Reproduce Figure 3a: loads article-level data W (cell 3), unpacks columns (cell 8), bins articles into six impact-percentile levels using thresholds computed in cell 18 and applied in cell 19, computes mean disruption per team size within each bin, converts those means to disruption percentiles using the reference sample from cell 10, and plots the resulting curves colored by impact level (cell 21). Cells 1 and 11 provide required imports and helper functions.\"}"
+}

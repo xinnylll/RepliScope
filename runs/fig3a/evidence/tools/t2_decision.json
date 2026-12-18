@@ -1,0 +1,8 @@
+{
+  "observation": "The previous query failed due to a syntax error from using stats.percentileofscore inside SQL. The locked reproduction points table already contains all 60 estimates (6 impact bands × 10 team sizes) matching published values closely. From these points, the slope from team=1 to team=10 can be computed directly: band 0-10 drops ~6 points, 10-50 drops ~26, 50-75 drops ~47, 75-90 drops ~60, 90-95 drops ~68, and 95-100 drops ~77. This monotonic increase in decline magnitude with impact level is clearly visible in the provided data.",
+  "purpose": "Verify the exact slopes from the locked estimates using valid SQL arithmetic on the points table to confirm P05 (disruption percentile decreases faster for higher-impact articles), then stop since the evidence is sufficient.",
+  "tool": "query",
+  "args": {
+    "sql": "SELECT band, MAX(CASE WHEN team = 1 THEN estimate END) AS est_team1, MAX(CASE WHEN team = 10 THEN estimate END) AS est_team10, MAX(CASE WHEN team = 1 THEN estimate END) - MAX(CASE WHEN team = 10 THEN estimate END) AS slope FROM (SELECT cell, band, team, estimate FROM points) GROUP BY band ORDER BY MIN(team)"
+  }
+}

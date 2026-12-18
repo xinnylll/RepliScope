@@ -1,0 +1,131 @@
+{
+  "answer": "The reproduction pipeline successfully replicates the 60 plotted data points of Wu, Wang & Evans (2019) Figure 3a with close numerical agreement. The substantive caption claim that disruption percentile decreases faster for higher-impact articles is strongly supported: the decline from team size 1 to 10 monotonically increases from ~5.9 points in the lowest impact band to ~76.8 points in the highest. However, a documented incompatibility exists between the caption's color description and the source code's colormap assignment.",
+  "findings": [
+    {
+      "claim": "Reproduced estimates match published source values closely across all 60 cells (6 impact bands × 10 team sizes).",
+      "support": [
+        "G001",
+        "G002",
+        "G003",
+        "G004",
+        "G005",
+        "G006",
+        "G007",
+        "G008",
+        "G009",
+        "G010",
+        "G011",
+        "G012",
+        "G013",
+        "G014",
+        "G015",
+        "G016",
+        "G017",
+        "G018",
+        "G019",
+        "G020",
+        "G021",
+        "G022",
+        "G023",
+        "G024",
+        "G025",
+        "G026",
+        "G027",
+        "G028",
+        "G029",
+        "G030",
+        "G031",
+        "G032",
+        "G033",
+        "G034",
+        "G035",
+        "G036",
+        "G037",
+        "G038",
+        "G039",
+        "G040",
+        "G041",
+        "G042",
+        "G043",
+        "G044",
+        "G045",
+        "G046",
+        "G047",
+        "G048",
+        "G049",
+        "G050",
+        "G051",
+        "G052",
+        "G053",
+        "G054",
+        "G055",
+        "G056",
+        "G057",
+        "G058",
+        "G059",
+        "G060"
+      ],
+      "scope": "The reproduction pipeline is validated; numerical outputs are reliable for testing caption claims."
+    },
+    {
+      "claim": "Disruption percentile decreases faster for higher-impact articles as team size grows from 1 to 10 (caption claim P05).",
+      "support": [
+        "t2",
+        "G001",
+        "G055",
+        "G002",
+        "G056",
+        "G003",
+        "G057",
+        "G004",
+        "G058",
+        "G005",
+        "G059",
+        "G006",
+        "G060"
+      ],
+      "scope": "Slopes (team=1 minus team=10) are monotonically increasing by impact band: 0-10 band = 5.91 (G001: 81.0, G055: 75.09); 10-50 band = 26.28 (G002: 83.38, G056: 57.1); 50-75 band = 47.38 (G003: 85.95, G057: 38.57); 75-90 band = 60.31 (G004: 88.49, G058: 28.18); 90-95 band = 68.42 (G005: 90.71, G059: 22.29); 95-100 band = 76.78 (G006: 94.4, G060: 17.62). This confirms the substantive claim."
+    },
+    {
+      "claim": "The caption states darker green curves correspond to higher-impact articles (P06), but the source code contradicts this.",
+      "support": [
+        "C21L02",
+        "C21L07",
+        "C19L08",
+        "C19L09",
+        "C19L18",
+        "C19L19",
+        "P06"
+      ],
+      "scope": "Line C21L02 sets cmap1 = cm.get_cmap('summer_r',7). In matplotlib's summer_r colormap, lower index values are darker green. Line C21L07 maps ilevel directly to color via cmap1(ilevel). Lines C19L08-C19L09 assign ilevel=1 to the lowest impact band (impact<=1, label '0-10'), and lines C19L18-C19L19 assign ilevel=6 to the highest impact band (impact>=84, label '95-100'). Therefore, the darkest green is assigned to the lowest-impact articles and yellow/light colors to the highest-impact articles, directly contradicting caption P06."
+    },
+    {
+      "claim": "Impact thresholds defining the six bands are derived from global percentiles of the impact distribution.",
+      "support": [
+        "C18L01",
+        "C18L02",
+        "C19L08",
+        "C19L10",
+        "C19L12",
+        "C19L14",
+        "C19L16",
+        "C19L18"
+      ],
+      "scope": "Thresholds at 1, 10, 24, 53, and 84 citations correspond to the 10th, 50th, 75th, 90th, and 95th percentiles (C18L01-C18L02) and define disjoint bins (C19L08 through C19L19)."
+    },
+    {
+      "claim": "The reference distribution for percentile scoring is a random sample of 10,000 disruption values drawn once globally.",
+      "support": [
+        "C10L01",
+        "C20L04"
+      ],
+      "scope": "All group means are scored against the same fixed reference array DisruptionPaper, introducing sampling variability that is not re-seeded per cell."
+    }
+  ],
+  "unresolved": [
+    "Publication years 1954-2014 stated in caption P03 cannot be verified because no year column exists in the provided records.fields_in_order schema.",
+    "The transition from disruption to development at D=0 corresponding to a disruption percentile of 70 (caption P07) is not computable from the locked points table alone without the raw disruption-to-percentile mapping function.",
+    "Bootstrap confidence intervals defined in C11L08-C11L23 are implemented in the source code but not included in the locked points table, so statistical significance of slope differences between adjacent impact bands cannot be formally tested from the provided evidence.",
+    "The effect of the single random draw of 10,000 samples (C10L01) on the exact percentile values is unquantified; replication with different random seeds may yield slightly different estimates."
+  ]
+}

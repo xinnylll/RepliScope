@@ -1,0 +1,9 @@
+{
+  "observation": "The median disruption values (t6) for the anomalous cells G026 (-0.000322) and G049 (-0.000131) are nearly identical to their neighbors G025 (-0.000134) and G050 (-0.000346). However, the mean ('stat') for G026 is +5.52e-05 while G025 is +3.59e-04, and G049 is +1.41e-05 while G050 is -4.74e-04. The means differ from medians by orders of magnitude in opposite directions, confirming extreme outlier sensitivity. Crucially, the code at C10L02 states percentileofscore(DisruptionPaper, 0) should be ~70, but the source values for G026 and G049 are 67.19 and 66.9—below 70—implying the original computation used a slightly negative effective mean. The locked reproduction's positive means (pulled by outliers) yield percentiles ~74, causing the ~7.5 point errors. This suggests the original analysis may have used a robust statistic or different data filtering.",
+  "purpose": "Test whether using the median instead of the mean produces percentile scores that match the published source values for the anomalous cells G026 and G049. If the median-based percentiles fall near 67 (matching source) rather than 74 (matching the locked estimate), it indicates the original figure likely used a robust central tendency measure, explaining the discrepancy as a methodological difference rather than a sampling artifact.",
+  "tool": "measure",
+  "args": {
+    "expr": "percentileofscore(sample(all_disruption, 10000), np.median(disruption))",
+    "where": "True"
+  }
+}

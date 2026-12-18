@@ -1,0 +1,113 @@
+{
+  "prior_event": "00489930767bd90229dddebc05d6bbd68f2bcc076c90daebc5830604a16876e3",
+  "plan": {
+    "group": "teamsize",
+    "start": 1,
+    "stop": 10,
+    "filter": "impact > 0",
+    "bands": [
+      {
+        "label": "0-10",
+        "where": "impact <= 1",
+        "basis": [
+          "C19L08",
+          "C19L09"
+        ]
+      },
+      {
+        "label": "10-50",
+        "where": "(impact > 1) & (impact < 10)",
+        "basis": [
+          "C19L10",
+          "C19L11"
+        ]
+      },
+      {
+        "label": "50-75",
+        "where": "(impact >= 10) & (impact < 24)",
+        "basis": [
+          "C19L12",
+          "C19L13"
+        ]
+      },
+      {
+        "label": "75-90",
+        "where": "(impact >= 24) & (impact < 53)",
+        "basis": [
+          "C19L14",
+          "C19L15"
+        ]
+      },
+      {
+        "label": "90-95",
+        "where": "(impact >= 53) & (impact < 84)",
+        "basis": [
+          "C19L16",
+          "C19L17"
+        ]
+      },
+      {
+        "label": "95-100",
+        "where": "impact >= 84",
+        "basis": [
+          "C19L18",
+          "C19L19"
+        ]
+      }
+    ],
+    "expr": "percentileofscore(sample(all_disruption, 10000), np.mean(disruption))",
+    "basis": [
+      "C10L01",
+      "C19L07",
+      "C20L04",
+      "C20L06"
+    ],
+    "assumptions": [
+      "The reference distribution for percentileofscore is drawn once per run via sample(all_disruption, 10000), matching C10L01 where DisruptionPaper is a random sample of 10000 from the full disruption array.",
+      "Impact thresholds (1, 10, 24, 53, 84) are treated as exact constants derived from global percentiles computed in C18L01-C18L02; they cannot be recomputed per group because the specification requires a single scalar formula reused for every cell.",
+      "The six predicates form a disjoint and complete partition of all rows satisfying impact > 0, matching the binning logic in C19L08-C19L19.",
+      "Publication years 1954-2014 stated in caption P03 cannot be enforced because no year column exists in records.fields_in_order.",
+      "The caption claims darker green curves correspond to higher-impact articles (P06), but the code uses summer_r colormap (C21L02) where ilevel=1 (lowest impact, label 0-10) receives the darkest green and ilevel=6 (highest impact, label 95-100) receives yellow, contradicting the caption."
+    ]
+  },
+  "seed": 2565488783,
+  "seed_rule": "first 32 bits of the canonical research task SHA-256",
+  "resources": {
+    "article": "fb6e28df225edea60d428bf0902c45a6398af6677cf2a61b8fa73a9f0c42129b",
+    "implementation": "509ecb471151f9557c123cb70f8b1b326d833b8c654e60c5984b89b25247522c",
+    "records": "123e104650a0adf182ebce7aaab75a20799530f71957b9205726e938bd36aeed"
+  },
+  "assessment": "f4bc76d8f567299b77dcfedea537db559b886427c8f3123245323c4188c25f2f",
+  "engine": {
+    "investigation/__init__.py": "7720434c2be84abf6b6ed09dedae637ca84d6cd3e8f4600202797d15df6f3c00",
+    "investigation/__main__.py": "a4b46899aa5c89c07c1e53cf5975d9ad072f66c28153b1f5d182be0c0831881c",
+    "investigation/design.py": "bed1d66b8e1c5196862e43ff82f534aacde6d5d15100ab4f3eda82bb2a48a56f",
+    "investigation/diagnose.py": "e1282e48a037eab45eeb80a486dcb13b255cb7d35b136cf973b46d592828cf2e",
+    "investigation/engine.py": "d6b583f297422c9dd355bacfc3071ce40e0af05c6ac475338b450ce250dbdb92",
+    "investigation/offline.py": "5563d99c9406ea148459a7e0759fd154e13aaea3eca414063140702ab3eeff6d",
+    "investigation/recovery.py": "f2218a5969b5d89df574b1905cf0db14f27529f391af88d4c56f7b791a60f51a",
+    "investigation/scoring.py": "4c08402770a0b0179831f15f0ef4b21bf5e9491b9a32149e807d42ac8afcc348",
+    "investigation/tools.py": "379595eff40ee5bc4bb153253fdb93a23a681b06e12a5106cf932348067662fa",
+    "providers.py": "1308b20c4793c058e7a1f616ba104686966f2d70a3f87e84970f66a3d5625824",
+    "scope/__init__.py": "234599d8becc8f403fcafa51930eabd8b1ca6b56d830b2f2843e358c51bd7fc8",
+    "scope/__main__.py": "9607fabd265b19de1480e33337d8d8bb59b6da2018f532524add67a7584f1cad",
+    "scope/benchmark.py": "a2e886486800554f7eadca3936abcbf1f5a3345ddcf4fc07f9dbf05b8c2e9985",
+    "scope/compute.py": "454bf2e664d2d80981aff991f14ac781ed25afc8e9ed7fb7d7895c1c89faacd5",
+    "scope/discovery.py": "e2ed60162ca46499fb40cd0843bdb37c9ab2dc3d8df8004350dcc827018a2ff2",
+    "scope/editor.py": "485309e49c6b799ffccf4129f4466101c822eebfd2a12517b89777bae7d9ca71",
+    "scope/execute.py": "07a5a396ca95cf298b2bdd3a907c266209ad92a3ff8834ffe21d8a565ee01a31",
+    "scope/fetch.py": "089fce095e79f8a4572e3c6229f2fad79eda1ed30027faff2189bc4961570065",
+    "scope/layout.py": "a0e6855c2896dca0ac5de9ab2ff262a2281bb70247770d308779207bc8cc5eaf",
+    "scope/lock.py": "d95690ca615a32b939d8a8d656b7dd5e95754245fd8566ecdd221abe96d75d0f",
+    "scope/materials.py": "71f6d61f75e3140608492d3fd2df998ec07f514e7b4b92d6ed3deed8c1df94ee",
+    "scope/pipeline.py": "cf6e1ff7acecc1dacb6f26defab60d5a58f63b99898363a55b83cba867dae4c1",
+    "scope/publication.py": "9dbb227328470342993dda91f554ffb48e0269edf6cec3d835065cce79056631",
+    "scope/record.py": "8a195dedd0152c10ea6b2e1fc92fe39c7688c332dd197a275aaee9ddac36007b",
+    "scope/report.py": "afe9872e06707b6b08ab09d46f144c51a9fd7116e37a174909aad586b0788f42",
+    "scope/review.py": "8f7939c067e6bb09e216ee092c38fc95827c14d6a0d76fb629a65f7e15cb1480",
+    "scope/spec.py": "c3b954b2995871ff556961025403b9813d8eedad2218161521c68be830a40cae",
+    "scope/start.py": "e687ac056049b56da3769bcc895912fc0eba890eb9a14a9d6e64238b7936dfb3",
+    "scope/verify.py": "7a1e1af303d29a4691e25853c7120179958ec96eef615324707fd2c3026ebc6f",
+    "scope/writing.py": "15e1323d45eec349990ddafae67be9c5d575f3b5c4cab13c51b002322fb4c81a"
+  }
+}

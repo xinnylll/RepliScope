@@ -1,0 +1,17 @@
+{
+  "request": "67c9a2d6119ca2f2bfb5615fac23377d2306d30ce16201c2117e57f4ae6c73e4",
+  "id": "chatcmpl-610b2b85-1ebe-963d-b29f-6cba72b34275",
+  "model": "qwen3.8-max-0902",
+  "usage": {
+    "prompt_tokens": 4749,
+    "total_tokens": 5330,
+    "completion_tokens": 581,
+    "prompt_tokens_details": {
+      "cached_tokens": 4096,
+      "text_tokens": 4749
+    }
+  },
+  "finish_reason": "stop",
+  "seconds": 9.454,
+  "text": "{\"group\":\"teamsize\",\"start\":1,\"stop\":10,\"filter\":\"impact > 0\",\"bands\":[{\"label\":\"0-10\",\"where\":\"impact <= 1\",\"basis\":[\"C19L08\",\"C19L09\"]},{\"label\":\"10-50\",\"where\":\"(impact > 1) & (impact < 10)\",\"basis\":[\"C19L10\",\"C19L11\"]},{\"label\":\"50-75\",\"where\":\"(impact >= 10) & (impact < 24)\",\"basis\":[\"C19L12\",\"C19L13\"]},{\"label\":\"75-90\",\"where\":\"(impact >= 24) & (impact < 53)\",\"basis\":[\"C19L14\",\"C19L15\"]},{\"label\":\"90-95\",\"where\":\"(impact >= 53) & (impact < 84)\",\"basis\":[\"C19L16\",\"C19L17\"]},{\"label\":\"95-100\",\"where\":\"impact >= 84\",\"basis\":[\"C19L18\",\"C19L19\"]}],\"expr\":\"percentileofscore(sample(all_disruption, 10000), np.mean(disruption))\",\"basis\":[\"C10L01\",\"C19L07\",\"C20L04\",\"C20L06\"],\"assumptions\":[\"The reference distribution for percentileofscore is drawn once per run via sample(all_disruption, 10000), matching C10L01 where DisruptionPaper is a random sample of 10000 from the full disruption array.\",\"Impact thresholds (1, 10, 24, 53, 84) are treated as exact constants derived from global percentiles computed in C18L01-C18L02; they cannot be recomputed per group because the specification requires a single scalar formula reused for every cell.\",\"The six predicates form a disjoint and complete partition of all rows satisfying impact > 0, matching the binning logic in C19L08-C19L19.\",\"Publication years 1954-2014 stated in caption P03 cannot be enforced because no year column exists in records.fields_in_order.\",\"The caption claims darker green curves correspond to higher-impact articles (P06), but the code uses summer_r colormap (C21L02) where ilevel=1 (lowest impact, label 0-10) receives the darkest green and ilevel=6 (highest impact, label 95-100) receives yellow, contradicting the caption.\"]}"
+}

@@ -1,0 +1,11 @@
+{
+  "task": {
+    "panel": "Wu, Wang and Evans (2019), Figure 3a",
+    "question": "Reproduce the plotted values from the released article records. To what extent does the evidence support the claim in the caption?"
+  },
+  "manifest": {
+    "article": "fb6e28df225edea60d428bf0902c45a6398af6677cf2a61b8fa73a9f0c42129b",
+    "notebook": "9625d4fbc5bc8eef84b92c49ef7930372b13e189461c49368b301cc31b3a42f5",
+    "records": "123e104650a0adf182ebce7aaab75a20799530f71957b9205726e938bd36aeed"
+  }
+}
