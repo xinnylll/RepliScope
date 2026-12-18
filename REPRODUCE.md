@@ -2,6 +2,10 @@
 
 ## Start with the two-panel study
 
+[Watch the 4 min 31 s demonstration](https://youtu.be/ayF5QqMmY8E) · [Match each chapter to the saved run](DEMO.md) · [English captions](deliverables/demo/RepliScope.en.srt) · [中文字幕](deliverables/demo/RepliScope.zh-CN.srt)
+
+The video shows a local run of `python -m study.check --data cache` alongside the original Fig. 2a reader and a guided view of the recorded evidence. The calculations run again. The model replies come from the original experiments. The time spent waiting is shortened in the recording.
+
 Download the [v1.4.0 source ZIP](https://github.com/xinnylll/RepliScope/archive/refs/tags/v1.4.0.zip) or check out tag `v1.4.0`. Keep its `SHA256SUMS` file. The [main report](deliverables/study/RepliScope-Report.pdf) and [release PDF](https://github.com/xinnylll/RepliScope/releases/download/v1.4.0/RepliScope-Report.pdf) have identical bytes. Its bookmarks open the overview (p. 1), Fig. 2a (pp. 2–5), Fig. 2a sensitivity (p. 6), the reviewed Fig. 3a study (pp. 7–11), the matched comparison (p. 12), agent evidence (p. 13) and sign shares (p. 14). The assembler renumbers the footers in the combined copy only. The [Fig. 3a record](FIG3A.md) explains the interrupted run and corrections to the model's prose.
 
 From the extracted project root, standard Python can check the supplied files, provider-response links, locked estimates, both sensitivity gaps, all 60 residuals, slopes, interval counts, 12 claim audits, 12 separate readings, sign totals and report receipts. The second command also regrades the original synthetic evaluation. Neither requires a key or a cache.

@@ -1,40 +1,52 @@
 # RepliScope · Team size and scientific disruption
 
-## Start here
+**[Watch the 4 min 31 s demo](https://youtu.be/ayF5QqMmY8E) · [Read the 14-page report](deliverables/study/RepliScope-Report.pdf) · [Trace the evidence](DEMO.md) · [Reproduce the study](REPRODUCE.md) · [中文说明](使用说明.md)**
 
-**The share of papers with positive disruption scores falls as team size grows. In the two lowest citation bands, the fitted trend depends on how we rank the papers.**
+RepliScope is an LLM agent system for reproducing Figures 2a and 3a of [Wu, Wang & Evans, *Nature* (2019)](https://doi.org/10.1038/s41586-019-0941-9). It asks how team size relates to whether later papers build on earlier work or move away from it.
 
-[14-page report](deliverables/study/RepliScope-Report.pdf) · [Download v1.4.0](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.0) · [中文说明](使用说明.md) · [Reproduce](REPRODUCE.md)<br>
-[Agent discovery and misses](SENSITIVITY.md) · [Four agent decisions](#four-agent-decisions) · [Controls and hidden tests](REVIEW.md)
+**Among 23,573,988 cited papers, the share with positive disruption scores fell from 34.86% for one author to 16.38% for ten.** In the two lowest citation bands, the direction of the fitted trend depended on how we ranked the papers.
 
-An LLM agent studied the captions and notebook from [Wu, Wang & Evans (2019)](https://doi.org/10.1038/s41586-019-0941-9), wrote formulas and chose diagnostic tests. It saved its estimates before opening the journal worksheets. Developers had seen pilot results.
+## What the agent did
 
-| Evidence | Result across 23,573,988 cited papers with 1–10 authors |
-|---|---|
-| [Disruption scores](deliverables/study/balance.csv) | From one to ten authors, the share with **D > 0** fell from **34.86% to 16.38%**. The share with D < 0 rose from **58.16% to 78.43%**. |
-| [Fig. 2a](deliverables/study/fig2a/Sensitivity.pdf) | The one-author advantage was **49.70 percentile points** when ranking group means and **5.31** when averaging individual ranks. |
-| [Fig. 3a reproduction](FIG3A.md) | The mean absolute error was **0.894 points** over [60 estimates](runs/fig3a/evidence/point_errors.csv). All six fitted slopes were negative under the authors’ method. |
-| [Fig. 3a sensitivity](deliverables/study/trends.csv) | Averaging article ranks gave **+3.83** and **+0.55** points from one to ten authors in the two lowest bands. The other four fell. This changes the quantity being measured. |
+The agent read the captions, selected notebook cells and proposed executable formulas. The [Python harness](investigation/engine.py) validated and locked the plan. It saved the estimates before [opening the journal worksheets](investigation/scoring.py). The developers had seen pilot results. This was a source-guided reproduction.
 
-## What the agent caught and missed
+For Fig. 3a, the investigator and reviewer could [choose a diagnostic tool](investigation/tools.py), inspect a result or an error, and try again within a fixed budget. The reviewer worked without the investigator’s report or tool results. These checks left the original estimates unchanged.
 
-**Fig. 3a.** Only the run with an earlier Fig. 2a proposal chose to average paper ranks. Its [first report](runs/sensitivity/evidence/archive/report.json) overgeneralized. A later reading [identified the reversal in the lowest band](runs/stratum-read/evidence/archive/01/reading.json) and [called the next band stable](runs/stratum-read/evidence/archive/02/reading.json). We computed the slopes separately. [All plans, prompts, failures and checks](SENSITIVITY.md) are available.
+| Decision | Recorded evidence | Outcome |
+|---|---|---|
+| Interpret Fig. 2a | [Source audit](runs/release/evidence/assessment.json) · [Five formulas](runs/release/evidence/proposal.json) | The caption says median citations. Cell 12 uses the mean. Mean absolute error was 14.705 citations for the median and 0.038 for the mean. |
+| Reproduce Fig. 3a | [Locked formulas](runs/fig3a/evidence/lock.json) · [60 point errors](runs/fig3a/evidence/point_errors.csv) | All six fitted slopes were negative under the original method. Mean absolute error was 0.894 percentile points. |
+| Diagnose discrepancies | [Reviewer request](runs/fig3a/evidence/tools/t4_decision.json) · [200 reference draws](runs/fig3a/evidence/tools/t4_result.json) | The reviewer flagged errors of +7.57 and +7.47 points. Both published values fell outside the central 95% of draws. The cause remains unresolved. |
+| Test a claim | [First report](runs/sensitivity/evidence/archive/report.json) · [Model-written SQL](runs/claim-audit/evidence/archive/01/design1.json) · [Verdict](runs/claim-audit/evidence/archive/01/decision.json) | The report claimed every measure declined in every band. A follow-up audit found that the average paper rank rose at all nine steps in the lowest band. |
 
-**Fig. 2a.** The model traced a mismatch between median citations in the caption and mean citations in code. The rules and agent produced identical primary estimates. On [20 synthetic cases](REVIEW.md#inspect-the-six-disagreements), notebook-specific rules written after seeing the result passed **18** and the reviewed agent **16**. The agent caught two paraphrases the rules missed. Review cut false alarms from 10 to 1. Transfer to a new paper remains untested.
+## What changed when we ranked each paper first?
 
-## Four agent decisions
+For papers cited once, the change from one to ten authors was **−5.81 points** when ranking the group mean and **+3.83** when averaging individual ranks. Only the run that received the earlier Fig. 2a proposal chose to compare both measures. They answer different questions.
 
-| Fig. 2a | Recorded evidence |
-|---|---|
-| Select sources | [Caption, notebook and data profile](runs/release/evidence/responses/01.json) |
-| Resolve contradictory readings | [Initial labels](runs/release/evidence/responses/04.json) · [Reviewed assessment](runs/release/evidence/assessment.json) |
-| Specify five calculations | [Proposal](runs/release/evidence/proposal.json) · [Locked program](runs/release/evidence/lock.json) |
-| Test reference sampling | [Tool choice](runs/release/evidence/tool_choice.json) · [200 draws](deliverables/reference_draws.csv) |
+In separate readings, the agent [identified that reversal](runs/stratum-read/evidence/archive/01/reading.json) and [called the next band stable](runs/stratum-read/evidence/archive/02/reading.json). The **+0.55** change in the second band comes from [independent calculations](deliverables/study/trends.csv). Three of its nine steps went down. [See the analysis and limitations](SENSITIVITY.md).
 
-## Verify offline
+**Control experiment.** Notebook-specific rules written after seeing the result passed 18 of 20 [synthetic cases](REVIEW.md#inspect-the-six-disagreements). The reviewed agent passed 16, including two paraphrases those rules missed. Review reduced false alarms from 10 to 1. All methods gave identical primary estimates. Transfer to another paper remains untested.
 
-Use `python -m study.check` with standard Python. With the [pinned data and dependencies](REPRODUCE.md), add `--data cache` to reconstruct all **77 requests**, rerun the calculations and regenerate the report without a model call.
+## Run it locally
 
-## History
+From the repository root, check the saved evidence with Python 3.12 or 3.13. This needs no API key, data download or third-party packages.
 
-[Fig. 2a formal run](runs/release/) · [Fig. 3a formal run](runs/fig3a/) · [Follow-up](SENSITIVITY.md) · [Run history](STUDY.md#which-record-answers-which-question) · [Validation](VALIDATION.md) · [System diagram](deliverables/RepliScope-Architecture.pdf)
+```bash
+python -m study.check
+```
+
+For full replay, use a fresh 64-bit Python environment. The first two commands download the [pinned dependencies](requirements.txt) and the authors’ inputs. The last runs offline.
+
+```bash
+python -m pip install -r requirements.txt
+python -m investigation fetch --data cache
+python -m study.check --data cache
+```
+
+The replay reconstructs 77 requests, matches their hashes to the saved records, repeats the calculations and compares the rebuilt PDF byte for byte. [New agent runs](REPRODUCE.md#start-a-new-fig-3a-investigation) require a provider key and can incur charges.
+
+## Scope and records
+
+We used the authors’ article-level disruption scores. We did not rebuild the citation graph or reproduce the patent and software analyses. These results describe associations. They cannot tell us what adding an author would do to a given paper.
+
+[Fig. 2a records](runs/release/) · [Fig. 3a investigation](FIG3A.md) · [Score shares](deliverables/study/balance.csv) · [Run history](STUDY.md#which-record-answers-which-question) · [Validation](VALIDATION.md) · [v1.4.0 downloads](https://github.com/xinnylll/RepliScope/releases/tag/v1.4.0)

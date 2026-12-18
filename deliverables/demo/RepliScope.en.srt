@@ -1,0 +1,306 @@
+1
+00:00:00,700 --> 00:00:03,633
+Do larger teams tend to build on existing work?
+
+2
+00:00:03,767 --> 00:00:08,900
+RepliScope uses a language model to reproduce
+two figures from a paper in Nature.
+
+3
+00:00:09,033 --> 00:00:12,767
+The agent caught a discrepancy, then contradicted its own data.
+
+4
+00:00:13,267 --> 00:00:16,067
+I'll start an offline replay from the public release.
+
+5
+00:00:16,200 --> 00:00:19,767
+This command reruns the calculations on the authors’ data.
+
+6
+00:00:19,900 --> 00:00:24,667
+Each request must match its saved hash
+before the recorded reply can be used.
+
+7
+00:00:24,800 --> 00:00:26,500
+No new model calls are made.
+
+8
+00:00:27,000 --> 00:00:28,967
+Here’s how the original run worked.
+
+9
+00:00:29,100 --> 00:00:32,633
+The agent saw captions, notebook code and a data profile.
+
+10
+00:00:32,767 --> 00:00:35,500
+It chose notebook cells and wrote grouping rules.
+
+11
+00:00:35,633 --> 00:00:40,533
+The program locked the rules and saved estimates
+before opening the journal worksheet.
+
+12
+00:00:40,667 --> 00:00:42,933
+Our team had already seen pilot results.
+
+13
+00:00:43,433 --> 00:00:44,900
+Start with Figure 2a.
+
+14
+00:00:45,033 --> 00:00:47,233
+The caption specifies the median.
+
+15
+00:00:47,367 --> 00:00:49,533
+Notebook cell twelve uses the mean.
+
+16
+00:00:49,667 --> 00:00:51,200
+The agent tested both.
+
+17
+00:00:51,700 --> 00:00:53,533
+Look at papers with four authors.
+
+18
+00:00:53,667 --> 00:00:57,267
+The published value is 22.67 citations.
+
+19
+00:00:57,400 --> 00:01:01,167
+The mean is 22.66. The median is just ten.
+
+20
+00:01:01,300 --> 00:01:04,567
+Across team sizes, the mean tracks the published curve.
+
+21
+00:01:05,067 --> 00:01:06,733
+How did it compare with rules?
+
+22
+00:01:06,867 --> 00:01:10,900
+Notebook-specific rules passed eighteen of twenty synthetic cases.
+
+23
+00:01:11,033 --> 00:01:15,433
+The reviewed agent passed sixteen,
+including two paraphrases the rules missed.
+
+24
+00:01:15,933 --> 00:01:19,933
+Figure 3a shows disruption in six citation bands.
+
+25
+00:01:20,067 --> 00:01:26,367
+A positive score means later papers more often cite the article
+without also citing its references.
+
+26
+00:01:26,500 --> 00:01:29,433
+Each cell shows the error for one team size and band.
+
+27
+00:01:29,567 --> 00:01:32,833
+Average absolute error is under one percentile point.
+
+28
+00:01:32,967 --> 00:01:37,367
+For this five-author group, we overshoot by 7.57 points.
+
+29
+00:01:37,867 --> 00:01:41,367
+The agent first tried a Python function inside SQL.
+
+30
+00:01:41,500 --> 00:01:44,733
+After the syntax error, it switched to the saved estimates.
+
+31
+00:01:44,867 --> 00:01:48,267
+That query worked, although it called an endpoint gap a slope.
+
+32
+00:01:48,767 --> 00:01:52,000
+The reviewer independently flagged the two largest errors.
+
+33
+00:01:52,133 --> 00:01:53,567
+Here’s the request it made.
+
+34
+00:01:53,700 --> 00:01:56,200
+It requested two hundred new reference samples.
+
+35
+00:01:56,333 --> 00:02:01,033
+Both published values fell outside the central 95 percent of those draws.
+
+36
+00:02:01,167 --> 00:02:04,600
+Resampling alone looks unlikely to explain those gaps.
+
+37
+00:02:05,100 --> 00:02:07,600
+Then we asked how much the choice of measure matters.
+
+38
+00:02:07,733 --> 00:02:15,833
+In Figure 2a, ranking the group mean
+gave single authors a 49.70-point advantage over teams of ten.
+
+39
+00:02:15,967 --> 00:02:20,467
+Averaging individual ranks cut that gap to 5.31 points.
+
+40
+00:02:20,967 --> 00:02:23,333
+Would the agent try this in Figure 3a?
+
+41
+00:02:23,467 --> 00:02:26,200
+The model never saw our exploratory results.
+
+42
+00:02:26,333 --> 00:02:29,133
+One run received the sources and fixed design.
+
+43
+00:02:29,267 --> 00:02:32,633
+The other also saw the agent’s earlier Figure 2a proposal.
+
+44
+00:02:33,133 --> 00:02:35,767
+Only the second run compared these two measures.
+
+45
+00:02:35,900 --> 00:02:40,200
+The groups stay fixed, and both measures
+use the same reference population.
+
+46
+00:02:40,333 --> 00:02:42,733
+Both plans were locked before calculation.
+
+47
+00:02:43,233 --> 00:02:46,500
+The agent reported declines under every definition.
+
+48
+00:02:46,633 --> 00:02:52,167
+Yet it also described a rise from 58.51 to 62.34.
+
+49
+00:02:52,300 --> 00:02:54,467
+We kept the error and added two checks.
+
+50
+00:02:54,967 --> 00:02:57,067
+First, we checked all twelve claims.
+
+51
+00:02:57,200 --> 00:03:01,233
+Given a claim and the table schema, the model wrote its own SQL.
+
+52
+00:03:01,367 --> 00:03:04,133
+This query compares consecutive team sizes.
+
+53
+00:03:04,267 --> 00:03:07,967
+In the lowest band, the average rank rose at all nine steps.
+
+54
+00:03:08,100 --> 00:03:10,433
+The reviewer rejected the blanket claim.
+
+55
+00:03:10,933 --> 00:03:12,900
+Next, we isolated each band.
+
+56
+00:03:13,033 --> 00:03:18,233
+Each fresh context saw the question,
+formulas and ten rows. No earlier verdicts.
+
+57
+00:03:18,367 --> 00:03:22,133
+For papers cited once, the agent identified a reversal.
+
+58
+00:03:22,267 --> 00:03:27,400
+One measure fell by 5.81 points. The other rose by 3.83.
+
+59
+00:03:27,900 --> 00:03:30,700
+In the next band, it called the average rank stable.
+
+60
+00:03:30,833 --> 00:03:35,833
+We measured a small rise of 0.55 points, with three downward steps.
+
+61
+00:03:35,967 --> 00:03:38,767
+We credit the agent only for the first reversal.
+
+62
+00:03:39,267 --> 00:03:42,367
+In the highest citation band, both measures decline.
+
+63
+00:03:42,500 --> 00:03:45,300
+The drop is much steeper when we rank the group mean.
+
+64
+00:03:45,800 --> 00:03:47,200
+What holds up overall?
+
+65
+00:03:47,333 --> 00:03:53,600
+We counted positive, zero and negative scores
+across more than 23 million cited papers.
+
+66
+00:03:53,733 --> 00:04:00,167
+The positive share fell from about 35 percent
+for single authors to 16 percent for teams of ten.
+
+67
+00:04:00,300 --> 00:04:04,067
+That’s an association. We can’t infer the effect of adding an author.
+
+68
+00:04:04,567 --> 00:04:05,967
+Let's check the replay.
+
+69
+00:04:06,100 --> 00:04:11,400
+All seventy-seven requests matched.
+The rebuilt report is byte-for-byte identical.
+
+70
+00:04:11,900 --> 00:04:15,433
+Page twelve compares the two measures across all six bands.
+
+71
+00:04:15,567 --> 00:04:18,800
+Page thirteen preserves what the model actually said.
+
+72
+00:04:18,933 --> 00:04:22,033
+And page fourteen shows the distribution of scores.
+
+73
+00:04:22,533 --> 00:04:25,867
+The code, report and original replies are on GitHub.
+
+74
+00:04:26,000 --> 00:04:28,633
+You can check every step, including the mistakes.
